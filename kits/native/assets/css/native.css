@@ -93,6 +93,88 @@
   .nv-nav__prefs { display: none; }
   .nv-nav__prefs:defined { --_d: var(--ncss-nav-compact) inline-block; display: var(--_d, none); margin-block-start: var(--f-s-m); }
 
+  /* ------------------------------------------------------------------ Header variants (Design → Kopf & Fuß)
+     Classes on <html> from the design: hdr-{variant}, hdr-sticky, hsc-hide (template: .ncss-hide-on-scroll), hbg-*, nl-*, hh-*.
+     Same switch pattern as above (--ncss-nav-compact): each variant only changes the row view, compact stays the menu button. */
+  html:not(.hdr-sticky) .nv-topbar { position: relative; }
+  /* hide on scroll (NativeCSS helpers/scroll.css): the slide-away at the footer would compete for translate */
+  .nv-topbar.ncss-hide-on-scroll { animation: none; }
+  .nv-topbar { --nv-h-ink: var(--f-ink); }
+  .nv-topbar .nv-brand, .nv-topbar .nv-icon-link, .nv-topbar .nv-nav:not(:has(dialog[open])) { color: var(--nv-h-ink); }
+  /* the row menu sits in the same <dialog> as the menu sheet: normal colours only when compact; dropdown panels always */
+  .nv-topbar dialog { --_dc: var(--ncss-nav-compact) var(--f-text); color: var(--_dc, currentColor); }
+  .nv-topbar .ncss-nav-submenu { --nv-h-ink: var(--f-ink); color: var(--f-text); }
+  .nv-topbar .nv-nav :is(.ncss-nav-list > .ncss-nav-item > a, .ncss-nav-list > .ncss-nav-item > details > summary) { --_hc: var(--ncss-nav-compact) var(--f-text); color: var(--_hc, var(--nv-h-ink)); }
+
+  /* Zentriert: logo in the middle of the first row, menu centred in the second, tools at the top right */
+  .hdr-centered .nv-topbar .ncss-topbar-inner { position: relative; flex-wrap: wrap; row-gap: .25rem; padding-block: .5rem .25rem; }
+  .hdr-centered .nv-brand { --_bf: var(--ncss-nav-compact) 0 1 auto; flex: var(--_bf, 1 0 100%); --_bj: var(--ncss-nav-compact) flex-start; justify-content: var(--_bj, center); }
+  .hdr-centered .nv-nav { --_f: var(--ncss-nav-compact) 0 0 auto; flex: var(--_f, 1 1 100%); --_m: var(--ncss-nav-compact) 0; margin-inline-start: var(--_m, 0); justify-content: center; }
+  .hdr-centered .nv-nav .ncss-nav-list { --_j: var(--ncss-nav-compact) flex-start; justify-content: var(--_j, center); }
+  .hdr-centered .ncss-topbar-actions { --_pos: var(--ncss-nav-compact) static; position: var(--_pos, absolute); inset-block-start: .75rem; inset-inline-end: var(--f-gutter); }
+
+  /* Geteilt: logo left, menu in the middle, tools right – both sides equally wide so the menu stays centred */
+  .hdr-split .nv-brand { --_bf: var(--ncss-nav-compact) 0 1 auto; flex: var(--_bf, 1 1 0); }
+  .hdr-split .nv-nav { --_f: var(--ncss-nav-compact) 0 0 auto; flex: var(--_f, 0 1 auto); --_m: var(--ncss-nav-compact) 0; margin-inline-start: var(--_m, 0); justify-content: center; }
+  .hdr-split .nv-nav .ncss-nav-list { --_j: var(--ncss-nav-compact) flex-start; justify-content: var(--_j, center); }
+  .hdr-split .nv-topbar .ncss-topbar-actions { --_af: var(--ncss-nav-compact) 0 0 auto; flex: var(--_af, 1 1 0); justify-content: flex-end; }
+
+  /* Schwebend: the bar is a rounded pill above the page, with some space to the edge */
+  .hdr-floating .nv-topbar { background: none; backdrop-filter: none; border-block-end: 0; padding-block-start: .75rem; }
+  .hdr-floating .nv-topbar .ncss-topbar-inner { max-inline-size: min(100% - 2 * var(--f-gutter) + 1rem, var(--f-wrap) + 2rem); padding-inline: 1.25rem .5rem;
+    border: 1px solid var(--f-line); border-radius: 999px; background: color-mix(in oklab, var(--f-bg) 86%, transparent);
+    backdrop-filter: saturate(1.5) blur(14px); box-shadow: 0 1px 2px var(--f-sh1, rgb(0 0 0 / .06)), 0 12px 32px -14px var(--f-sh2, rgb(0 0 0 / .2)); }
+  .hdr-floating .nv-topbar .ncss-topbar-inner { --nv-h-ink: var(--f-ink); }
+
+  /* Seitenleiste: from 64rem window width logo, menu (vertical, subpages in the flow) and tools in a column on the left;
+     below that the normal bar with menu button (data-ncss-nav-auto="off": fixed threshold instead of measuring) */
+  @media (width >= 64rem) {
+    html.hdr-sidebar { --nv-side-w: clamp(15rem, 12rem + 6vw, 19rem); }
+    .hdr-sidebar .nv-topbar { position: fixed; inset-block: 0; inset-inline-start: 0; z-index: var(--ncss-topbar-z, 30); inline-size: var(--nv-side-w);
+      overflow-y: auto; overscroll-behavior: contain; border-block-end: 0; border-inline-end: 1px solid var(--f-line); animation: none; translate: none; }
+    .hdr-sidebar .nv-topbar .ncss-topbar-inner { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: var(--f-s-l);
+      min-block-size: 100%; max-inline-size: none; margin: 0; padding: var(--f-s-l) var(--f-s-m); }
+    .hdr-sidebar .nv-brand { flex: 0 0 auto; }
+    .hdr-sidebar .nv-brand .nv-brand__img { max-inline-size: 100%; }
+    .hdr-sidebar .nv-nav { order: 0; flex: 1 0 auto; margin: 0; display: block; }
+    .hdr-sidebar .nv-nav .ncss-nav-list { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: .125rem; }
+    .hdr-sidebar .nv-nav .ncss-nav-item > a, .hdr-sidebar .nv-nav .ncss-nav-item summary { display: flex; padding: .5rem .75rem; border-radius: var(--ncss-radius-md); }
+    .hdr-sidebar .nv-nav .ncss-nav-dropdown > .ncss-nav-submenu { position: static; min-inline-size: 0; padding-inline-start: .75rem; border: 0; box-shadow: none; background: none; }
+    .hdr-sidebar .nv-topbar .ncss-topbar-actions { flex-wrap: wrap; justify-content: flex-start; margin: 0; }
+    /* the whole page moves right (also bars of other addons directly in <body>), the fixed column sits in the space */
+    html.hdr-sidebar body { padding-inline-start: var(--nv-side-w); }
+    .hdr-sidebar .nv-nav .ncss-nav-item summary { align-items: center; justify-content: space-between; }
+  }
+
+  /* Hintergrund des Kopfbereichs */
+  .hbg-surface .nv-topbar { background: var(--f-surface); }
+  .hbg-accent .nv-topbar { background: var(--f-a); --nv-h-ink: var(--f-a-on); }
+  .hbg-secondary .nv-topbar { background: var(--f-b); --nv-h-ink: var(--f-b-on); }
+  .hbg-dark .nv-topbar { background: var(--f-dark); --nv-h-ink: var(--f-on-dark); }
+  .hbg-gradient .nv-topbar { background: linear-gradient(100deg, color-mix(in oklch, var(--f-a) 16%, var(--f-bg)), color-mix(in oklch, var(--f-b) 16%, var(--f-bg))); }
+  .hbg-dark .nv-topbar .nv-brand__logo--light { display: none; }
+  .hbg-dark .nv-topbar .nv-brand__logo.nv-brand__logo--dark { display: block; }
+  /* on the accent or secondary colour the logo would vanish (often in the same colour): white silhouette, works with any logo */
+  :is(.hbg-accent, .hbg-secondary) .nv-topbar .nv-brand__img { filter: brightness(0) invert(1); }
+  :is(.hbg-accent, .hbg-secondary) .nv-topbar .nv-brand__logo--dark { display: none !important; }
+  :is(.hbg-accent, .hbg-secondary) .nv-topbar .nv-brand__logo--light { display: block !important; }
+  :is(.hbg-accent, .hbg-secondary, .hbg-dark) .nv-topbar .nv-nav :is(a[aria-current="page"], a[data-active], [data-active] > summary) { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .45em; }
+  :is(.hbg-accent, .hbg-secondary, .hbg-dark) .nv-topbar :is(dialog, .ncss-nav-submenu) a[aria-current="page"] { color: var(--f-link); }
+
+  /* Menüpunkte (row view only – the menu sheet keeps its list look) */
+  .nl-underline .nv-nav :is(.ncss-nav-item > a, .ncss-nav-item > details > summary) { --_td: var(--ncss-nav-compact) none; text-decoration: var(--_td, underline 2px transparent); text-underline-offset: .5em; transition: text-decoration-color .2s; }
+  .nl-underline .nv-nav :is(.ncss-nav-item > a:hover, .ncss-nav-item > a[aria-current="page"], .ncss-nav-item > a[data-active], .ncss-nav-item > details[data-active] > summary) { text-decoration-color: currentColor; }
+  .nl-pill .nv-nav :is(.ncss-nav-item > a, .ncss-nav-item > details > summary) { border-radius: 999px; }
+  .nl-pill .nv-nav :is(.ncss-nav-item > a[aria-current="page"], .ncss-nav-item > a[data-active], .ncss-nav-item > details[data-active] > summary) { --_pb: var(--ncss-nav-compact) transparent; background: var(--_pb, color-mix(in oklch, currentColor 10%, transparent)); }
+  .nl-caps .nv-nav :is(.ncss-nav-list > .ncss-nav-item > a, .ncss-nav-list > .ncss-nav-item > details > summary) { --_tt: var(--ncss-nav-compact) none; text-transform: var(--_tt, uppercase); letter-spacing: .08em; font-size: .85em; font-weight: 650; }
+  .nl-dot .nv-nav :is(.ncss-nav-list > .ncss-nav-item > a[aria-current="page"], .ncss-nav-list > .ncss-nav-item > a[data-active], .ncss-nav-list > .ncss-nav-item > details[data-active] > summary) { --_dot: var(--ncss-nav-compact) none; background: var(--_dot, radial-gradient(circle, var(--f-a) 0 2.5px, transparent 3px) 50% calc(100% - .1rem) / 6px 6px no-repeat); }
+
+  /* Höhe des Kopfbereichs (for large logos; not in the sidebar) */
+  .hh-tall:not(.hdr-sidebar) .nv-topbar .ncss-topbar-inner { min-block-size: 5.5rem; }
+  .hh-xtall:not(.hdr-sidebar) .nv-topbar .ncss-topbar-inner { min-block-size: 7rem; }
+  .hh-tall .nv-topbar .nv-brand .nv-brand__img { block-size: 3rem; max-inline-size: 18rem; }
+  .hh-xtall .nv-topbar .nv-brand .nv-brand__img { block-size: 4rem; max-inline-size: 20rem; }
+
   /* ------------------------------------------------------------------ Footer */
   .nv-footer { margin-block-start: 0; padding-block: var(--f-s-2xl) var(--f-s-l); background: var(--f-surface); color: var(--f-muted); }
   .nv-footer .ncss-footer-inner, .nv-footer .ncss-footer-bottom { padding-inline: var(--f-gutter); }

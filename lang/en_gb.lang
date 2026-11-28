@@ -21,3 +21,9 @@ fluid_plus_news_tags_note = Separated by commas, e.g. event, team. Visitors can 
 fluid_plus_news_panel_post = Post
 fluid_plus_news_panel_area = News
 fluid_plus_news_all = All news areas
+
+fluid_plus_design_header_sidebar = Sidebar – logo and menu on the left (wide windows)
+fluid_plus_design_header_scroll = When scrolling
+fluid_plus_design_header_scroll_stay = Stay visible
+fluid_plus_design_header_scroll_hide = Hide when scrolling down, show when scrolling up
+fluid_plus_design_header_scroll_help = Applies when the header stays visible while scrolling. Not with the sidebar.

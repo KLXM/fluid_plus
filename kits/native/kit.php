@@ -30,15 +30,34 @@ $darkDefaults = array_combine($colorKeys, $dark) + ['secondary' => '#9DB0D8', 'o
 $n = static fn (string $key): string => I18n::rawMsg('fluid_native_' . $key);
 
 $design = $parent['design'];
-// „Kopf & Fuß“ belongs to the page frame of fluid – this kit's frame comes from NativeCSS
-// „Dichte des Fußbereichs“ stays (group „Form & Raum“; CSS in native.css)
-// „Logo-Größe“ as well (moved from the group „Navigation“ of fluid)
-$footerDensity = array_values(array_filter(array_merge(...array_map(static fn (array $g) => (array) ($g['tokens'] ?? []), $design['groups'])), static fn (array $t) => in_array($t['name'] ?? '', ['footer_density', 'logo_size'], true)));
-$design['groups'] = array_values(array_filter($design['groups'], static fn (array $g) => 'navigation' !== ($g['id'] ?? '')));
+$p = static fn (string $key): string => I18n::rawMsg('fluid_plus_design_' . $key);
+// Group „Kopf & Fuß“ with what the NativeCSS frame implements (template.view.php, CSS in native.css): header variants
+// on .ncss-topbar, sticky / hide on scroll (.ncss-hide-on-scroll of NativeCSS), background, menu style, height, logo
+// size, footer density. Not (yet): meta bar, footer variants and colours, sidebar banner/tree options.
+$navKeep = ['header', 'header_scroll', 'header_sticky', 'header_bg', 'nav_style', 'header_height', 'logo_size', 'footer_density'];
+$headerOptions = ['inline', 'centered', 'split', 'floating', 'minimal', 'sidebar'];
 foreach ($design['groups'] as &$g) {
-    if ('form' === ($g['id'] ?? '')) {
-        $g['tokens'] = [...$g['tokens'], ...$footerDensity];
+    if ('navigation' !== ($g['id'] ?? '')) {
+        continue;
     }
+    $tokens = [];
+    foreach ((array) $g['tokens'] as $tok) {
+        $name = (string) ($tok['name'] ?? '');
+        if (!in_array($name, $navKeep, true)) {
+            continue;
+        }
+        if ('header' === $name) {
+            $tok['options'] = array_intersect_key((array) $tok['options'], array_flip($headerOptions));
+            $tok['options']['sidebar'] = $p('header_sidebar');
+            $tok['thumbs'] = ['inline' => 'left', 'centered' => 'center', 'split' => 'split', 'floating' => 'floating', 'minimal' => 'left', 'sidebar' => 'sidebar'];
+        }
+        $tokens[] = $tok;
+        if ('header_sticky' === $name) {
+            $tokens[] = ['name' => 'header_scroll', 'label' => $p('header_scroll'), 'type' => 'choice', 'class' => 'hsc-{value}', 'default' => 'stay',
+                'options' => ['stay' => $p('header_scroll_stay'), 'hide' => $p('header_scroll_hide')], 'help' => $p('header_scroll_help')];
+        }
+    }
+    $g['tokens'] = $tokens;
 }
 unset($g);
 foreach ($design['groups'] as &$group) {
@@ -186,5 +205,7 @@ return Kit::merge($parent, [
         'css/nv-downloads.css' => ['downloads'],
         'css/nv-gallery.css' => ['gallery'], 'css/ncss-lightbox.css' => ['gallery'], 'ncss/js/lightbox.js' => ['gallery'],
         'css/nv-slider.css' => ['slider'], 'ncss/js/slideshow.js' => ['slider'],
+        // Header „Beim Runterscrollen ausblenden“: .ncss-hide-on-scroll (helpers/scroll.css, in the base) – script only for browsers without scroll-state queries
+        'ncss/js/hide-on-scroll-fallback.js' => ['@hidescroll'],
     ],
 ]);

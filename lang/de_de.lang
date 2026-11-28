@@ -21,3 +21,9 @@ fluid_plus_news_tags_note = Mit Komma getrennt, z. B. Veranstaltung, Team. Besuc
 fluid_plus_news_panel_post = Beitrag
 fluid_plus_news_panel_area = News
 fluid_plus_news_all = Alle News-Bereiche
+
+fluid_plus_design_header_sidebar = Seitenleiste – Logo und Menü links (breite Fenster)
+fluid_plus_design_header_scroll = Beim Scrollen
+fluid_plus_design_header_scroll_stay = Sichtbar bleiben
+fluid_plus_design_header_scroll_hide = Beim Runterscrollen ausblenden, beim Hochscrollen zeigen
+fluid_plus_design_header_scroll_help = Gilt, wenn der Kopfbereich beim Scrollen sichtbar bleibt. Nicht bei der Seitenleiste.

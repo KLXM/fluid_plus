@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.16 – 2026-11-29
+
+- **Kopf-Varianten wieder da** (Design → Kopf & Fuß), jetzt im Seitenrahmen von NativeCSS: Leiste, Zentriert, Geteilt, Schwebend (Pille), Minimal, Seitenleiste (Logo und Menü links ab 64rem, Unterseiten im Fluss, darunter normale Leiste mit Menüknopf). Dazu Kopf beim Scrollen sichtbar halten, **neu: beim Runterscrollen ausblenden, beim Hochscrollen zeigen** (`.ncss-hide-on-scroll` von NativeCSS, Skript nur für Browser ohne scroll-state), Hintergrund des Kopfbereichs, Menüpunkte (Unterstrich, Pille, Versalien, Punkt), Höhe und Logo-Größe.
+- Auf Akzent- oder Zweitfarbe erscheint das Logo als weiße Silhouette, auf dunklem Kopf die Dunkel-Variante.
+
 ## 1.0.0-beta.15 – 2026-11-29
 
 - Hintergrund „Fließend“ im Dunkelmodus: Tropfen und Wellen leuchten in der Akzentfarbe statt schmutzig braun, Glanzpunkt in Orange statt Grau (Farben mit Transparenz statt mit dem Seitenhintergrund gemischt).

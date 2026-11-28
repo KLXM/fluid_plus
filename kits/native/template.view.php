@@ -120,6 +120,12 @@ return static function (ArticleContent $content): void {
     $tagline = trim((string) setting('tagline', ''));
     $ftrText = trim((string) setting('footer_text', ''));
     $searchPage = trim((string) setting('search_page', ''));
+    // Design → Kopf & Fuß: variant of the header (classes hdr-* on <html>, CSS in native.css), hide on scroll
+    $hdr = (string) $kit->design()->get('header');
+    $hideOnScroll = 'hide' === $kit->design()->get('header_scroll') && $kit->design()->get('header_sticky') && 'sidebar' !== $hdr;
+    if ($hideOnScroll) {
+        $kit->markUsed('@hidescroll');
+    }
 ?><!doctype html>
 <html lang="<?= e(Language::getCurrent()->code) ?>" <?= KitHead::htmlAttributes() ?>>
 <head>
@@ -131,12 +137,20 @@ return static function (ArticleContent $content): void {
 <a class="skip" id="top" href="#main"><?= e(lt('Zum Inhalt springen')) ?></a>
 <div class="page">
 <?php if ('' !== $notice): ?><div class="topnote" role="note"><div class="wrap"><?= fluid_title($notice) ?></div></div><?php endif ?>
-<header class="ncss-topbar nv-topbar" data-header>
+<header class="ncss-topbar nv-topbar<?= $hideOnScroll ? ' ncss-hide-on-scroll' : '' ?>" data-header>
   <div class="ncss-topbar-inner">
     <?= $brand('ncss-topbar-brand') ?>
     <?php if ($menu): ?>
-    <?php $fit = NativeKit::navFit($menu, fluid_name(true), '' !== $logo, count($langs), $prefs, '' !== $searchPage, (string) ($cta['label'] ?? '')) ?>
-    <nav class="ncss-nav nv-nav<?= 0 === $fit ? ' ncss-nav--compact' : '' ?>" aria-label="<?= e(lt('Hauptnavigation')) ?>"<?= $fit ? ' data-ncss-nav-fit="' . $fit . '"' : '' ?>>
+    <?php
+    // centered: the menu has its own row; sidebar: vertical from 64rem window width (fixed threshold); minimal: always the button
+    $fit = match ($hdr) {
+        'centered', 'sidebar', 'minimal' => null,
+        default => NativeKit::navFit($menu, fluid_name(true), '' !== $logo, count($langs), $prefs, '' !== $searchPage, (string) ($cta['label'] ?? '')),
+    };
+    // two rows (centered) or a column (sidebar): js/nav.js would see that as „does not fit“ – fixed threshold instead
+    $navAttr = (in_array($hdr, ['sidebar', 'centered'], true) ? ' data-ncss-nav-auto="off"' : '') . ($fit ? ' data-ncss-nav-fit="' . $fit . '"' : '');
+    ?>
+    <nav class="ncss-nav nv-nav<?= 0 === $fit || 'minimal' === $hdr ? ' ncss-nav--compact' : '' ?>" aria-label="<?= e(lt('Hauptnavigation')) ?>"<?= $navAttr ?>>
       <button type="button" class="ncss-nav-toggle" command="show-modal" commandfor="nv-menu" aria-haspopup="dialog" aria-label="<?= e(lt('Menü')) ?>"><span class="ncss-icon ncss-icon-menu" aria-hidden="true"></span></button>
       <dialog id="nv-menu" class="ncss-nav-panel ncss-offcanvas ncss-offcanvas--start" aria-label="<?= e(lt('Menü')) ?>">
         <button type="button" class="ncss-dialog-close" command="close" commandfor="nv-menu" aria-label="<?= e(lt('Menü schließen')) ?>"><span class="ncss-icon ncss-icon-close" aria-hidden="true"></span></button>
