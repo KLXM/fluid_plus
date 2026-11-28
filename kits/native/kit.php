@@ -61,14 +61,14 @@ $values = static function (array $l, array $d, array $rest) use ($colorKeys): ar
 $design['fonts']['ibm-plex-mono'] = ['label' => 'IBM Plex Mono', 'stack' => '"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',
     'fontsource' => 'ibm-plex-mono', 'variable' => false, 'weights' => [400, 500]];
 $design['presets'] = [
-    // „Sand“: white and warm sand, orange and night blue, Lato with IBM Plex Mono – with a fluid touch
+    // „Sand“: white and warm sand, orange and night blue, Inter like NativeCSS (word mark in Dancing Script) – with a fluid touch
     // (section background „Fließend“, wave dividers). Checked AA light and dark.
     'sand' => ['label' => $n('preset_sand'), 'description' => $n('preset_sand_desc'),
         'values' => $values(
             ['#C2410C', '#9A3412', '#FFFFFF', '#FFEDD5', '#1F1A17', '#3D3631', '#6B625B', '#FFFFFF', '#F7F1EA', '#EADFD3', '#1C1410'],
             ['#FB923C', '#FDBA74', '#1A0E05', '#3B2414', '#F7F2EC', '#DDD5CC', '#A89E94', '#14110F', '#1E1915', '#3A3029', '#0E0B09'],
             ['secondary' => '#314164', 'on_secondary' => '#FFFFFF', 'secondary@dark' => '#A9BEF2', 'on_secondary@dark' => '#10182B',
-                'font_body' => 'lato', 'font_head' => 'lato', 'font_mono' => 'ibm-plex-mono', 'heading_weight' => 900, 'heading_tracking' => -2,
+                'font_body' => 'inter', 'font_head' => 'inter', 'font_mono' => 'ibm-plex-mono', 'heading_weight' => 800, 'heading_tracking' => -2,
                 'radius' => 16, 'eyebrow' => 'plain', 'dividers' => 'wave'])],
     'native' => ['label' => 'NativeCSS', 'description' => $n('preset_native_desc'),
         'values' => $values($light, $dark, ['secondary' => '#314164', 'on_secondary' => '#FFFFFF', 'secondary@dark' => '#9DB0D8', 'on_secondary@dark' => '#0A1628',

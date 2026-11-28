@@ -365,5 +365,5 @@
   .nv-brand__mark--icon { background: none !important; padding: 0; }
   .nv-brand__mark--icon img { display: block; inline-size: 2rem; block-size: 2rem; }
   /* word mark next to the icon: the short name, heavy and tight (e.g. „fluid“) */
-  .nv-brand__mark--icon + .nv-brand__name { font-family: var(--f-font-head); font-size: 1.5rem; font-weight: 900; letter-spacing: -.03em; color: var(--f-ink); }
+  .nv-brand__mark--icon + .nv-brand__name { font-family: var(--nv-wordmark-font, var(--f-font-head)); font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; color: var(--f-a); }
 }

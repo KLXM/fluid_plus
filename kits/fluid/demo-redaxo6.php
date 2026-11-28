@@ -926,79 +926,25 @@ return [
         [
             'slug' => 'start', 'title' => 'Start', 'is_home' => true, 'menu' => false,
             'blocks' => [
-                ['type' => 'hero', 'data' => [
-                    'variant' => 'type',
-                    // fluid release in the eyebrow – the placeholder needs the addon fluid_demo (otherwise it would remain raw)
-                    'eyebrow' => class_exists(FluidVersion::class) ? 'fluid {fluid-version} · REDAXO 6 in Entwicklung' : 'REDAXO 6 · in Entwicklung',
-                    'title' => 'REDAXO im Frontend, *einfach*.',
-                    'text' => 'REDAXO 6 räumt unter der Haube auf: PHP 8.5, Composer, Module und Templates als PHP-Klassen. Das macht etwas möglich, das in REDAXO lange gefehlt hat – Seiten direkt auf der Website bearbeiten, mit echten Slices. REDAXO 6 ist noch in Entwicklung – es kann sich noch einiges ändern.',
-                    'button_label' => 'Was sich ändert', 'button_link' => '/was-sich-aendert',
-                    'button2_label' => 'Bearbeiten auf der Website', 'button2_link' => '/bearbeiten',
-                    'points' => "Seit 2004 · MIT-Lizenz\nModule als PHP-Klassen\nBearbeiten im Kontext",
-                ]],
-                ['type' => 'media_text', 'tunes' => ['background' => 'tint'], 'data' => ['variant' => 'right', 'eyebrow' => 'Neu · TipTap', 'title' => 'TipTap meets fluid',
-                    'text' => '<p>Texte schreibt fluid jetzt mit TipTap – direkt auf der Seite, in der Seitenleiste und im Backend derselbe moderne Editor. Klick in den Text, die Leiste schwebt darüber, Formate erscheinen in der echten Gestaltung.</p>',
-                    'list' => "Ein Editor für Website, Backend und YForm\nProfile als PHP-Klassen – versioniert im Git\nBestehende Texte bleiben, wie sie sind",
-                    'button_label' => 'Zur Meldung', 'button_link' => '/tiptap-meets-fluid',
-                    'button2_label' => 'TipTap auf GitHub', 'button2_link' => 'https://github.com/KLXM/tiptap',
-                    'image' => 'fluid-tiptap-leiste.jpg', 'ratio' => '16:9', 'split' => 'media']],
-                // trailer right below the intro (only if the file is in the media pool – it is not part of the kit: fluid:demo --media-dir=…)
-                ...(is_file(Path::media('fluid-trailer-redaxo6.mp4')) ? [
-                    ['type' => 'video', 'tunes' => ['background' => 'dark'], 'data' => ['variant' => 'cinema', 'eyebrow' => 'Trailer',
-                        'title' => 'fluid in fünf Minuten', 'intro' => '', 'video_url' => '', 'video_file' => 'fluid-trailer-redaxo6.mp4', 'poster' => 'fluid-trailer-redaxo6.jpg',
-                        'tracks' => [['file' => 'fluid-trailer-redaxo6.de.vtt', 'lang' => 'de', 'kind' => 'subtitles', 'label' => 'Deutsch']],
-                        'cc_on' => true, 'transcript' => false, 'ratio' => '16-9',
-                        'caption' => 'Englische Texte im Bild, deutsche Untertitel. Foto Frankfurt: Leonhard Niederwimmer / Pixabay', 'text' => '']],
-                ] : []),
-                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Ausprobieren', 'title' => 'Bilder in Form bringen',
-                    'text' => '<p>Unter „Bearbeiten“ wählen Sie beim Bild das Format (16:9, 4:3, quadratisch …), die Darstellung (Bild links, rechts, randlos geteilt) und ziehen die Aufteilung zwischen Bild und Text direkt auf der Seite.</p>',
-                    'list' => "Bildformat in der Seitenleiste\nAufteilung per Ziehen am Bildrand\nDarstellung oben im Block wählen",
-                    'image' => 'fluid-website.jpg', 'ratio' => '16:9', 'split' => 'media']],
-                ['type' => 'features', 'data' => [
-                    'variant' => 'cards', 'eyebrow' => 'fluid', 'title' => 'Modular und erweiterbar',
-                    'intro' => 'fluid baut nichts um: Vorhandene Module und Templates laufen weiter. Nur wer die eigenen Funktionen von fluid nutzen möchte, passt wenig an.',
-                    'size' => 'm',
-                    'items' => [
-                        ['icon' => 'puzzle-piece', 'title' => 'Normale REDAXO-Module', 'text' => 'Module von REDAXO 6 laufen ohne Änderung mit – auf der Website bearbeitet in derselben Seitenleiste wie die Elemente.', 'link_label' => 'Native Module', 'link' => '/native-module'],
-                        ['icon' => 'code', 'title' => 'Elemente sind Module', 'text' => 'Ein Element ist ein ganz normales REDAXO-Modul mit kleinen Extras von fluid: Text direkt auf der Seite bearbeiten ($this->edit(\'feld\')), Darstellungen zur Auswahl, Hintergrund und Abstände je Abschnitt.', 'link_label' => 'Elemente ansehen', 'link' => '/elemente'],
-                        ['icon' => 'layout', 'title' => 'Eigenes Template', 'text' => 'Bearbeiten auf der Website klappt mit jedem Template. Für die Elemente und das Design von fluid kommen zwei Zeilen dazu: KitHead::htmlAttributes() und KitHead::render().', 'link_label' => 'Module und Templates', 'link' => '/module-templates'],
-                        ['icon' => 'plugs-connected', 'title' => 'Erweitern wie im Core', 'text' => 'Gestaltung als austauschbares Kit, Erweiterungen über Extension Points und Attribute – so, wie REDAXO 6 selbst erweitert wird.', 'link_label' => 'Eigenes Kit', 'link' => '/eigenes-kit'],
-                    ],
-                ]],
-                ['type' => 'features', 'data' => [
-                    'variant' => 'cards', 'eyebrow' => 'Unter der Haube', 'title' => 'Was REDAXO 6 mitbringt',
-                    'intro' => 'Ein modernes Fundament – vertraut für alle, die REDAXO kennen, und ohne Altlasten.',
-                    'size' => 'm',
-                    'items' => [
-                        ['icon' => 'package', 'title' => 'Composer von Anfang an', 'text' => 'Der Core ist das Paket redaxo/core, ein Projekt entsteht mit composer create-project. AddOns sind Composer-Pakete – installiert heißt aktiv.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'code', 'title' => 'Module und Templates als Klassen', 'text' => 'Mit #[AsModule] und #[AsTemplate] liegen sie als PHP-Dateien im Projekt – versioniert im Git statt als Code in der Datenbank.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'terminal-window', 'title' => 'console migrate', 'text' => 'Ein Befehl bringt die Datenbank auf den Stand des Codes: Tabellen werden beschrieben statt per SQL geändert, einmalige Schritte laufen als Migrationen.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'tree-structure', 'title' => 'Struktur im Core', 'text' => 'Kategorien, Artikel, Slices, Arbeitsversion und Historie gehören zum Kern – kein AddOn „structure“ mehr.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'fingerprint', 'title' => 'Passkeys', 'text' => 'Anmelden am Backend ohne Passwort – mit Fingerabdruck, Gesichtserkennung oder Sicherheitsschlüssel (WebAuthn).', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'shield-check', 'title' => 'Betriebsmodi', 'text' => 'dev, live und hardened über .env: ausführliche Fehler in der Entwicklung, gehärtetes Backend auf dem Server.', 'link_label' => '', 'link' => ''],
-                    ],
-                ]],
-                ['type' => 'stats', 'tunes' => ['background' => 'muted'], 'data' => [
-                    'variant' => 'row', 'eyebrow' => 'In Zahlen', 'title' => 'REDAXO auf einen Blick', 'intro' => '',
-                    'items' => [
-                        ['value' => '2004', 'label' => 'erste Version', 'text' => 'Content-Management seit über 20 Jahren'],
-                        ['value' => '8.5', 'label' => 'PHP mindestens', 'text' => 'für REDAXO 6'],
-                        ['value' => 'MIT', 'label' => 'Lizenz', 'text' => 'frei nutzbar, auch kommerziell'],
-                        ['value' => '6.x', 'label' => 'Entwicklungszweig', 'text' => 'redaxo/core auf GitHub'],
-                    ],
-                ]],
-                ['type' => 'layout', 'data' => ['preset' => '2-1', 'valign' => 'center', 'gap' => 'normal', 'stack' => 'default', 'reverse' => false],
-                    'children' => [
-                        [1, ['type' => 'richtext', 'data' => [
-                            'variant' => 'standard', 'eyebrow' => 'Warum jetzt', 'title' => 'Zeit für ein neues Bearbeiten', 'intro' => '',
-                            'text' => '<p>In REDAXO 5 war ein Modul freier PHP-Code: Eingabe und Ausgabe ganz in der Hand der Entwickler. Das ist flexibel – aber kein Editor weiß, welche Felder ein Modul hat.</p><p>In REDAXO 6 ist ein Modul eine <strong>Klasse</strong>. Damit kann es ein <strong>Feldschema</strong> mitbringen – und aus dem Schema entstehen Backend-Formular, Bearbeiten auf der Website und Live-Vorschau.</p>',
-                            'measure' => 'normal', 'meta' => '', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                        ]]],
-                        [2, ['type' => 'quote', 'tunes' => ['background' => 'tint'], 'data' => ['variant' => 'single', 'eyebrow' => '', 'title' => '', 'items' => [
-                            ['text' => 'Die Redaktion sieht, was sie ändert – und die Entwickler behalten Module, Templates und Daten im Griff.', 'name' => 'Leitgedanke', 'role' => 'fluid für REDAXO 6', 'image' => null],
-                        ]]]],
-                    ],
-                ],
+                ['type' => 'hero', 'tunes' => ['background' => 'fluid'], 'data' => ['variant' => 'type', 'eyebrow' => class_exists(FluidVersion::class) ? 'fluid {fluid-version} · für REDAXO 6' : 'für REDAXO 6', 'title' => 'Bearbeiten. Direkt auf der *Seite.*', 'text' => 'fluid bringt das Bearbeiten auf die Website – für REDAXO 6. Text anklicken, ändern, veröffentlichen. Mit echten Slices, Arbeitsversion und den Rechten aus dem Backend.', 'button_label' => 'So funktioniert’s', 'button_link' => '/bearbeiten', 'button2_label' => 'Auf GitHub', 'button2_link' => 'https://github.com/KLXM/fluid', 'points' => 'Open Source · MIT
+Für REDAXO 6
+fluid und fluid plus']],
+                ['type' => 'logos', 'data' => ['variant' => 'marquee', 'eyebrow' => '', 'title' => '', 'items' => [['name' => 'Bearbeiten auf der Seite', 'link' => '', 'image' => null], ['name' => 'Arbeitsversion', 'link' => '', 'image' => null], ['name' => 'Versionen', 'link' => '', 'image' => null], ['name' => 'Rechte', 'link' => '', 'image' => null], ['name' => 'Kits', 'link' => '', 'image' => null], ['name' => 'Mehrsprachig', 'link' => '', 'image' => null], ['name' => 'Barrierearm', 'link' => '', 'image' => null], ['name' => 'TipTap', 'link' => '', 'image' => null], ['name' => 'NativeCSS', 'link' => '', 'image' => null], ['name' => 'Open Source', 'link' => '', 'image' => null]]]],
+                ['type' => 'scrolly', 'data' => ['variant' => 'left', 'eyebrow' => '#direktaufderseite', 'title' => 'Vier Schritte. Eine geänderte Seite.', 'intro' => '', 'ratio' => '16:9', 'items' => [['eyebrow' => '01', 'title' => 'Anklicken.', 'text' => '<p>Auf der Website auf „Bearbeiten“ – und jeder Abschnitt zeigt, was sich ändern lässt. Kein Backend, kein Suchen nach der richtigen Seite.</p>', 'image' => 'fluid-website.jpg'], ['eyebrow' => '02', 'title' => 'Tippen.', 'text' => '<p>Text direkt an der Stelle ändern, wo er steht. TipTap schwebt darüber, die Formate erscheinen in der echten Gestaltung.</p>', 'image' => 'fluid-tiptap-seite.jpg'], ['eyebrow' => '03', 'title' => 'Umstellen.', 'text' => '<p>Elemente einfügen, verschieben, eine andere Darstellung wählen. Alle Felder stehen in der Seitenleiste – gegliedert in Inhalt, Darstellung und Abschnitt.</p>', 'image' => 'fluid-tiptap-seitenleiste.jpg'], ['eyebrow' => '04', 'title' => 'Veröffentlichen.', 'text' => '<p>Alles landet erst in der Arbeitsversion des Cores. Ein Klick auf „Veröffentlichen“, und Besucher sehen die neue Seite.</p>', 'image' => 'fluid-backend-status.jpg']]]],
+                ['type' => 'cards', 'data' => ['variant' => 'stack', 'eyebrow' => '#derkern', 'title' => 'Was fluid allein kann.', 'intro' => '', 'ratio' => '16:9', 'size' => 'm', 'items' => [['eyebrow' => 'Module bleiben Module', 'title' => 'Elemente sind REDAXO-Module.', 'text' => 'Eine Klasse mit #[AsModule], Feldern als Attributen und output(). Gewöhnliche Module laufen ohne Änderung mit.', 'image' => 'fluid-backend-raster.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => 'Arbeitsversion', 'title' => 'Erst Entwurf, dann live.', 'text' => 'Änderungen landen in der Arbeitsversion des Cores. Versionen lassen sich vergleichen und zurückholen.', 'image' => 'fluid-backend-status.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => 'Rechte', 'title' => 'Rechte wie im Backend.', 'text' => 'Wer was darf, regeln Rollen und Kategorien des Cores – auf der Website genauso wie im Backend.', 'image' => 'fluid-backend-baum.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => 'Formulare', 'title' => 'Lange Formulare, klar gegliedert.', 'text' => 'Reiter, Abschnitte mit #[Fieldset] des Cores und Felder, die nur bei Bedarf erscheinen.', 'image' => 'fluid-yform-maske.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => 'Text-Editor', 'title' => 'TipTap überall.', 'text' => 'Derselbe Editor auf der Website, in der Seitenleiste, im Backend und in YForm.', 'image' => 'fluid-tiptap-leiste.jpg', 'link' => '', 'link_label' => '']]]],
+                ['type' => 'pricing', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => '#startpaket', 'title' => 'Zwei Pakete. Beide frei.', 'intro' => 'Keine Preise, keine Lizenzgebühren – beide unter MIT-Lizenz.', 'note' => 'Installation mit Composer: klxm/fluid für den Kern, klxm/fluid_plus für alles.', 'rows' => [], 'items' => [['name' => 'fluid', 'badge' => '', 'price' => 'Kern', 'period' => '', 'text' => 'Bearbeiten auf der Website – mit Ihren eigenen Modulen und Templates.', 'features' => 'Bearbeiten direkt auf der Seite
+Arbeitsversion, Versionen, Rechte
+Seitenbaum und Seiteneinstellungen
+Kit-System
+Erweiterbar: Dialoge, Panels, API', 'highlight' => false, 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/fluid'], ['name' => 'fluid plus', 'badge' => 'Alles drin', 'price' => 'Komplett', 'period' => '', 'text' => 'Das Startpaket für ganze Websites.', 'features' => 'Kits mit 31 Elementen
+News, Suche, Glossar, Diagramme
+Formulare und Daten mit YForm
+Websites, Domains und SEO
+MCP-Werkzeuge für KI-Assistenten', 'highlight' => true, 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/fluid_plus']]]],
+                ['type' => 'cards', 'data' => ['variant' => 'scroll', 'eyebrow' => '#kits', 'title' => 'Elemente für jede Seite.', 'intro' => '', 'ratio' => '16:9', 'size' => 'm', 'items' => [['eyebrow' => '', 'title' => 'News', 'text' => 'Beiträge mit Datum, Autor und Schlagworten, sortiert nach Datum.', 'image' => 'fluid-blog.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => '', 'title' => 'Formulare in Schritten', 'text' => 'Formulare aus YForm, auf Wunsch in mehreren Schritten.', 'image' => 'fluid-formular-schritte.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => '', 'title' => 'Daten auf der Website', 'text' => 'Datensätze anlegen und ändern, ohne ins Backend zu gehen.', 'image' => 'fluid-bearbeiten-datensatz.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => '', 'title' => 'Style-Editor', 'text' => 'Farben, Schriften und Formen live auf der Seite, mit Kontrastprüfung.', 'image' => 'fluid-design.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => '', 'title' => 'Textformate', 'text' => 'Die Formate kommen aus dem Kit – in seiner echten Gestaltung.', 'image' => 'fluid-tiptap-native.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => '', 'title' => 'Video', 'text' => 'Videos schneiden, Vorschaubild und Untertitel – direkt im Medienpool.', 'image' => 'fluid-video-panel.jpg', 'link' => '', 'link_label' => '']]]],
+                ['type' => 'quote', 'data' => ['variant' => 'reveal', 'eyebrow' => '', 'title' => '', 'items' => [['text' => 'Ihre Inhalte. Ihr Server. Ihr REDAXO.', 'name' => '', 'role' => '', 'image' => null]]]],
+                ['type' => 'stats', 'tunes' => ['background' => 'fluid'], 'data' => ['variant' => 'row', 'eyebrow' => 'In Zahlen', 'title' => 'Klein im Kern. Groß im Paket.', 'intro' => '', 'items' => [['value' => '31', 'label' => 'Elemente', 'text' => 'in den Kits von fluid plus'], ['value' => '96', 'label' => 'Komponenten', 'text' => 'von NativeCSS'], ['value' => '91', 'label' => 'Tests', 'text' => 'für fluid und fluid plus'], ['value' => '330+', 'label' => 'Commits', 'text' => 'seit dem 8. Oktober 2026']]]],
+                ['type' => 'steps', 'data' => ['variant' => 'timeline', 'eyebrow' => '#fahrplan', 'title' => 'Wie es weitergeht.', 'intro' => '', 'items' => [['meta' => 'Okt. 2026', 'title' => 'Erste Fassung', 'text' => 'Bearbeiten auf der Website, Kits und Elemente – aus KLXM Studio nach REDAXO 6 gebracht.', 'icon' => ''], ['meta' => 'Nov. 2026', 'title' => 'Beta und Schnitt', 'text' => 'Schlanker Kern, fluid plus für den Rest, eigenständige AddOns für alle.', 'icon' => ''], ['meta' => 'mit REDAXO 6', 'title' => 'fluid 1.0', 'text' => 'Die erste stabile Fassung – zusammen mit REDAXO 6.', 'icon' => ''], ['meta' => 'danach', 'title' => 'fluid 1.1', 'text' => 'Auch gewöhnliche Module direkt auf der Seite bearbeiten.', 'icon' => '']]]],
                 $cta,
             ],
         ],

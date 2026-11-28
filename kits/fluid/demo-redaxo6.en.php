@@ -1029,4 +1029,104 @@ Shift everything by a few seconds',
     'fluid, KLXM Studio, REDAXO 6' => 'fluid, KLXM Studio, REDAXO 6',
     'Erst eine Idee, dann ein eigenes CMS, dann der Weg zu REDAXO: wie KLXM Studio den Anstoß für fluid gab.' => 'First an idea, then a CMS of our own, then the way to REDAXO: how KLXM Studio triggered fluid.',
     '<p class="t-lead">Am Anfang stand eine einfache Idee: Inhalte dort bearbeiten, wo sie stehen – auf der Website, nicht in einem Backend daneben.</p><h2>Die Idee</h2><p>Redaktionen denken in Seiten, nicht in Formularen. Sie wollen einen Text anklicken und ändern, ein Bild austauschen, einen Abschnitt verschieben – und dabei sehen, wie es aussieht. Das Backend bleibt für Technik und Betrieb, die Redaktion bleibt auf der Website.</p><h2>Ein eigenes CMS: KLXM Studio</h2><p>Um die Idee ohne Kompromisse umzusetzen, haben wir ein eigenes CMS gebaut: <strong>KLXM Studio</strong>, ein schlankes Multi-Site-CMS ohne Framework. Bearbeitet wird direkt auf der Website, mit Blockeditor, Entwurf, Versionen und Veröffentlichen. Die Gestaltung kommt aus Kits, ein Style-Editor passt Farben und Schriften an. Seit dem 26. September 2026 ist KLXM Studio öffentlich, unter MIT-Lizenz.</p><h2>Der Auslöser</h2><p>KLXM Studio hat im Alltag mit echten Websites gezeigt, dass das Konzept trägt. Damit war die Frage nicht mehr, ob Bearbeiten auf der Website funktioniert – sondern warum es das für REDAXO nicht gibt. Und REDAXO 6 entsteht gerade neu: Module als Klassen, Felder als Attribute, ein moderner Core. Der richtige Moment.</p><h2>fluid für REDAXO 6</h2><p>Am 8. Oktober 2026 entstand die erste Fassung von fluid. Vieles kam aus KLXM Studio: das Bearbeiten auf der Seite, der Style-Editor, die Kits und ihre Elemente. Neu war der REDAXO-Weg: Jedes Element ist ein echter Slice, jedes Feld ein Attribut des Cores, der Entwurf ist die Arbeitsversion des Cores, die Rechte sind die des Backends.</p><h2>Gewachsen – und wieder geschärft</h2><p>In sieben Wochen kamen über 330 Commits zusammen: Adressen und Domains, SEO, News, Suche, Glossar, Diagramme, YForm auf der Website, TipTap als Text-Editor. Dann kam der Schnitt: fluid wurde wieder schlank, fluid plus bringt den Rest, und vieles steckt jetzt in eigenen AddOns für alle – mehr dazu im Beitrag „Vom All-in-one-AddOn zum Werkzeug“.</p><h2>Wie es weitergeht</h2><p>Das Ziel ist fluid 1.0 zusammen mit REDAXO 6. Für fluid 1.1 ist vorgemerkt, auch gewöhnliche Module direkt auf der Seite zu bearbeiten. Und KLXM Studio entwickelt sich weiter – gute Ideen wandern von dort zu fluid, zuletzt die Gliederung der Element-Formulare in Reiter und Abschnitte.</p>' => '<p class="t-lead">It all started with a simple idea: edit content where it is – on the website, not in a backend next to it.</p><h2>The idea</h2><p>Editors think in pages, not in forms. They want to click a text and change it, swap an image, move a section – and see how it looks while doing so. The backend stays for technology and operations, the editors stay on the website.</p><h2>A CMS of our own: KLXM Studio</h2><p>To put the idea into practice without compromise, we built a CMS of our own: <strong>KLXM Studio</strong>, a lean multi-site CMS without a framework. Editing happens right on the website, with a block editor, drafts, versions and publishing. The look comes from kits, a style editor adjusts colours and fonts. KLXM Studio has been public since 26 September 2026, under the MIT licence.</p><h2>The trigger</h2><p>In everyday use with real websites, KLXM Studio showed that the concept works. So the question was no longer whether editing on the website works – but why REDAXO does not have it. And REDAXO 6 is being rebuilt right now: modules as classes, fields as attributes, a modern core. The right moment.</p><h2>fluid for REDAXO 6</h2><p>The first version of fluid was created on 8 October 2026. Much of it came from KLXM Studio: editing on the page, the style editor, the kits and their elements. What was new was the REDAXO way: every element is a real slice, every field an attribute of the core, the draft is the core’s working version, the permissions are those of the backend.</p><h2>Grown – and sharpened again</h2><p>In seven weeks more than 330 commits came together: addresses and domains, SEO, news, search, glossary, charts, YForm on the website, TipTap as the text editor. Then came the cut: fluid became lean again, fluid plus brings the rest, and much of it now lives in separate addons for everyone – more in the post “From all-in-one addon to tool”.</p><h2>What comes next</h2><p>The goal is fluid 1.0 together with REDAXO 6. For fluid 1.1 we plan to edit ordinary modules right on the page as well. And KLXM Studio keeps evolving – good ideas travel from there to fluid, most recently the structuring of element forms into tabs and sections.</p>',
+    // home page as a story (28.11.2026)
+    'Bearbeiten. Direkt auf der *Seite.*' => 'Edit. Right on the *page.*',
+    'fluid bringt das Bearbeiten auf die Website – für REDAXO 6. Text anklicken, ändern, veröffentlichen. Mit echten Slices, Arbeitsversion und den Rechten aus dem Backend.' => 'fluid brings editing to the website – for REDAXO 6. Click a text, change it, publish. With real slices, the working version and the permissions from the backend.',
+    'So funktioniert’s' => 'How it works',
+    'Auf GitHub' => 'On GitHub',
+    'Open Source · MIT
+Für REDAXO 6
+fluid und fluid plus' => 'Open source · MIT
+For REDAXO 6
+fluid and fluid plus',
+    'Bearbeiten auf der Seite' => 'Editing on the page',
+    'Arbeitsversion' => 'Working version',
+    'Versionen' => 'Versions',
+    'Rechte' => 'Permissions',
+    'Kits' => 'Kits',
+    'Mehrsprachig' => 'Multilingual',
+    'Barrierearm' => 'Accessible',
+    'TipTap' => 'TipTap',
+    'NativeCSS' => 'NativeCSS',
+    'Open Source' => 'Open source',
+    'Vier Schritte. Eine geänderte Seite.' => 'Four steps. One changed page.',
+    'Anklicken.' => 'Click.',
+    '<p>Auf der Website auf „Bearbeiten“ – und jeder Abschnitt zeigt, was sich ändern lässt. Kein Backend, kein Suchen nach der richtigen Seite.</p>' => '<p>Tap “Bearbeiten” on the website – and every section shows what can be changed. No backend, no hunting for the right page.</p>',
+    'Tippen.' => 'Type.',
+    '<p>Text direkt an der Stelle ändern, wo er steht. TipTap schwebt darüber, die Formate erscheinen in der echten Gestaltung.</p>' => '<p>Change the text right where it is. TipTap floats above it, the formats appear in the real design.</p>',
+    'Umstellen.' => 'Rearrange.',
+    '<p>Elemente einfügen, verschieben, eine andere Darstellung wählen. Alle Felder stehen in der Seitenleiste – gegliedert in Inhalt, Darstellung und Abschnitt.</p>' => '<p>Insert elements, move them, choose another display. All fields are in the sidebar – structured into content, appearance and section.</p>',
+    'Veröffentlichen.' => 'Publish.',
+    '<p>Alles landet erst in der Arbeitsversion des Cores. Ein Klick auf „Veröffentlichen“, und Besucher sehen die neue Seite.</p>' => '<p>Everything goes into the core’s working version first. One click on “Veröffentlichen” and visitors see the new page.</p>',
+    'Was fluid allein kann.' => 'What fluid does on its own.',
+    'Module bleiben Module' => 'Modules stay modules',
+    'Elemente sind REDAXO-Module.' => 'Elements are REDAXO modules.',
+    'Eine Klasse mit #[AsModule], Feldern als Attributen und output(). Gewöhnliche Module laufen ohne Änderung mit.' => 'A class with #[AsModule], fields as attributes and output(). Ordinary modules work unchanged.',
+    'Erst Entwurf, dann live.' => 'Draft first, then live.',
+    'Änderungen landen in der Arbeitsversion des Cores. Versionen lassen sich vergleichen und zurückholen.' => 'Changes go into the core’s working version. Versions can be compared and restored.',
+    'Rechte wie im Backend.' => 'Permissions like in the backend.',
+    'Wer was darf, regeln Rollen und Kategorien des Cores – auf der Website genauso wie im Backend.' => 'Who may do what is set by the core’s roles and categories – on the website just like in the backend.',
+    'Lange Formulare, klar gegliedert.' => 'Long forms, clearly structured.',
+    'Reiter, Abschnitte mit #[Fieldset] des Cores und Felder, die nur bei Bedarf erscheinen.' => 'Tabs, sections with the core’s #[Fieldset] and fields that only appear when needed.',
+    'Text-Editor' => 'Text editor',
+    'TipTap überall.' => 'TipTap everywhere.',
+    'Derselbe Editor auf der Website, in der Seitenleiste, im Backend und in YForm.' => 'The same editor on the website, in the sidebar, in the backend and in YForm.',
+    'Zwei Pakete. Beide frei.' => 'Two packages. Both free.',
+    'Keine Preise, keine Lizenzgebühren – beide unter MIT-Lizenz.' => 'No prices, no licence fees – both under the MIT licence.',
+    'Installation mit Composer: klxm/fluid für den Kern, klxm/fluid_plus für alles.' => 'Install with Composer: klxm/fluid for the core, klxm/fluid_plus for everything.',
+    'Kern' => 'Core',
+    'Bearbeiten auf der Website – mit Ihren eigenen Modulen und Templates.' => 'Editing on the website – with your own modules and templates.',
+    'Bearbeiten direkt auf der Seite
+Arbeitsversion, Versionen, Rechte
+Seitenbaum und Seiteneinstellungen
+Kit-System
+Erweiterbar: Dialoge, Panels, API' => 'Editing right on the page
+Working version, versions, permissions
+Page tree and page settings
+Kit system
+Extensible: dialogs, panels, API',
+    'Alles drin' => 'All in',
+    'Komplett' => 'Complete',
+    'Das Startpaket für ganze Websites.' => 'The starter package for whole websites.',
+    'Kits mit 31 Elementen
+News, Suche, Glossar, Diagramme
+Formulare und Daten mit YForm
+Websites, Domains und SEO
+MCP-Werkzeuge für KI-Assistenten' => 'Kits with 31 elements
+News, search, glossary, charts
+Forms and data with YForm
+Websites, domains and SEO
+MCP tools for AI assistants',
+    'Elemente für jede Seite.' => 'Elements for every page.',
+    'News' => 'News',
+    'Beiträge mit Datum, Autor und Schlagworten, sortiert nach Datum.' => 'Posts with date, author and tags, sorted by date.',
+    'Formulare in Schritten' => 'Forms in steps',
+    'Formulare aus YForm, auf Wunsch in mehreren Schritten.' => 'Forms from YForm, in several steps if you like.',
+    'Daten auf der Website' => 'Data on the website',
+    'Datensätze anlegen und ändern, ohne ins Backend zu gehen.' => 'Create and change records without going to the backend.',
+    'Style-Editor' => 'Style editor',
+    'Farben, Schriften und Formen live auf der Seite, mit Kontrastprüfung.' => 'Colours, fonts and shapes live on the page, with a contrast check.',
+    'Textformate' => 'Text formats',
+    'Die Formate kommen aus dem Kit – in seiner echten Gestaltung.' => 'The formats come from the kit – in its real design.',
+    'Video' => 'Video',
+    'Videos schneiden, Vorschaubild und Untertitel – direkt im Medienpool.' => 'Trim videos, poster image and subtitles – right in the media pool.',
+    'Ihre Inhalte. Ihr Server. Ihr REDAXO.' => 'Your content. Your server. Your REDAXO.',
+    'Klein im Kern. Groß im Paket.' => 'Small at the core. Big in the package.',
+    'in den Kits von fluid plus' => 'in the kits of fluid plus',
+    'Komponenten' => 'Components',
+    'von NativeCSS' => 'from NativeCSS',
+    'Tests' => 'Tests',
+    'für fluid und fluid plus' => 'for fluid and fluid plus',
+    'seit dem 8. Oktober 2026' => 'since 8 October 2026',
+    'Wie es weitergeht.' => 'What comes next.',
+    'Okt. 2026' => 'Oct 2026',
+    'Erste Fassung' => 'First version',
+    'Bearbeiten auf der Website, Kits und Elemente – aus KLXM Studio nach REDAXO 6 gebracht.' => 'Editing on the website, kits and elements – brought from KLXM Studio to REDAXO 6.',
+    'Nov. 2026' => 'Nov 2026',
+    'Beta und Schnitt' => 'Beta and the cut',
+    'Schlanker Kern, fluid plus für den Rest, eigenständige AddOns für alle.' => 'Lean core, fluid plus for the rest, standalone addons for everyone.',
+    'mit REDAXO 6' => 'with REDAXO 6',
+    'Die erste stabile Fassung – zusammen mit REDAXO 6.' => 'The first stable version – together with REDAXO 6.',
+    'danach' => 'after that',
+    'Auch gewöhnliche Module direkt auf der Seite bearbeiten.' => 'Edit ordinary modules right on the page as well.',
 ];
