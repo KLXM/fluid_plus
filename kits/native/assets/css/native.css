@@ -360,4 +360,10 @@
   @media (prefers-reduced-motion: reduce) { .sec.bg-fluid::before, .sec.bg-fluid::after { animation: none; will-change: auto; } }
   html:not(.has-motion) .sec.bg-fluid::before, html:not(.has-motion) .sec.bg-fluid::after { animation: none; }
   @media (forced-colors: active) { .sec.bg-fluid::before, .sec.bg-fluid::after { display: none; } }
+
+  /* Brand mark from the favicon (website settings): no tile, the icon itself */
+  .nv-brand__mark--icon { background: none !important; padding: 0; }
+  .nv-brand__mark--icon img { display: block; inline-size: 2rem; block-size: 2rem; }
+  /* word mark next to the icon: the short name, heavy and tight (e.g. „fluid“) */
+  .nv-brand__mark--icon + .nv-brand__name { font-family: var(--f-font-head); font-size: 1.5rem; font-weight: 900; letter-spacing: -.03em; color: var(--f-ink); }
 }

@@ -65,7 +65,12 @@ return static function (ArticleContent $content): void {
             $h .= '<span class="nv-brand__logo' . ('' !== $dark ? ' nv-brand__logo--light' : '') . '">' . $light . '</span>'
                 . ('' !== $dark ? '<span class="nv-brand__logo nv-brand__logo--dark">' . $dark . '</span>' : '') . '<span class="sr-only">' . e($name) . '</span>';
         } else {
-            $h .= '<span class="nv-brand__mark" aria-hidden="true">' . e(mb_strtoupper(mb_substr(fluid_name(true), 0, 1))) . '</span><span class="nv-brand__name">' . e(fluid_name(true)) . '</span>';
+            // without a logo: favicon (website settings) or the first letter as mark, the short name as word mark
+            $icon = (string) setting('favicon', '');
+            $h .= ('' !== $icon
+                ? '<span class="nv-brand__mark nv-brand__mark--icon" aria-hidden="true"><img src="' . e(\Redaxo\Core\Filesystem\Url::media($icon)) . '" alt="" width="32" height="32"></span>'
+                : '<span class="nv-brand__mark" aria-hidden="true">' . e(mb_strtoupper(mb_substr(fluid_name(true), 0, 1))) . '</span>')
+                . '<span class="nv-brand__name">' . e(fluid_name(true)) . '</span>';
         }
 
         return $h . '<span class="sr-only"> – ' . e(lt('Startseite')) . '</span></a>';
