@@ -151,7 +151,7 @@ return static function (ArticleContent $content): void {
       <?= $prefs ? $prefsEl($menu ? 'nv-prefs' : 'nv-prefs nv-prefs--always') : '' ?>
       <?= $langList('nv-langs', true) ?>
       <?php if ('' !== $searchPage): ?><a class="nv-icon-link" href="<?= e(link_href($searchPage)) ?>" title="<?= e(lt('Suche')) ?>"><?= icon('magnifying-glass') ?><span class="sr-only"><?= e(lt('Suche')) ?></span></a><?php endif ?>
-      <?php if ($cta): ?><a class="ncss-btn ncss-btn--primary nv-head-cta" <?= fluid_link_attrs($cta['link']) ?>><?= e($cta['label']) ?></a><?php endif ?>
+      <?php if ($cta): ?><a class="ncss-btn ncss-btn--ghost nv-head-cta" <?= fluid_link_attrs($cta['link']) ?>><?= e($cta['label']) ?></a><?php endif ?>
     </div>
   </div>
 </header>

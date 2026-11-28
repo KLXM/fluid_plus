@@ -73,7 +73,7 @@ $design['presets'] = [
         'values' => $values(
             ['#C2410C', '#9A3412', '#FFFFFF', '#FFEDD5', '#1F1A17', '#3D3631', '#6B625B', '#FFFFFF', '#F7F1EA', '#EADFD3', '#1C1410'],
             ['#FB923C', '#FDBA74', '#1A0E05', '#3B2414', '#F7F2EC', '#DDD5CC', '#A89E94', '#14110F', '#1E1915', '#3A3029', '#0E0B09'],
-            ['secondary' => '#314164', 'on_secondary' => '#FFFFFF', 'secondary@dark' => '#A9BEF2', 'on_secondary@dark' => '#10182B',
+            ['secondary' => '#F2600C', 'on_secondary' => '#1F1A17', 'secondary@dark' => '#FFB38A', 'on_secondary@dark' => '#1A0E05',
                 'font_body' => 'inter', 'font_head' => 'inter', 'font_mono' => 'ibm-plex-mono', 'heading_weight' => 800, 'heading_tracking' => -2,
                 'radius' => 16, 'eyebrow' => 'plain', 'dividers' => 'wave', 'logo_size' => 'large'])],
     'native' => ['label' => 'NativeCSS', 'description' => $n('preset_native_desc'),

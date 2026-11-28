@@ -383,6 +383,14 @@
   html:not(.has-motion) .sec.bg-fluid::before, html:not(.has-motion) .sec.bg-fluid::after, html:not(.has-motion) .sec--hero.bg-fluid .nv-hero::after { animation: none; }
   @media (forced-colors: active) { .sec.bg-fluid::before, .sec.bg-fluid::after, .sec--hero.bg-fluid .nv-hero::after { display: none; } }
 
+  /* Quiet header: „Darstellung“ without a frame, call to action as a link with an arrow – the menu stays the loudest thing */
+  .ncss-topbar-actions .nv-prefs .ncss-preferences-toggle { border-color: transparent; background: none; }
+  .ncss-topbar-actions .nv-prefs .ncss-preferences-toggle:hover { background: var(--ncss-color-bg-subtle); }
+  .nv-head-cta { color: var(--f-a); font-weight: 650; border-color: transparent; background: none; }
+  .nv-head-cta::after { content: "→"; margin-inline-start: .35em; transition: translate .2s; }
+  .nv-head-cta:hover { background: var(--ncss-color-bg-subtle); color: var(--f-a-strong); }
+  .nv-head-cta:hover::after { translate: .15em 0; }
+
   /* Brand mark from the favicon (website settings): no tile, the icon itself */
   .nv-brand__mark--icon { background: none !important; padding: 0; }
   .nv-brand__mark--icon img { display: block; inline-size: 2rem; block-size: 2rem; }

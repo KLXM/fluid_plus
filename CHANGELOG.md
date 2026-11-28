@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta.13 – 2026-11-29
+
+- **Vorlage „Oranje“: Zweitfarbe Rennorange** (`#F2600C`, dunkle Schrift darauf; im Dunkelmodus Pfirsich `#FFB38A`) statt Marineblau – Verläufe und Flächen bleiben in der Orange-Familie.
+- **Ruhigere Kopfleiste:** „Darstellung“ ohne Rahmen, Handlungsaufruf im Kopf als Link mit Pfeil statt voller Knopf.
+- **NativeCSS 1.5.0** (offizielles Release, enthält #14 und #15); der iOS-Fix im Videoplayer bleibt lokal.
+
 ## 1.0.0-beta.12 – 2026-11-28
 
 - Abschnittstrennungen (Welle, Bogen, Schräge, Zickzack) greifen jetzt auch nach einem Abschnitt mit Hintergrund „Fließend“ (vorher harte Kante).
