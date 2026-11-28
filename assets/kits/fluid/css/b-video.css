@@ -2,9 +2,9 @@
 
 /* Subtitles and transcript */
 .vembed video::cue { font-family: var(--font-body, system-ui, sans-serif); background: rgb(0 0 0 / .78); line-height: 1.35; }
-.vtranscript { margin-top: .75rem; border-top: 1px solid var(--c-line, rgb(0 0 0 / .12)); padding-top: .5rem; }
+.vtranscript { margin-top: .75rem; border-top: 1px solid var(--f-line, rgb(0 0 0 / .12)); padding-top: .5rem; }
 .vtranscript summary { cursor: pointer; font-weight: 600; padding: .25rem 0; width: fit-content; }
-.vtranscript__body { max-height: 22rem; overflow: auto; padding: .25rem 0 0; max-width: 70ch; color: var(--c-muted, inherit); }
+.vtranscript__body { max-height: 22rem; overflow: auto; padding: .25rem 0 0; max-width: 70ch; color: var(--f-muted, inherit); }
 .vtranscript__body p { margin: 0 0 .75em; }
 
 /* Audio (display „Audio“ in the block „Video & Audio“): browser player, cover next to it */
