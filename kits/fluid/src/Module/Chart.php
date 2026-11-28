@@ -2,7 +2,7 @@
 
 namespace Klxm\FluidPlus\Kit\Fluid\Module;
 
-use Klxm\Fluid\Chart\Chart as Charts;
+use Klxm\FluidPlus\Chart\Chart as Charts;
 use Klxm\Fluid\Field\AsFluidBlock;
 use Klxm\Fluid\Field\Checkbox;
 use Klxm\Fluid\Field\Choice;

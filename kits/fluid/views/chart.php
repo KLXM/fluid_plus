@@ -1,6 +1,6 @@
 <?php
-/** Chart: standard (below the header) · split (header and intro left, chart right). Output Klxm\Fluid\Chart\Chart. @var \Klxm\Fluid\Block $b  @var array $d */
-use Klxm\Fluid\Chart\Chart as Charts;
+/** Chart: standard (below the header) · split (header and intro left, chart right). Output Klxm\FluidPlus\Chart\Chart. @var \Klxm\Fluid\Block $b  @var array $d */
+use Klxm\FluidPlus\Chart\Chart as Charts;
 use Klxm\FluidPlus\Kit\Fluid\Module\Chart;
 use Redaxo\Core\Translation\I18n;
 

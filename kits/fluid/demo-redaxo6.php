@@ -319,7 +319,7 @@ $code = [
         }
         CODE,
     'chartRender' => <<<'CODE'
-        use Klxm\Fluid\Chart\Chart;
+        use Klxm\FluidPlus\Chart\Chart;
 
         echo Chart::render([
             'type' => 'line',                              // line | area | bar | hbar | pie | donut
@@ -331,8 +331,8 @@ $code = [
         CODE,
     'chartSource' => (string) file_get_contents(__DIR__ . '/src/ChartSources.php'),
     'chartEngine' => <<<'CODE'
-        use Klxm\Fluid\Chart\Attribute\AsFluidChartEngine;
-        use Klxm\Fluid\Chart\ChartEngine;
+        use Klxm\FluidPlus\Chart\Attribute\AsFluidChartEngine;
+        use Klxm\FluidPlus\Chart\ChartEngine;
 
         #[AsFluidChartEngine('apex')]
         final class ApexEngine implements ChartEngine

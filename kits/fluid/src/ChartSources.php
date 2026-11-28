@@ -2,7 +2,7 @@
 
 namespace Klxm\FluidPlus\Kit\Fluid;
 
-use Klxm\Fluid\Chart\Attribute\AsFluidChartSource;
+use Klxm\FluidPlus\Chart\Attribute\AsFluidChartSource;
 use Redaxo\Core\Content\AsModule;
 use Redaxo\Core\Content\Module;
 use Redaxo\Core\Database\Sql;
