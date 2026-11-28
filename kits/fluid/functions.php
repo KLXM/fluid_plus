@@ -767,9 +767,16 @@ function fluid_video_file(Media $video, string $poster, string $ratio, string $l
     $p = '' !== $poster ? Media::get($poster) : ($ve ? VideoEditor::poster($video->fileName) : null);
     $posterUrl = $p ? $mm::getUrl('fluid_poster', $p) : ($ve ? (string) VideoEditor::frameUrl($video->fileName) : '');
     $sources = $ve ? VideoEditor::sources($video->fileName) : [];
-    // version from the file date: a replaced file gets a new address (Safari keeps videos in its cache stubbornly)
-    $file = \Redaxo\Core\Filesystem\Path::media($video->fileName);
-    $sources = $sources ?: [['url' => $video->getUrl() . (is_file($file) ? '?v=' . substr(md5((string) filemtime($file)), 0, 8) : ''), 'type' => (string) $video->type]];
+    $sources = $sources ?: [['url' => $video->getUrl(), 'type' => (string) $video->type]];
+    // version from the file date on every file of the media pool: a replaced file gets a new address
+    // (Safari keeps videos in its cache stubbornly)
+    foreach ($sources as &$src) {
+        $file = \Redaxo\Core\Filesystem\Path::media(basename((string) parse_url((string) $src['url'], PHP_URL_PATH)));
+        if (!str_contains((string) $src['url'], '?') && is_file($file)) {
+            $src['url'] .= '?v=' . substr(md5((string) filemtime($file)), 0, 8);
+        }
+    }
+    unset($src);
     // subtitles from the video editor if none are chosen in the block
     if ($ve && [] === $tracks) {
         $tracks = array_map(static fn (array $t) => ['file' => $t['file'], 'lang' => $t['lang'], 'kind' => $t['kind'], 'label' => $t['label']],
