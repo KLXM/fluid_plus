@@ -21,7 +21,8 @@
         "klxm/tiptap": "^1.0@dev",
         "klxm/navigation_array": "^1.0@dev",
         "klxm/meta_extras": "^1.0@dev",
-        "klxm/glossary": "^1.0@dev"
+        "klxm/glossary": "^1.0@dev",
+        "loupe/loupe": "^1.1"
     },
     "conflict": {
         "klxm/fluid": "<1.0.0-beta.26"

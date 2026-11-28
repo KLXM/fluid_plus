@@ -5,7 +5,7 @@
  */
 use Klxm\Fluid\Block;
 use Klxm\Fluid\Live;
-use Klxm\Fluid\Search\Search;
+use Klxm\FluidPlus\Search\Search;
 use Redaxo\Core\Http\Request;
 use Redaxo\Core\Language\Language;
 
