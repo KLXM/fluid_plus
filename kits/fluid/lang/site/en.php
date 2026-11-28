@@ -465,4 +465,5 @@ return [
     'Zuletzt geprüft' => 'Last reviewed',
     'Kapitel blättern' => 'Chapter navigation',
     'Navigation' => 'Navigation',
+    'Bild bleibt vom vorigen Abschnitt' => 'Image stays from the previous section',
 ];

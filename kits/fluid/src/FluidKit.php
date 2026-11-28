@@ -17,7 +17,8 @@ use function dirname;
  * Kit „fluid“: breakpoint-free, for many kinds of projects (from KLXM Studio). Base kit all others inherit from.
  * Its assets live in fluid_plus under assets/kits/fluid/ and are published with the AddOn.
  */
-#[AsFluidKit('fluid', 'Fluid')]
+// Base of the kit NativeCSS – no longer offered on its own (goes up in NativeCSS)
+#[AsFluidKit('fluid', 'Fluid', base: true)]
 final class FluidKit extends Kit
 {
     #[Override]

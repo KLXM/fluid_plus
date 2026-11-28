@@ -7,12 +7,12 @@ use Klxm\Fluid\Kit;
  * Scrollytelling in the kit „NativeCSS“ with <ncss-scrolly>: the sections pass by as cards, the image beside them stays
  * and changes to the active section; on narrow screens the image is on top and the sections scroll below it. Without
  * JavaScript sections and images are stacked. Sections without their own image keep the previous one.
- * While editing fluid's output (image directly at the text). Text: rich text (formerly text field) – old plain text as
+ * While editing scrolly-edit.php: every section with its own image beside it, all editable in place. Text: rich text (formerly text field) – old plain text as
  * before; image format „auto“: each image uncropped.
  * @var Block $b  @var array $d
  */
 if (is_editing()) {
-    require Kit::get('fluid')->view('scrolly');
+    require __DIR__ . '/scrolly-edit.php';
 
     return;
 }

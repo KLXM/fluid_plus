@@ -370,4 +370,16 @@
   .nv-brand__mark--icon img { display: block; inline-size: 2rem; block-size: 2rem; }
   /* word mark next to the icon: the short name, heavy and tight (e.g. „fluid“) */
   .nv-brand__mark--icon + .nv-brand__name { font-family: var(--nv-wordmark-font, var(--f-font-head)); font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; color: var(--f-a); }
+
+  /* Scrollytelling while editing (views/scrolly-edit.php): sections in rows, image beside the text, all editable */
+  .nv-scrolly-edit__steps { display: grid; gap: var(--f-s-l); margin: var(--f-s-l) 0 0; padding: 0; list-style: none; }
+  .nv-scrolly-edit__step { display: grid; gap: var(--f-s-m); align-items: center; container-type: inline-size;
+    padding: var(--f-s-m); border: 1px dashed var(--f-line); border-radius: var(--f-radius); }
+  @container (min-width: 46rem) { .nv-scrolly-edit__step { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+    .nv-scrolly-edit--right .nv-scrolly-edit__media { order: 2; } }
+  .nv-scrolly-edit__media img { display: block; inline-size: 100%; block-size: auto; border-radius: calc(var(--f-radius) * .75); }
+  .nv-scrolly-edit__keep { margin: 0; padding: var(--f-s-l) var(--f-s-m); border-radius: calc(var(--f-radius) * .75); background: var(--f-surface); color: var(--f-muted); text-align: center; font-size: .875rem; }
+  .nv-scrolly-edit__num { display: block; color: var(--f-a); font: 600 .8rem/1 var(--f-font-mono); letter-spacing: .08em; }
+  .nv-scrolly-edit__body > * + * { margin-block-start: var(--f-s-xs); }
+  .nv-scrolly-edit .nv-scrolly__title { margin-block: var(--f-s-xs) 0; color: var(--f-ink); font-family: var(--f-font-head); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem); font-weight: var(--f-hw, 800); line-height: 1.1; }
 }
