@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.11 – 2026-11-28
+
+- **Hintergrund „Fließend“ neu:** statt des blassen Verlaufs zwei Lagen Wellen am unteren Rand, die gegeneinander laufen und nach unten ausblenden; im Einstieg zusätzlich ein großer, glänzender Tropfen, der langsam seine Form ändert. Nur `transform`/Form-Animation, steht bei „Bewegung reduzieren“ still, im Hochkontrastmodus aus.
+
 ## 1.0.0-beta.10 – 2026-11-28
 
 - Behoben: „Älterer/Neuerer Beitrag“ am Ende eines Beitrags rutschte nach einem farbigen Abschnitt in dessen Trennwelle (Kacheln oben beschnitten). Der Abstand rechnet jetzt die Höhe der Abschnittstrennung ein.

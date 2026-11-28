@@ -349,21 +349,39 @@
     max-inline-size: 13em; margin-inline: auto; text-wrap: balance; }
   .nv-statement__by { margin: var(--f-s-l) 0 0; color: var(--f-muted); font-family: var(--f-font-mono); font-size: .875rem; letter-spacing: .04em; }
 
-  /* Section background „Fließend“: soft drifting color fields in the accent colour (a touch of the secondary) (technique and motion of
-     components/aurora.css in NativeCSS, transform only, still with reduced motion) – text stays the page's colour */
-  .sec.bg-fluid { --nv-fl-1: color-mix(in oklch, var(--f-a) 32%, var(--f-bg)); --nv-fl-2: color-mix(in oklch, var(--f-a) 16%, var(--f-bg));
-    --nv-fl-3: color-mix(in srgb, var(--f-b) 10%, var(--f-bg)); position: relative; isolation: isolate; overflow: clip; background-color: var(--f-bg); }
-  .sec.bg-fluid::before, .sec.bg-fluid::after { content: ""; position: absolute; z-index: -1; inset: -25%; opacity: .75; pointer-events: none;
-    background-repeat: no-repeat; will-change: transform; }
-  .sec.bg-fluid::before { background-image: radial-gradient(closest-side, var(--nv-fl-1), transparent), radial-gradient(closest-side, var(--nv-fl-2), transparent);
-    background-size: 60% 70%, 55% 65%; background-position: 10% 20%, 90% 80%; animation: nv-fluid-a 16s ease-in-out infinite alternate; }
-  .sec.bg-fluid::after { background-image: radial-gradient(closest-side, var(--nv-fl-3), transparent), radial-gradient(closest-side, var(--nv-fl-1), transparent);
-    background-size: 50% 60%, 40% 45%; background-position: 85% 15%, 20% 85%; animation: nv-fluid-b 21s ease-in-out infinite alternate; }
-  @keyframes nv-fluid-a { 0% { transform: translate(-8%, -4%) rotate(0deg) scale(1); } 50% { transform: translate(10%, 6%) rotate(12deg) scale(1.15); } 100% { transform: translate(-4%, 10%) rotate(-8deg) scale(.95); } }
-  @keyframes nv-fluid-b { 0% { transform: translate(8%, 6%) rotate(0deg) scale(1.1); } 50% { transform: translate(-12%, -6%) rotate(-14deg) scale(.9); } 100% { transform: translate(4%, -10%) rotate(10deg) scale(1.2); } }
-  @media (prefers-reduced-motion: reduce) { .sec.bg-fluid::before, .sec.bg-fluid::after { animation: none; will-change: auto; } }
-  html:not(.has-motion) .sec.bg-fluid::before, html:not(.has-motion) .sec.bg-fluid::after { animation: none; }
-  @media (forced-colors: active) { .sec.bg-fluid::before, .sec.bg-fluid::after { display: none; } }
+  /* Section background „Fließend“: liquid, not a gradient – two layers of waves at the bottom drift against each other (mask
+     with a seamless wave, colour from the accent, transform only), in the hero additionally a large drop that slowly changes
+     its shape behind the text. Text stays the page's colour. Still with reduced motion / without has-motion, off in forced colours. */
+  .sec.bg-fluid { --nv-fl-w1: color-mix(in oklch, var(--f-a) 22%, var(--f-bg)); --nv-fl-w2: color-mix(in oklch, var(--f-a) 48%, var(--f-bg));
+    --nv-fl-h: clamp(4.5rem, 3rem + 7vw, 9rem); position: relative; isolation: isolate; overflow: clip; background-color: var(--f-bg);
+    padding-block-end: calc(var(--f-sec) + var(--nv-fl-h) * .6); }
+  .sec.bg-fluid::before, .sec.bg-fluid::after { content: ""; position: absolute; z-index: -1; inset-inline-start: 0; inset-block-end: -1px;
+    inline-size: 200%; block-size: var(--nv-fl-h); pointer-events: none; will-change: transform;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60C240 18 480 18 720 60S1200 102 1440 60V120H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60C240 18 480 18 720 60S1200 102 1440 60V120H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x; }
+  .sec.bg-fluid::before { background: linear-gradient(var(--nv-fl-w1) 35%, color-mix(in srgb, var(--nv-fl-w1) 0%, transparent)); block-size: calc(var(--nv-fl-h) * 1.25); animation: nv-fluid-wave 26s linear infinite reverse; }
+  .sec.bg-fluid::after { background: linear-gradient(var(--nv-fl-w2) 30%, color-mix(in srgb, var(--nv-fl-w2) 0%, transparent)); animation: nv-fluid-wave 17s linear infinite; opacity: .55; }
+  @keyframes nv-fluid-wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  /* the drop (hero only): light enough for dark text on top, shape like a drop of water that never settles */
+  .sec--hero.bg-fluid .nv-hero { position: relative; }
+  .sec--hero.bg-fluid .nv-hero::after { content: ""; position: absolute; z-index: -1; inset-block-start: 50%; inset-inline-end: clamp(-12rem, -8vw, -2rem);
+    inline-size: clamp(16rem, 12rem + 26vw, 38rem); aspect-ratio: 1; pointer-events: none; translate: 0 -55%;
+    background:
+      radial-gradient(ellipse 22% 14% at 30% 24%, rgb(255 255 255 / .85), transparent 70%),
+      radial-gradient(circle at 70% 78%, color-mix(in oklch, var(--f-a) 62%, var(--f-bg)), transparent 55%),
+      radial-gradient(circle at 34% 30%, color-mix(in oklch, var(--f-a) 12%, var(--f-bg)) 0 10%, color-mix(in oklch, var(--f-a) 32%, var(--f-bg)) 48%, color-mix(in oklch, var(--f-a) 50%, var(--f-bg)) 100%);
+    box-shadow: inset -1.5rem -2rem 4rem color-mix(in oklch, var(--f-a) 35%, transparent), inset 1rem 1.25rem 3rem rgb(255 255 255 / .5),
+      0 2.5rem 5rem -2.5rem color-mix(in oklch, var(--f-a) 45%, transparent);
+    border-radius: 58% 42% 55% 45% / 48% 52% 48% 52%; opacity: .85; animation: nv-fluid-drop 18s ease-in-out infinite alternate; }
+  @keyframes nv-fluid-drop {
+    0% { border-radius: 58% 42% 55% 45% / 48% 52% 48% 52%; rotate: 0deg; scale: 1; }
+    33% { border-radius: 42% 58% 38% 62% / 60% 38% 62% 40%; rotate: 40deg; scale: 1.06; }
+    66% { border-radius: 64% 36% 60% 40% / 40% 62% 38% 60%; rotate: 85deg; scale: .96; }
+    100% { border-radius: 46% 54% 42% 58% / 56% 44% 56% 44%; rotate: 120deg; scale: 1.03; } }
+  @container (max-width: 48rem) { .sec--hero.bg-fluid .nv-hero::after { opacity: .5; inset-block-start: 20%; } }
+  @media (prefers-reduced-motion: reduce) { .sec.bg-fluid::before, .sec.bg-fluid::after, .sec--hero.bg-fluid .nv-hero::after { animation: none; will-change: auto; } }
+  html:not(.has-motion) .sec.bg-fluid::before, html:not(.has-motion) .sec.bg-fluid::after, html:not(.has-motion) .sec--hero.bg-fluid .nv-hero::after { animation: none; }
+  @media (forced-colors: active) { .sec.bg-fluid::before, .sec.bg-fluid::after, .sec--hero.bg-fluid .nv-hero::after { display: none; } }
 
   /* Brand mark from the favicon (website settings): no tile, the icon itself */
   .nv-brand__mark--icon { background: none !important; padding: 0; }
