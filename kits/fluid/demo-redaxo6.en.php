@@ -1129,4 +1129,114 @@ MCP tools for AI assistants',
     'Die erste stabile Fassung – zusammen mit REDAXO 6.' => 'The first stable version – together with REDAXO 6.',
     'danach' => 'after that',
     'Auch gewöhnliche Module direkt auf der Seite bearbeiten.' => 'Edit ordinary modules right on the page as well.',
+    // new structure fluid · plus · REDAXO 6 · News (28.11.2026)
+    'Der Kern' => 'The core',
+    'Bearbeiten auf der *Website.*' => 'Editing on the *website.*',
+    'fluid ist der Kern für REDAXO 6: Bearbeiten direkt auf der Seite – mit Ihren eigenen Modulen und Templates oder mit einem Kit. Schlank, ohne YForm, erweiterbar wie der Core.' => 'fluid is the core for REDAXO 6: editing right on the page – with your own modules and templates or with a kit. Lean, without YForm, extensible like the core.',
+    'Bearbeiten ansehen' => 'See editing',
+    'composer require klxm/fluid
+MIT-Lizenz
+Mit oder ohne Kit' => 'composer require klxm/fluid
+MIT licence
+With or without a kit',
+    'Text anklicken und ändern, Elemente einfügen, verschieben, kopieren – mit Vorschau beim Tippen.' => 'Click a text and change it, insert, move and copy elements – with a preview while typing.',
+    'Arbeitsversion und Versionen' => 'Working version and versions',
+    'Alles landet erst in der Arbeitsversion des Cores. Versionen vergleichen und zurückholen.' => 'Everything goes into the core’s working version first. Compare and restore versions.',
+    'Rechte wie im Backend' => 'Permissions like in the backend',
+    'Rollen, Kategorien und Module des Cores gelten auch auf der Website.' => 'The core’s roles, categories and modules apply on the website too.',
+    'Seitenbaum und Seiteneinstellungen' => 'Page tree and page settings',
+    'Seiten anlegen, verschieben, online stellen. Zusatzfelder kommen als Meta-Schemas des Cores.' => 'Create, move and publish pages. Extra fields come as the core’s meta schemas.',
+    'Ihre Module' => 'Your modules',
+    'Gewöhnliche Module von REDAXO 6 laufen ohne Änderung mit – in derselben Seitenleiste.' => 'Ordinary REDAXO 6 modules work unchanged – in the same sidebar.',
+    'Gestaltung als austauschbares Kit – oder gar keins, dann gelten Ihre Templates.' => 'Design as an exchangeable kit – or none at all, then your templates apply.',
+    'Eigene Dialoge, Bereiche in den Seiteneinstellungen, API-Aktionen und Selbsttests – per Attribut.' => 'Own dialogs, sections in the page settings, API actions and self-tests – via attributes.',
+    'Derselbe Text-Editor auf der Website, im Backend und in YForm.' => 'The same text editor on the website, in the backend and in YForm.',
+    '<h2>Mit oder ohne Kit</h2><p>Ohne Kit bearbeitet fluid die Module und Templates Ihres Projekts – so, wie sie sind. Mit einem Kit kommen fertige Elemente, ein Style-Editor und eine durchgestaltete Website dazu. Die Kits stecken in <a href="/plus">fluid plus</a>.</p><h2>Installation</h2><pre><code>composer require klxm/fluid</code></pre><p>fluid braucht REDAXO 6, routes für die Adressen und TipTap für Texte. Mehr zur Einrichtung unter <a href="/fluid-projekt">fluid-Projekt</a>.</p>' => '<h2>With or without a kit</h2><p>Without a kit, fluid edits your project’s modules and templates – as they are. With a kit you get ready-made elements, a style editor and a fully designed website. The kits are part of <a href="/plus">fluid plus</a>.</p><h2>Installation</h2><pre><code>composer require klxm/fluid</code></pre><p>fluid needs REDAXO 6, routes for the addresses and TipTap for texts. More about the setup under <a href="/fluid-projekt">fluid project</a>.</p>',
+    'Erweitern' => 'Extending',
+    'Erweitern wie im Core.' => 'Extend like the core.',
+    'Was fluid nicht selbst kann, docken andere an – mit Attributen, wie REDAXO 6 Module und Templates anmeldet.' => 'What fluid cannot do itself, others plug in – with attributes, just as REDAXO 6 registers modules and templates.',
+    'Schnittstellen' => 'Interfaces',
+    'Andocken statt einbauen.' => 'Plug in instead of building in.',
+    'fluid plus nutzt genau diese Schnittstellen – jedes andere AddOn kann es auch.' => 'fluid plus uses exactly these interfaces – any other addon can do the same.',
+    'Eigene Dialoge im Editor, z. B. die Bild- und Videobearbeitung.' => 'Own dialogs in the editor, e.g. image and video editing.',
+    'Bereiche in den Seiteneinstellungen – aus den Meta-Schemas des Cores.' => 'Sections in the page settings – from the core’s meta schemas.',
+    'Eigene Aktionen für die Programmierschnittstelle des Editors.' => 'Own actions for the editor’s programming interface.',
+    'Eigene Prüfungen im Selbsttest von fluid.' => 'Own checks in fluid’s self-test.',
+    'Ein Kit mit Elementen, Ansichten und Design – als Klasse oder eigenes Paket.' => 'A kit with elements, views and design – as a class or its own package.',
+    'Felder' => 'Fields',
+    '#[Fieldset] des Cores für Abschnitte, #[Design] für den Reiter „Darstellung“, #[VisibleIf] für Felder nur bei Bedarf.' => 'The core’s #[Fieldset] for sections, #[Design] for the “Appearance” tab, #[VisibleIf] for fields only when needed.',
+    '<h2>Ein Bereich in den Seiteneinstellungen</h2><p>Ein Meta-Schema des Cores reicht – fluid zeigt es auf der Website, das Backend beim Artikel:</p><pre><code>#[AsMetaSchema(MetaEntity::Article)]
+#[AsFluidPanel(label: \'Veranstaltung\')]
+final class EventMeta extends MetaSchema
+{
+    #[DatePicker(\'Datum\')]
+    public ?DateTimeImmutable $date = null;
+
+    #[Text(\'Ort\')]
+    public string $place = \'\';
+}</code></pre><p>Mehr in der Erweiterungs-API von fluid (docs/erweiterungs-api.md).</p>' => '<h2>A section in the page settings</h2><p>One of the core’s meta schemas is enough – fluid shows it on the website, the backend at the article:</p><pre><code>#[AsMetaSchema(MetaEntity::Article)]
+#[AsFluidPanel(label: \'Event\')]
+final class EventMeta extends MetaSchema
+{
+    #[DatePicker(\'Date\')]
+    public ?DateTimeImmutable $date = null;
+
+    #[Text(\'Place\')]
+    public string $place = \'\';
+}</code></pre><p>More in fluid’s extension API (docs/erweiterungs-api.md).</p>',
+    'Die ganze *Website.*' => 'The whole *website.*',
+    'fluid plus bringt alles, was eine komplette Website braucht: Kits mit Elementen, News, Formulare und Daten, Suche, Websites und Domains. Gebaut auf fluid – und auf eigenständigen AddOns, die jedes REDAXO-Projekt nutzen kann.' => 'fluid plus brings everything a complete website needs: kits with elements, news, forms and data, search, websites and domains. Built on fluid – and on standalone addons that any REDAXO project can use.',
+    'composer require klxm/fluid_plus
+MIT-Lizenz
+Kit NativeCSS inklusive' => 'composer require klxm/fluid_plus
+MIT licence
+Kit NativeCSS included',
+    'Was dazukommt.' => 'What it adds.',
+    'Kits und Elemente' => 'Kits and elements',
+    '31 Elemente im Kit NativeCSS, vom Einstieg bis zur Preisliste – mit Storytelling beim Scrollen.' => '31 elements in the kit NativeCSS, from the intro to the price list – with scroll storytelling.',
+    'Abschnitte und Spalten' => 'Sections and columns',
+    'Hintergründe, Spalten, Raster und Kacheln – direkt auf der Seite.' => 'Backgrounds, columns, grids and tiles – right on the page.',
+    'Beiträge mit Datum, Autor und Schlagworten, sortiert nach Datum, mit RSS.' => 'Posts with date, author and tags, sorted by date, with RSS.',
+    'Formulare und Daten' => 'Forms and data',
+    'Formulare in Schritten, Listen, Detailseiten und Datensätze auf der Website – mit YForm.' => 'Forms in steps, lists, detail pages and records on the website – with YForm.',
+    'Website-Suche mit Tippfehler-Toleranz, ohne externe Dienste.' => 'Website search tolerant of typos, without external services.',
+    'Balken, Linie, Torte – von Hand oder live aus Daten.' => 'Bars, lines, pies – by hand or live from data.',
+    'Video-Element, Hintergrundvideo und Videobearbeitung im Medienpool.' => 'Video element, background video and video editing in the media pool.',
+    'Websites, Domains, Weiterleitungen, Sitemap und Seitenkopf mit routes.' => 'Websites, domains, redirects, sitemap and page head with routes.',
+    'Glossar' => 'Glossary',
+    'MCP-Werkzeuge' => 'MCP tools',
+    'KI-Assistenten lesen und pflegen Inhalte – mit denselben Rechten wie die Redaktion.' => 'AI assistants read and maintain content – with the same permissions as the editors.',
+    'Gebaut auf AddOns für alle.' => 'Built on addons for everyone.',
+    'fluid plus bedient sich dieser AddOns – sie kennen fluid nicht und laufen in jedem REDAXO-6-Projekt.' => 'fluid plus makes use of these addons – they do not know fluid and run in any REDAXO 6 project.',
+    'Der Text-Editor für Backend, YForm und Module.' => 'The text editor for the backend, YForm and modules.',
+    'Bilder zuschneiden, drehen und ausrichten.' => 'Crop, rotate and straighten images.',
+    'Videos kürzen, Vorschaubild und Untertitel.' => 'Trim videos, poster image and subtitles.',
+    'Glossar als YForm-Tabelle mit Erklärungen auf der Website.' => 'Glossary as a YForm table with explanations on the website.',
+    'Die Navigation als Baum typisierter Einträge.' => 'The navigation as a tree of typed entries.',
+    '<h2>fluid oder fluid plus?</h2><p><strong>fluid</strong>, wenn Sie eigene Module und Templates haben und sie auf der Website pflegen wollen. <strong>fluid plus</strong>, wenn eine ganze Website aus einem Guss entstehen soll – mit Kits, Elementen und allem drumherum.</p><h2>Installation</h2><pre><code>composer require klxm/fluid_plus</code></pre><p>fluid plus bringt fluid, routes, TipTap und die Navigation mit. YForm ist optional – ohne YForm fehlen nur Formulare und Daten. Mit yrewrite lässt sich fluid derzeit nicht gemeinsam installieren, weil beide ein eigenes Adress-System haben.</p>' => '<h2>fluid or fluid plus?</h2><p><strong>fluid</strong> if you have your own modules and templates and want to maintain them on the website. <strong>fluid plus</strong> if a whole website should come from one piece – with kits, elements and everything around them.</p><h2>Installation</h2><pre><code>composer require klxm/fluid_plus</code></pre><p>fluid plus brings fluid, routes, TipTap and the navigation. YForm is optional – without YForm only forms and data are missing. fluid currently cannot be installed together with yrewrite because both have their own address system.</p>',
+    'NativeCSS: CSS, das der Browser schon kann' => 'NativeCSS: CSS the browser already knows',
+    'NativeCSS, CSS, Kits' => 'NativeCSS, CSS, kits',
+    'Das Designsystem hinter dem Kit von fluid plus: modernes CSS ohne Build-Schritt, barrierefrei von Grund auf – und mit Storytelling, das ohne JavaScript-Bibliothek auskommt.' => 'The design system behind the kit of fluid plus: modern CSS without a build step, accessible from the ground up – and with storytelling that needs no JavaScript library.',
+    '<p class="t-lead">Diese Website sieht so aus, wie sie aussieht, weil der Browser heute fast alles selbst kann. NativeCSS nutzt genau das.</p><h2>Was NativeCSS ist</h2><p>NativeCSS ist ein Designsystem aus reinem, modernem CSS. Kein Sass, kein Bundler, kein Build-Schritt: <code>@import</code> und Cascade Layers regeln die Reihenfolge, ein einziges Token-System liefert alle Werte. Schriften und Abstände sind fließend, Komponenten reagieren mit Container Queries auf ihren Platz statt auf die Bildschirmbreite, und hell und dunkel kommen mit <code>light-dark()</code>. Barrierefreiheit ist in jedem Baustein eingebaut, nicht nachgerüstet. NativeCSS steht unter MIT-Lizenz auf <a href="https://github.com/skerbis/nativecss">GitHub</a>.</p><h2>Warum fluid es nutzt</h2><p>Das Kit „NativeCSS“ in fluid plus baut Seitenrahmen und Elemente mit NativeCSS. Geladen wird nur, was eine Seite braucht: Ein Laufband bringt sein CSS mit, eine Seite ohne Laufband nicht. Die Farben, Schriften und Formen aus dem Style-Editor von fluid werden zu Tokens von NativeCSS – ein Wechsel der Design-Vorlage färbt alles um.</p>' => '<p class="t-lead">This website looks the way it does because today the browser can do almost everything itself. NativeCSS uses exactly that.</p><h2>What NativeCSS is</h2><p>NativeCSS is a design system made of pure, modern CSS. No Sass, no bundler, no build step: <code>@import</code> and cascade layers set the order, one token system supplies all values. Type and spacing are fluid, components respond to their space with container queries instead of the screen width, and light and dark come with <code>light-dark()</code>. Accessibility is built into every component, not added later. NativeCSS is MIT-licensed on <a href="https://github.com/skerbis/nativecss">GitHub</a>.</p><h2>Why fluid uses it</h2><p>The kit “NativeCSS” in fluid plus builds the page frame and the elements with NativeCSS. Only what a page needs is loaded: a marquee brings its CSS, a page without a marquee does not. The colours, fonts and shapes from fluid’s style editor become NativeCSS tokens – switching the design preset recolours everything.</p>',
+    'Auf dieser Website' => 'On this website',
+    'Storytelling aus CSS.' => 'Storytelling from CSS.',
+    'Scroll-getriebene Effekte mit animation-timeline – ohne JavaScript-Bibliothek. Bei „Bewegung reduzieren“ steht alles still und bleibt lesbar.' => 'Scroll-driven effects with animation-timeline – without a JavaScript library. With “reduce motion” everything stands still and stays readable.',
+    'Gestapelte Karten' => 'Stacked cards',
+    'Karten gleiten beim Scrollen übereinander – auf der Startseite „Was fluid allein kann“.' => 'Cards slide over each other while scrolling – on the home page “What fluid does on its own”.',
+    'Querlauf' => 'Sideways scroll',
+    'Eine Reihe läuft beim Scrollen seitwärts durch.' => 'A row moves sideways while you scroll.',
+    'Aufdecken' => 'Reveal',
+    'Ein Satz erscheint Wort für Wort.' => 'A sentence appears word by word.',
+    'Fließender Hintergrund' => 'Flowing background',
+    'Weiche, treibende Farbfelder hinter einem Abschnitt – nur mit transform.' => 'Soft drifting colour fields behind a section – with transform only.',
+    'Laufband, Zähler, Zeitleiste' => 'Marquee, counter, timeline',
+    'Laufendes Band, hochzählende Zahlen und der Fahrplan.' => 'Running band, counting figures and the roadmap.',
+    'Scrollytelling' => 'Scrollytelling',
+    'Ein Bild bleibt stehen, der Text daneben erzählt weiter.' => 'An image stays put while the text beside it tells the story.',
+    '<h2>Eine Familie</h2><p>Der Schriftzug von fluid folgt dem von NativeCSS: Schreibschrift für den Namen, bei fluid plus dazu „plus“ fett. fluid in Orange, fluid plus im Blau von NativeCSS.</p>' => '<h2>One family</h2><p>fluid’s word mark follows that of NativeCSS: script for the name, for fluid plus a bold “plus” as well. fluid in orange, fluid plus in the blue of NativeCSS.</p>',
+    'So funktionieren News' => 'How news works',
+    'Eine Menüseite wird zum News-Bereich, ihre Seiten zu Beiträgen – mit Datum, Autor und Schlagworten.' => 'A menu page becomes a news area, its pages become posts – with date, author and tags.',
+    '<h2>In drei Schritten</h2><ol><li>Bei einer Menüseite in den Seiteneinstellungen „News-Bereich“ anhaken.</li><li>Dort das Element „Beiträge“ einfügen.</li><li>„+ Neuer Beitrag“ – Titel eingeben, schreiben, veröffentlichen.</li></ol><p>Datum, Autor und Schlagworte stehen in den Seiteneinstellungen des Beitrags, im Backend beim Artikel. Neue Beiträge bekommen das heutige Datum und Ihren Namen. Sortiert wird nach Datum, neueste zuerst – im Backend genauso wie auf der Website. Teaserbild und Kurztext sind das Bild für soziale Netzwerke und die Beschreibung für Suchmaschinen.</p>' => '<h2>In three steps</h2><ol><li>On a menu page, tick “News area” in the page settings.</li><li>Insert the element “Posts” there.</li><li>“+ New post” – enter a title, write, publish.</li></ol><p>Date, author and tags are in the page settings of the post, in the backend at the article. New posts get today’s date and your name. They are sorted by date, newest first – in the backend just like on the website. Teaser image and short text are the image for social networks and the description for search engines.</p>',
+    'Mehr zu fluid' => 'More about fluid',
+    'Mehr zu fluid plus' => 'More about fluid plus',
 ];

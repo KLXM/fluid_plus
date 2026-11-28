@@ -936,16 +936,637 @@ fluid und fluid plus']],
 Arbeitsversion, Versionen, Rechte
 Seitenbaum und Seiteneinstellungen
 Kit-System
-Erweiterbar: Dialoge, Panels, API', 'highlight' => false, 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/fluid'], ['name' => 'fluid plus', 'badge' => 'Alles drin', 'price' => 'Komplett', 'period' => '', 'text' => 'Das Startpaket für ganze Websites.', 'features' => 'Kits mit 31 Elementen
+Erweiterbar: Dialoge, Panels, API', 'highlight' => false, 'button_label' => 'Mehr zu fluid', 'button_link' => '/fluid'], ['name' => 'fluid plus', 'badge' => 'Alles drin', 'price' => 'Komplett', 'period' => '', 'text' => 'Das Startpaket für ganze Websites.', 'features' => 'Kits mit 31 Elementen
 News, Suche, Glossar, Diagramme
 Formulare und Daten mit YForm
 Websites, Domains und SEO
-MCP-Werkzeuge für KI-Assistenten', 'highlight' => true, 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/fluid_plus']]]],
+MCP-Werkzeuge für KI-Assistenten', 'highlight' => true, 'button_label' => 'Mehr zu fluid plus', 'button_link' => '/plus']]]],
                 ['type' => 'cards', 'data' => ['variant' => 'scroll', 'eyebrow' => '#kits', 'title' => 'Elemente für jede Seite.', 'intro' => '', 'ratio' => '16:9', 'size' => 'm', 'items' => [['eyebrow' => '', 'title' => 'News', 'text' => 'Beiträge mit Datum, Autor und Schlagworten, sortiert nach Datum.', 'image' => 'fluid-blog.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => '', 'title' => 'Formulare in Schritten', 'text' => 'Formulare aus YForm, auf Wunsch in mehreren Schritten.', 'image' => 'fluid-formular-schritte.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => '', 'title' => 'Daten auf der Website', 'text' => 'Datensätze anlegen und ändern, ohne ins Backend zu gehen.', 'image' => 'fluid-bearbeiten-datensatz.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => '', 'title' => 'Style-Editor', 'text' => 'Farben, Schriften und Formen live auf der Seite, mit Kontrastprüfung.', 'image' => 'fluid-design.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => '', 'title' => 'Textformate', 'text' => 'Die Formate kommen aus dem Kit – in seiner echten Gestaltung.', 'image' => 'fluid-tiptap-native.jpg', 'link' => '', 'link_label' => ''], ['eyebrow' => '', 'title' => 'Video', 'text' => 'Videos schneiden, Vorschaubild und Untertitel – direkt im Medienpool.', 'image' => 'fluid-video-panel.jpg', 'link' => '', 'link_label' => '']]]],
                 ['type' => 'quote', 'data' => ['variant' => 'reveal', 'eyebrow' => '', 'title' => '', 'items' => [['text' => 'Ihre Inhalte. Ihr Server. Ihr REDAXO.', 'name' => '', 'role' => '', 'image' => null]]]],
                 ['type' => 'stats', 'tunes' => ['background' => 'fluid'], 'data' => ['variant' => 'row', 'eyebrow' => 'In Zahlen', 'title' => 'Klein im Kern. Groß im Paket.', 'intro' => '', 'items' => [['value' => '31', 'label' => 'Elemente', 'text' => 'in den Kits von fluid plus'], ['value' => '96', 'label' => 'Komponenten', 'text' => 'von NativeCSS'], ['value' => '91', 'label' => 'Tests', 'text' => 'für fluid und fluid plus'], ['value' => '330+', 'label' => 'Commits', 'text' => 'seit dem 8. Oktober 2026']]]],
                 ['type' => 'steps', 'data' => ['variant' => 'timeline', 'eyebrow' => '#fahrplan', 'title' => 'Wie es weitergeht.', 'intro' => '', 'items' => [['meta' => 'Okt. 2026', 'title' => 'Erste Fassung', 'text' => 'Bearbeiten auf der Website, Kits und Elemente – aus KLXM Studio nach REDAXO 6 gebracht.', 'icon' => ''], ['meta' => 'Nov. 2026', 'title' => 'Beta und Schnitt', 'text' => 'Schlanker Kern, fluid plus für den Rest, eigenständige AddOns für alle.', 'icon' => ''], ['meta' => 'mit REDAXO 6', 'title' => 'fluid 1.0', 'text' => 'Die erste stabile Fassung – zusammen mit REDAXO 6.', 'icon' => ''], ['meta' => 'danach', 'title' => 'fluid 1.1', 'text' => 'Auch gewöhnliche Module direkt auf der Seite bearbeiten.', 'icon' => '']]]],
                 $cta,
+            ],
+        ],
+
+        // ------------------------------------------------------------------ fluid (core)
+        [
+            'slug' => 'fluid', 'title' => 'fluid', 'menu' => true,
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'fluid'], 'data' => ['variant' => 'type', 'eyebrow' => 'Der Kern', 'title' => 'Bearbeiten auf der *Website.*', 'text' => 'fluid ist der Kern für REDAXO 6: Bearbeiten direkt auf der Seite – mit Ihren eigenen Modulen und Templates oder mit einem Kit. Schlank, ohne YForm, erweiterbar wie der Core.', 'button_label' => 'Bearbeiten ansehen', 'button_link' => '/bearbeiten', 'button2_label' => 'GitHub', 'button2_link' => 'https://github.com/KLXM/fluid', 'points' => 'composer require klxm/fluid
+MIT-Lizenz
+Mit oder ohne Kit']],
+                ['type' => 'features', 'data' => ['variant' => 'cards', 'eyebrow' => '#derkern', 'title' => 'Was fluid allein kann.', 'intro' => '', 'size' => 'm', 'items' => [['icon' => 'pencil-simple', 'title' => 'Bearbeiten auf der Seite', 'text' => 'Text anklicken und ändern, Elemente einfügen, verschieben, kopieren – mit Vorschau beim Tippen.', 'link_label' => 'Mehr', 'link' => '/bearbeiten'], ['icon' => 'arrows-clockwise', 'title' => 'Arbeitsversion und Versionen', 'text' => 'Alles landet erst in der Arbeitsversion des Cores. Versionen vergleichen und zurückholen.', 'link_label' => '', 'link' => ''], ['icon' => 'shield-check', 'title' => 'Rechte wie im Backend', 'text' => 'Rollen, Kategorien und Module des Cores gelten auch auf der Website.', 'link_label' => '', 'link' => ''], ['icon' => 'tree-structure', 'title' => 'Seitenbaum und Seiteneinstellungen', 'text' => 'Seiten anlegen, verschieben, online stellen. Zusatzfelder kommen als Meta-Schemas des Cores.', 'link_label' => '', 'link' => ''], ['icon' => 'puzzle-piece', 'title' => 'Ihre Module', 'text' => 'Gewöhnliche Module von REDAXO 6 laufen ohne Änderung mit – in derselben Seitenleiste.', 'link_label' => 'Mehr', 'link' => '/native-module'], ['icon' => 'paint-brush', 'title' => 'Kits', 'text' => 'Gestaltung als austauschbares Kit – oder gar keins, dann gelten Ihre Templates.', 'link_label' => 'Mehr', 'link' => '/eigenes-kit'], ['icon' => 'plugs-connected', 'title' => 'Erweiterbar', 'text' => 'Eigene Dialoge, Bereiche in den Seiteneinstellungen, API-Aktionen und Selbsttests – per Attribut.', 'link_label' => 'Mehr', 'link' => '/erweitern'], ['icon' => 'article', 'title' => 'TipTap', 'text' => 'Derselbe Text-Editor auf der Website, im Backend und in YForm.', 'link_label' => '', 'link' => '']]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Mit oder ohne Kit</h2><p>Ohne Kit bearbeitet fluid die Module und Templates Ihres Projekts – so, wie sie sind. Mit einem Kit kommen fertige Elemente, ein Style-Editor und eine durchgestaltete Website dazu. Die Kits stecken in <a href="/plus">fluid plus</a>.</p><h2>Installation</h2><pre><code>composer require klxm/fluid</code></pre><p>fluid braucht REDAXO 6, routes für die Adressen und TipTap für Texte. Mehr zur Einrichtung unter <a href="/fluid-projekt">fluid-Projekt</a>.</p>']],
+                $cta,
+            ],
+        ],
+
+        // ------------------------------------------------------------------ Bearbeiten
+        [
+            'slug' => 'bearbeiten', 'title' => 'Bearbeiten', 'menu' => true, 'parent' => 'fluid',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
+                    'title' => 'Bearbeiten direkt auf der Website', 'text' => 'Ein Feldschema je Block – daraus entstehen Backend-Formular, Bearbeiten im Kontext, Live-Vorschau und Ausgabe.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Blöcke in Datensätzen', 'text' => '<p>Auch Einträge aus YForm-Tabellen bekommen Blöcke – bearbeitet direkt in der Detailansicht, mit derselben Seitenleiste wie auf jeder Seite.</p>',
+                    'image' => 'fluid-bearbeiten-datensatz.jpg', 'ratio' => '4:3', 'split' => 'even']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Formulare zum Zusammenklicken', 'text' => '<p>Felder, Schritte, Bestätigung: Formulare entstehen in der Seitenleiste und speichern über YForm.</p>',
+                    'image' => 'fluid-formular-schritte.jpg', 'ratio' => '4:3', 'split' => 'even']],
+                ['type' => 'features', 'data' => [
+                    'variant' => 'icons', 'eyebrow' => 'Im Alltag', 'title' => 'Was die Redaktion kann', 'intro' => '', 'size' => 'm',
+                    'items' => [
+                        ['icon' => 'pencil-simple', 'title' => 'Text direkt ändern', 'text' => 'Überschriften und Texte an Ort und Stelle – formatiert mit fett, kursiv, Marker, Farben, Listen und Links.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'sidebar-simple', 'title' => 'Alle Felder in der Seitenleiste', 'text' => 'Darstellung, Bilder aus dem Medienpool, Links über die Linkmap – mit Vorschau beim Tippen.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'squares-four', 'title' => 'Blöcke in Spalten', 'text' => 'Layout wählen, Blöcke in die Spalten stellen – auf dem Telefon automatisch untereinander.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'palette', 'title' => 'Design mit Vorlagen', 'text' => 'Farben, Schriften, Formen, Kopf und Fuß – live auf der Seite, mit Prüfung des Kontrasts.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'eye', 'title' => 'Entwurf und Veröffentlichen', 'text' => 'Änderungen landen in der Arbeitsversion – „Veröffentlichen“ bringt sie auf die Website.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'toggle-left', 'title' => 'Online/Offline, verschieben, löschen', 'text' => 'Jeder Block hat seine Leiste – auch Blöcke in Spalten.', 'link_label' => '', 'link' => ''],
+                    ],
+                ]],
+                ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => [
+                    'variant' => 'standard', 'eyebrow' => 'Im Vergleich', 'title' => 'Was fluid anders macht als MForm, MBlock und blÖcks', 'intro' => '',
+                    'measure' => 'wide', 'meta' => '', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                    'text' => '<p>Die bewährten AddOns lösen je eine Aufgabe im Backend: <strong>MForm</strong> baut Eingabeformulare für Module, <strong>MBlock</strong> macht Feldgruppen innerhalb eines Slices wiederholbar, <strong>blÖcks</strong> ergänzt die Slice-Liste um Verschieben, Kopieren und Online/Offline.</p>'
+                        . '<p><strong>fluid</strong> setzt eine Ebene tiefer an – beim Modul selbst:</p>'
+                        . '<ul><li><strong>Felder wie im Core:</strong> Ein Block ist ein Modul des Cores mit Feld-Attributen. Daraus entstehen das Formular im Backend, das Bearbeiten auf der Website, die Vorschau und die Werte der Ausgabe.</li>'
+                        . '<li><strong>Echte Slices:</strong> Jeder Block ist ein Slice – auch die Blöcke in Layout-Spalten. Modulrechte, Arbeitsversion, Historie, Online/Offline und das Backend gelten wie immer.</li>'
+                        . '<li><strong>Native Werte:</strong> Gespeichert wird wie bei jedem Modul des Cores in der JSON-Spalte data des Slices (je Feld unter seinem Schlüssel, dazu der Abschnitt). Keine eigenen Tabellen, nichts neben REDAXO vorbei.</li>'
+                        . '<li><strong>Wiederholgruppen mit Collection:</strong> dem Feld des Cores statt MBlock – Einträge hinzufügen, sortieren, entfernen, im Backend und in der Seitenleiste gleich.</li>'
+                        . '<li><strong>Medienpool und Linkmap:</strong> Die Auswahl öffnet Medienpool und Linkmap des Cores als Overlay; Links auf Artikel bleiben als redaxo://ID gültig, auch wenn der Artikel umzieht.</li>'
+                        . '<li><strong>Kit mit Design-System:</strong> Blöcke, Template und CSS gehören zusammen – mit Style-Editor und Vorlagen.</li></ul>',
+                ]],
+                ['type' => 'layout', 'data' => ['preset' => '1-1', 'valign' => 'stretch', 'gap' => 'normal', 'stack' => 'default', 'reverse' => false],
+                    'children' => [
+                        [1, ['type' => 'cta', 'data' => ['variant' => 'box', 'eyebrow' => 'Für Entwickler', 'title' => 'Ein Block = eine kleine Klasse',
+                            'text' => 'Felder ins Kit, Ausgabe als View-Datei, fertig. Formular, Speichern und Bearbeiten auf der Website kommen von fluid.',
+                            'button_label' => 'Technik', 'button_link' => '/technik', 'button2_label' => '', 'button2_link' => '']]],
+                        [2, ['type' => 'cta', 'data' => ['variant' => 'box', 'eyebrow' => 'Für die Redaktion', 'title' => 'Sehen, was man ändert',
+                            'text' => 'Kein Rätselraten mehr zwischen Formular und Ergebnis – bearbeitet wird dort, wo der Text steht.',
+                            'button_label' => 'Zur Startseite', 'button_link' => '/start', 'button2_label' => '', 'button2_link' => '']]],
+                    ],
+                ],
+            ],
+        ],
+
+        [
+            'slug' => 'native-module', 'title' => 'Native Module', 'menu' => true, 'parent' => 'fluid',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6',
+                    'title' => 'Native Module auf der Website', 'text' => 'Gewöhnliche REDAXO-Module – ohne fluid-Felder – lassen sich mit fluid auf der Website pflegen: in derselben Seitenleiste wie die Blöcke.']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
+                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p>'
+                        . '<p>„Native Module“ sind hier gewöhnliche Module von REDAXO 6: eine Klasse mit <code>#[AsModule]</code>, Feldern als Attributen und <code>output()</code> – ohne etwas von fluid. Sie stehen neben den fluid-Blöcken auf derselben Seite und werden im Backend wie immer gepflegt.</p>'
+                        . '<h3>So geht fluid damit um</h3><ul>'
+                        . '<li>Im Bearbeiten-Modus zeigt die Ausgabe eines Moduls beim Darüberfahren „… bearbeiten“.</li>'
+                        . '<li>Die Seitenleiste zeigt seine Felder im Formular von fluid – Text, Textbereich, E-Mail, Internetadresse, Zahl, Ja/Nein, Auswahl, Datum, Uhrzeit, Bild aus dem Medienpool und Seitenlink.</li>'
+                        . '<li>„Übernehmen“ prüft wie das Backend (Pflichtfelder, Länge, gültige Werte, <code>validate()</code> des Moduls), speichert in den Entwurf und erneuert die Ausgabe auf der Seite. Sichtbar für Besucher wird es mit „Veröffentlichen“.</li>'
+                        . '<li>Baut ein Modul sein Formular mit eigenem <code>input()</code> oder nutzt es andere Feldtypen (z. B. Wiederholgruppen, Mehrfachauswahl), zeigt die Seitenleiste das Formular des Cores.</li>'
+                        . '<li>Das Template „fluid“ erlaubt gewöhnliche Module neben den Blöcken des Kits. Hinzufügen lassen sie sich auch auf der Website: Die Auswahl zeigt sie unter „REDAXO-Module“ – erst kommt ihr Formular, nach „Übernehmen“ steht das Modul auf der Seite. Module mit eigenem <code>input()</code> fügt man im Backend ein.</li></ul>'
+                        . '<p><strong>Ausprobieren:</strong> Angemeldet oben auf „Bearbeiten“ tippen und mit der Maus auf die beiden Beispiele unten zeigen. Im Demo-Zugang ohne Anmeldung ist das nicht möglich.</p>']],
+                ['native' => 'hinweis', 'values' => ['headline' => 'Ein natives Modul zum Ausprobieren', 'text' => 'Dieses Modul kennt fluid nicht – es ist eine gewöhnliche Modulklasse. Im Bearbeiten-Modus öffnet „Hinweis (Beispiel) bearbeiten“ seine Felder in der Seitenleiste.', 'kind' => 'info', 'strong' => false, 'until' => null, 'image' => null, 'link' => null]],
+                ['native' => 'hinweis_eigen', 'values' => ['title' => 'Modul mit eigenem Formular', 'text' => 'Sein input() baut das Formular selbst – die Seitenleiste zeigt dafür das Formular des Cores.']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Das Beispielmodul', 'intro' => 'Felder als Eigenschaften mit den Feld-Attributen des Cores, die Ausgabe in output(). Mehr braucht fluid nicht.', 'note' => 'Die vollständigen Beispiele liegen in examples/module des AddOns fluid.',
+                    'items' => [
+                        $c('nmodule', 'src/Module/HinweisModule.php', 'php'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eigenes Formular', 'intro' => 'Mit eigenem input() bestimmt das Modul den Aufbau seines Formulars – dann zeigt fluid das Formular des Cores.', 'note' => '',
+                    'items' => [
+                        $c('nmodule_input', 'src/Module/HinweisEigenesFormularModule.php', 'php'),
+                    ]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => 'Weiter mit fluid', 'title' => 'Vom nativen Modul zum fluid-Block', 'intro' => '', 'meta' => '',
+                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                    'text' => '<p>Ein natives Modul funktioniert mit fluid ohne Änderung. Soll es sich anfühlen wie die Blöcke von fluid, sind es drei Schritte:</p>'
+                        . '<ol><li><strong>Klasse:</strong> erbt von <code>FluidBlock</code> statt von <code>Module</code>; der Schlüssel beginnt mit <code>fluid.</code>.</li>'
+                        . '<li><strong>Felder:</strong> bleiben, wie sie sind – die Attribute des Cores samt <code>Collection</code>. Wer mag, nimmt die gleichnamigen aus <code>Klxm\\Fluid\\Field</code>: dieselben Parameter, dazu optional <code>width</code>, <code>variants</code> oder <code>placeholder</code> für die Seitenleiste. Felder nur von fluid: <code>Link</code>, <code>RichText</code>, <code>Icon</code> und andere.</li>'
+                        . '<li><strong>Ausgabe:</strong> <code>output()</code> bleibt <code>output()</code>; <code>$this-&gt;edit(\'feld\')</code> macht ein Feld direkt auf der Seite bearbeitbar.</li></ol>'
+                        . '<p><strong>Was man gewinnt:</strong> Texte direkt auf der Seite, Vorschau beim Tippen, der Block erscheint in der Blockauswahl der Website, Hintergrund und Abstände je Abschnitt, Layout-Spalten, Kopieren und Einfügen, Greifer – und die Gestaltung kommt aus dem Kit, auch beim Wechsel der Design-Vorlage.</p>'
+                        . '<p><strong>Gut zu wissen:</strong> Der Schlüssel ändert sich, vorhandene Slices des nativen Moduls werden nicht von selbst zu Blöcken. Beides darf nebeneinander bestehen – neue Inhalte mit dem Block, alte bleiben, bis sie ersetzt sind.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Derselbe Hinweis als fluid-Block', 'intro' => 'Eine Klasse: Felder als Attribute, Ausgabe in output() – wie das Modul, nur mit anderer Basisklasse.', 'note' => 'Mehr dazu in der Entwickler-Referenz (docs/entwickler.md, „Ein eigener Block“) und auf der Seite „Eigenes Kit“.',
+                    'items' => [
+                        $c('hblock', 'src/Block/Hinweis.php', 'php'),
+                    ]]],
+                // the same hint as a block – only if examples/block/Hinweis.php is in the project
+                ['type' => 'hinweis', 'data' => ['headline' => 'Derselbe Hinweis als fluid-Block', 'text' => 'Diesen Text direkt hier auf der Seite ändern – alle Felder stehen wie bei jedem Block in der Seitenleiste.', 'kind' => 'ok', 'strong' => false, 'until' => '', 'link' => '', 'image' => '']],
+                $cta,
+            ],
+        ],
+
+        [
+            'slug' => 'fluid-projekt', 'title' => 'fluid-Projekt', 'menu' => true, 'parent' => 'fluid',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
+                    'title' => 'Ein Projekt mit fluid', 'text' => 'Bearbeiten direkt auf der Website: fluid einbinden, Demo anlegen, eigene Blöcke bauen.']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
+                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>fluid ist ein AddOn für REDAXO 6 und noch nicht auf Packagist. Composer holt es – wie YForm 6 – direkt von GitHub. YForm ist optional; ohne fehlen nur Formulare, Datenlisten und das Postfach.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'fluid einbinden', 'intro' => '', 'note' => '',
+                    'items' => [
+                        $c('frequire', 'Terminal', 'bash'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Mit der Demo starten', 'intro' => 'Alternativ auf der Website „Erste Schritte“ nutzen.', 'note' => '',
+                    'items' => [
+                        $c('fdemo', 'Terminal', 'bash'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Ein eigener Block', 'intro' => 'Felder als Attribute wie bei jedem Modul des Cores, Ausgabe in output(). Formular im Backend, Bearbeiten auf der Website und Vorschau kommen von fluid.', 'note' => 'Mit $this->edit() wird ein Feld direkt auf der Website bearbeitbar.',
+                    'items' => [
+                        $c('fblock', 'src/Block/Teaser.php', 'php'),
+                    ]]],
+                $cta,
+            ],
+        ],
+
+        [
+            'slug' => 'eigenes-kit', 'title' => 'Eigenes Kit', 'menu' => true, 'parent' => 'fluid',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
+                    'title' => 'Ein eigenes Kit bauen', 'text' => 'Was ein Kit ist, wann man eins braucht – und wie es Schritt für Schritt entsteht.']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Was ist ein Kit?', 'intro' => '', 'meta' => '',
+                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Ein <strong>Kit</strong> bestimmt, wie die ganze Website aussieht: den Seitenrahmen mit Kopf, Menü und Fuß, das CSS, die Ausgabe jedes Blocks (Views) und die Möglichkeiten der Design-Leiste. Es legt auch fest, welche Darstellungen und Hintergründe ein Block anbietet.</p><p>Die <strong>Inhalte</strong> gehören zu keinem Kit. Ein Block „Handlungsaufruf“ bleibt ein Slice mit denselben Feldern – das Kit entscheidet nur, wie er aussieht. Darum lässt sich das Kit unter <em>Website → Kit</em> wechseln, ohne eine Seite anzufassen.</p><p>Jedes Kit <strong>erbt</strong> von einem anderen (Standard: <code>fluid</code>) und bringt nur mit, was es ändert. Alle Blöcke sind also immer da, und Updates von fluid kommen beim eigenen Kit mit an. Das mitgelieferte Kit „NativeCSS“ ist so gebaut: eigener Seitenrahmen und eigene Views für einige Blöcke, alles andere von <code>fluid</code>.</p>']],
+                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => [
+                    'variant' => 'icons', 'eyebrow' => 'Abwägen', 'title' => 'Braucht es ein Kit?', 'intro' => 'Drei Wege, die Website zu gestalten – vom einfachsten zum gründlichsten.', 'size' => 'm',
+                    'items' => [
+                        ['icon' => 'palette', 'title' => 'Design-Leiste', 'text' => 'Farben, Schriften, Formen, Kopf und Fuß – direkt auf der Seite, ohne Code. Reicht für die meisten Websites.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'squares-four', 'title' => 'Eigener Block', 'text' => 'Ein neuer Inhaltstyp mit eigenen Feldern – im Projekt, ohne das Kit zu ändern.', 'link_label' => 'So geht es', 'link' => '/fluid-projekt'],
+                        ['icon' => 'code', 'title' => 'Eigenes Kit', 'text' => 'Anderes Markup und CSS für die ganze Website, eigene Darstellungen und Hintergründe – vererbt von fluid.', 'link_label' => '', 'link' => ''],
+                    ],
+                ]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '1. Kit anlegen', 'intro' => 'Der Befehl legt das Kit im Projekt an. Mit --view kopiert er Views des Eltern-Kits zum Anpassen, mit --template den Seitenrahmen.', 'note' => '',
+                    'items' => [
+                        $c('kitCreate', 'Terminal', 'bash'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '2. Die Kit-Klasse', 'intro' => 'Das Attribut #[AsFluidKit] meldet das Kit an – Schlüssel, Name und Eltern-Kit. Die Klasse selbst bleibt leer.', 'note' => '',
+                    'items' => [
+                        $c('kitClass', 'src/Kit/Nature/NatureKit.php', 'php'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '3. Die Definition: nur, was anders ist', 'intro' => '$parent ist die Definition des Eltern-Kits. backgrounds und assets werden je Schlüssel ergänzt, css wird angehängt; blocks legt sich über die Blockklassen (Darstellungen kommen hinzu). Alles andere wird ersetzt.', 'note' => '',
+                    'items' => [
+                        $c('kitDef', 'src/Kit/Nature/kit.php', 'php'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '4. Eigenes CSS', 'intro' => 'Geladen nach dem CSS von fluid. Die Variablen der Design-Leiste (--f-…) gelten weiter – darauf aufbauen statt Farben fest einzutragen.', 'note' => '',
+                    'items' => [
+                        $c('kitCss', 'src/Kit/Nature/assets/css/kit.css', 'css'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '5. Eine View ersetzen', 'intro' => 'Eine Datei views/{typ}.php ersetzt die Ausgabe dieses Blocks. $b ist der Block, $d seine Daten – wie beim eigenen Block.', 'note' => '',
+                    'items' => [
+                        $c('kitView', 'src/Kit/Nature/views/cta.php', 'php'),
+                    ]]],
+                ['type' => 'media_text', 'data' => ['variant' => 'left', 'eyebrow' => 'Ergebnis', 'title' => 'Der Handlungsaufruf im Kit „Nature“',
+                    'text' => '<p>Hintergrund „Sand“ und Darstellung „Mit Blatt“ stehen jetzt in der Seitenleiste zur Auswahl. Alle anderen Blöcke, die Design-Leiste und der Seitenrahmen kommen unverändert von fluid.</p>',
+                    'list' => "Ausgewählt unter Website → Kit\nInhalte bleiben beim Wechsel\nDesign-Werte speichert jedes Kit für sich", 'image' => 'redaxo6-kit-nature.jpg', 'ratio' => '16:9', 'split' => 'media']],
+                ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Was ein Kit ersetzen kann', 'intro' => '', 'meta' => '',
+                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                    'text' => '<ul><li><strong><code>views/{typ}.php</code></strong> – die Ausgabe eines Blocktyps</li><li><strong><code>template.view.php</code></strong> – der Seitenrahmen mit Kopf, Menü und Fuß</li><li><strong><code>assets/…</code></strong> – einzelne Dateien, z. B. <code>assets/css/b-cards.css</code> statt der von fluid</li><li><strong><code>functions.php</code></strong> – zusätzliche Hilfsfunktionen für Views</li><li><strong><code>kit.php</code></strong> – die Definition: Hintergründe, Design-Leiste, zusätzliche Darstellungen der Blöcke (ihre Felder stehen in den Blockklassen)</li></ul><p><strong>Design-Werte</strong> speichert jedes Kit für sich; solange ein neues Kit keine eigenen hat, übernimmt es die des Eltern-Kits. <strong>Assets</strong> veröffentlicht fluid bei <code>console migrate</code> – auf dem Server also den Kit-Ordner mit ausliefern und <code>migrate</code> ausführen. Ein Kit je Domain wählt der Extension Point <code>FLUID_KIT</code>.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Als Composer-Paket für mehrere Projekte', 'intro' => 'Ein Kit für mehrere Projekte ist ein AddOn: REDAXO sucht Klassen mit #[AsFluidKit] nur im Projekt und in aktiven AddOns. Die Dateien des Kits liegen neben der Kit-Klasse in src/.', 'note' => 'Nach composer require und console migrate steht das Kit in der Auswahl.',
+                    'items' => [
+                        $c('kitPackage', 'composer.json', 'json'),
+                        $c('kitAddon', 'src/NatureAddon.php', 'php'),
+                    ]]],
+                $cta,
+            ],
+        ],
+
+        // ------------------------------------------------------------------ Erweitern
+        [
+            'slug' => 'erweitern', 'title' => 'Erweitern', 'menu' => true, 'parent' => 'fluid',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid', 'title' => 'Erweitern wie im Core.', 'text' => 'Was fluid nicht selbst kann, docken andere an – mit Attributen, wie REDAXO 6 Module und Templates anmeldet.']],
+                ['type' => 'features', 'data' => ['variant' => 'cards', 'eyebrow' => 'Schnittstellen', 'title' => 'Andocken statt einbauen.', 'intro' => 'fluid plus nutzt genau diese Schnittstellen – jedes andere AddOn kann es auch.', 'size' => 'm', 'items' => [['icon' => 'browsers', 'title' => '#[AsFluidDialog]', 'text' => 'Eigene Dialoge im Editor, z. B. die Bild- und Videobearbeitung.', 'link_label' => '', 'link' => ''], ['icon' => 'sidebar-simple', 'title' => '#[AsFluidPanel]', 'text' => 'Bereiche in den Seiteneinstellungen – aus den Meta-Schemas des Cores.', 'link_label' => '', 'link' => ''], ['icon' => 'terminal-window', 'title' => '#[AsFluidApi]', 'text' => 'Eigene Aktionen für die Programmierschnittstelle des Editors.', 'link_label' => '', 'link' => ''], ['icon' => 'list-checks', 'title' => '#[AsFluidSelfTest]', 'text' => 'Eigene Prüfungen im Selbsttest von fluid.', 'link_label' => '', 'link' => ''], ['icon' => 'palette', 'title' => '#[AsFluidKit]', 'text' => 'Ein Kit mit Elementen, Ansichten und Design – als Klasse oder eigenes Paket.', 'link_label' => 'Mehr', 'link' => '/eigenes-kit'], ['icon' => 'code', 'title' => 'Felder', 'text' => '#[Fieldset] des Cores für Abschnitte, #[Design] für den Reiter „Darstellung“, #[VisibleIf] für Felder nur bei Bedarf.', 'link_label' => '', 'link' => '']]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Ein Bereich in den Seiteneinstellungen</h2><p>Ein Meta-Schema des Cores reicht – fluid zeigt es auf der Website, das Backend beim Artikel:</p><pre><code>#[AsMetaSchema(MetaEntity::Article)]
+#[AsFluidPanel(label: \'Veranstaltung\')]
+final class EventMeta extends MetaSchema
+{
+    #[DatePicker(\'Datum\')]
+    public ?DateTimeImmutable $date = null;
+
+    #[Text(\'Ort\')]
+    public string $place = \'\';
+}</code></pre><p>Mehr in der Erweiterungs-API von fluid (docs/erweiterungs-api.md).</p>']],
+                $cta,
+            ],
+        ],
+
+        // ------------------------------------------------------------------ fluid plus
+        [
+            'slug' => 'plus', 'title' => 'plus', 'menu' => true,
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'fluid'], 'data' => ['variant' => 'type', 'eyebrow' => 'fluid plus', 'title' => 'Die ganze *Website.*', 'text' => 'fluid plus bringt alles, was eine komplette Website braucht: Kits mit Elementen, News, Formulare und Daten, Suche, Websites und Domains. Gebaut auf fluid – und auf eigenständigen AddOns, die jedes REDAXO-Projekt nutzen kann.', 'button_label' => 'Elemente ansehen', 'button_link' => '/elemente', 'button2_label' => 'GitHub', 'button2_link' => 'https://github.com/KLXM/fluid_plus', 'points' => 'composer require klxm/fluid_plus
+MIT-Lizenz
+Kit NativeCSS inklusive']],
+                ['type' => 'features', 'data' => ['variant' => 'cards', 'eyebrow' => '#startpaket', 'title' => 'Was dazukommt.', 'intro' => '', 'size' => 'm', 'items' => [['icon' => 'squares-four', 'title' => 'Kits und Elemente', 'text' => '31 Elemente im Kit NativeCSS, vom Einstieg bis zur Preisliste – mit Storytelling beim Scrollen.', 'link_label' => 'Mehr', 'link' => '/elemente'], ['icon' => 'layout', 'title' => 'Abschnitte und Spalten', 'text' => 'Hintergründe, Spalten, Raster und Kacheln – direkt auf der Seite.', 'link_label' => 'Mehr', 'link' => '/abschnitte-spalten'], ['icon' => 'newspaper', 'title' => 'News', 'text' => 'Beiträge mit Datum, Autor und Schlagworten, sortiert nach Datum, mit RSS.', 'link_label' => 'Mehr', 'link' => '/neuigkeiten'], ['icon' => 'list-checks', 'title' => 'Formulare und Daten', 'text' => 'Formulare in Schritten, Listen, Detailseiten und Datensätze auf der Website – mit YForm.', 'link_label' => 'Mehr', 'link' => '/daten'], ['icon' => 'magnifying-glass', 'title' => 'Suche', 'text' => 'Website-Suche mit Tippfehler-Toleranz, ohne externe Dienste.', 'link_label' => 'Mehr', 'link' => '/suche'], ['icon' => 'projector-screen', 'title' => 'Diagramme', 'text' => 'Balken, Linie, Torte – von Hand oder live aus Daten.', 'link_label' => 'Mehr', 'link' => '/diagramme'], ['icon' => 'film-slate', 'title' => 'Video', 'text' => 'Video-Element, Hintergrundvideo und Videobearbeitung im Medienpool.', 'link_label' => 'Mehr', 'link' => '/video'], ['icon' => 'signpost', 'title' => 'Adressen und SEO', 'text' => 'Websites, Domains, Weiterleitungen, Sitemap und Seitenkopf mit routes.', 'link_label' => 'Mehr', 'link' => '/adressen'], ['icon' => 'article', 'title' => 'Glossar', 'text' => 'Begriffe pflegen und auf der Website automatisch erklären.', 'link_label' => '', 'link' => ''], ['icon' => 'sparkle', 'title' => 'MCP-Werkzeuge', 'text' => 'KI-Assistenten lesen und pflegen Inhalte – mit denselben Rechten wie die Redaktion.', 'link_label' => '', 'link' => '']]]],
+                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => 'Eigenständig', 'title' => 'Gebaut auf AddOns für alle.', 'intro' => 'fluid plus bedient sich dieser AddOns – sie kennen fluid nicht und laufen in jedem REDAXO-6-Projekt.', 'size' => 'm', 'items' => [['icon' => 'signpost', 'title' => 'routes', 'text' => 'Adressen, Websites und Domains, Weiterleitungen, SEO und GEO.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/routes'], ['icon' => 'pencil-simple', 'title' => 'tiptap', 'text' => 'Der Text-Editor für Backend, YForm und Module.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/tiptap'], ['icon' => 'image', 'title' => 'image_editor', 'text' => 'Bilder zuschneiden, drehen und ausrichten.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/image_editor'], ['icon' => 'film-slate', 'title' => 'video_editor', 'text' => 'Videos kürzen, Vorschaubild und Untertitel.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/video_editor'], ['icon' => 'article', 'title' => 'glossary', 'text' => 'Glossar als YForm-Tabelle mit Erklärungen auf der Website.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/glossary'], ['icon' => 'list-bullets', 'title' => 'navigation_array', 'text' => 'Die Navigation als Baum typisierter Einträge.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/navigation_array']]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>fluid oder fluid plus?</h2><p><strong>fluid</strong>, wenn Sie eigene Module und Templates haben und sie auf der Website pflegen wollen. <strong>fluid plus</strong>, wenn eine ganze Website aus einem Guss entstehen soll – mit Kits, Elementen und allem drumherum.</p><h2>Installation</h2><pre><code>composer require klxm/fluid_plus</code></pre><p>fluid plus bringt fluid, routes, TipTap und die Navigation mit. YForm ist optional – ohne YForm fehlen nur Formulare und Daten. Mit yrewrite lässt sich fluid derzeit nicht gemeinsam installieren, weil beide ein eigenes Adress-System haben.</p>']],
+                $cta,
+            ],
+        ],
+
+        // ------------------------------------------------------------------ Elements (the kit's blocks in use)
+        [
+            'slug' => 'elemente', 'title' => 'Elemente', 'renamed_from' => ['Bausteine'], 'menu' => true, 'parent' => 'plus',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'Kit fluid',
+                    'title' => 'Elemente für jede Seite', 'text' => 'Jeder Abschnitt ist ein Element – ein REDAXO-Modul mit kleinen Extras von fluid, gespeichert als echter Slice. Eigene Elemente sind Modulklassen, gewöhnliche Module laufen mit.']],
+                ['type' => 'logos', 'data' => ['variant' => 'marquee', 'eyebrow' => '', 'title' => 'Gebaut auf bewährter Technik', 'items' => [
+                    ['name' => 'REDAXO', 'link' => '', 'image' => null], ['name' => 'PHP 8.5', 'link' => '', 'image' => null],
+                    ['name' => 'Composer', 'link' => '', 'image' => null], ['name' => 'Symfony', 'link' => '', 'image' => null],
+                    ['name' => 'Intervention Image', 'link' => '', 'image' => null], ['name' => 'Friends Of REDAXO', 'link' => '', 'image' => null],
+                ]]],
+                ['type' => 'bento', 'tunes' => ['reveal' => 'rise'], 'data' => ['eyebrow' => 'Auf einen Blick', 'title' => 'Was fluid mitbringt', 'intro' => '', 'items' => [
+                    ['size' => 'big', 'tone' => 'dark', 'icon' => 'sparkle', 'image' => null, 'eyebrow' => 'Bearbeiten im Kontext', 'title' => 'Texte, Bilder und Design direkt auf der Seite ändern.', 'text' => 'Mit Live-Vorschau, Arbeitsversion und Veröffentlichen.', 'link' => '/bearbeiten'],
+                    ['size' => 's', 'tone' => 'highlight', 'icon' => '', 'image' => null, 'eyebrow' => '18', 'title' => 'Design-Vorlagen', 'text' => 'Von der Kanzlei bis zum Startup.', 'link' => ''],
+                    ['size' => 's', 'tone' => 'card', 'icon' => 'squares-four', 'image' => null, 'eyebrow' => '', 'title' => 'Layout mit Spalten', 'text' => 'Spalten-Blöcke sind echte Slices.', 'link' => ''],
+                    ['size' => 'wide', 'tone' => 'accent', 'icon' => 'palette', 'image' => null, 'eyebrow' => '', 'title' => 'Style-Editor live auf der Seite', 'text' => 'Farben, Schriften, Formen – mit Kontrastprüfung.', 'link' => ''],
+                    ['size' => 's', 'tone' => 'tint', 'icon' => 'pencil-simple', 'image' => null, 'eyebrow' => '', 'title' => 'Bilder bearbeiten', 'text' => 'Zuschneiden, Drehen, Entzerren – das Original bleibt.', 'link' => ''],
+                    ['size' => 's', 'tone' => 'card', 'icon' => 'package', 'image' => null, 'eyebrow' => '', 'title' => 'Composer-Pakete', 'text' => 'fluid und image_editor als AddOns.', 'link' => ''],
+                ]]],
+                ['type' => 'tabs', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'top', 'eyebrow' => 'Für wen', 'title' => 'Ein System, drei Blickwinkel', 'intro' => '', 'items' => [
+                    ['label' => 'Redaktion', 'text' => '<p>Sehen, was man ändert: Text direkt auf der Seite, alle Felder in der Seitenleiste, Bilder aus dem Medienpool, Links über die Linkmap. Änderungen landen im Entwurf – erst „Veröffentlichen“ bringt sie live.</p>', 'image' => 'fluid-bearbeiten-datensatz.jpg'],
+                    ['label' => 'Entwicklung', 'text' => '<p>Ein Block ist eine kleine Klasse: Felder ins Kit, Ausgabe als View-Datei. Formular, Speichern und Bearbeiten auf der Website kommen von fluid. Daten liegen nativ in der Spalte data des Slices – keine eigenen Tabellen.</p>', 'image' => 'fluid-yform-maske.jpg'],
+                    ['label' => 'Agentur', 'text' => '<p>Kits mit Design-System und Vorlagen: ein Projekt schnell auf das Erscheinungsbild der Kundschaft bringen – und die Redaktion pflegt danach selbst.</p>', 'image' => 'fluid-website.jpg'],
+                ]]],
+                ['type' => 'pricing', 'data' => ['variant' => 'cards', 'eyebrow' => 'Mitmachen', 'title' => 'Drei Wege zu fluid', 'intro' => 'Open Source unter MIT-Lizenz – Beispielwege, keine Preisliste.', 'items' => [
+                    ['name' => 'Ausprobieren', 'badge' => '', 'price' => '0 €', 'period' => 'MIT-Lizenz', 'text' => 'Lokal mit REDAXO 6 installieren und die Demo durchklicken.', 'features' => "REDAXO 6\nfluid:demo legt alles an\nKeine Anmeldung nötig", 'highlight' => false, 'button_label' => 'Technik', 'button_link' => '/technik'],
+                    ['name' => 'Mitmachen', 'badge' => 'Empfohlen', 'price' => '0 €', 'period' => 'Friends Of REDAXO', 'text' => 'Ideen, Fehlerberichte und Blöcke beisteuern.', 'features' => "Issues und Pull Requests\nEigene Kits und Blöcke\nÜbersetzungen", 'highlight' => true, 'button_label' => 'Was sich ändert', 'button_link' => '/was-sich-aendert'],
+                    ['name' => 'Einsetzen', 'badge' => '', 'price' => '0 €', 'period' => 'sobald stabil', 'text' => 'In Projekten nutzen, wenn REDAXO 6 erscheint.', 'features' => "Composer-Paket\nArbeitsversion und Historie\nRechte wie gewohnt", 'highlight' => false, 'button_label' => 'Bearbeiten', 'button_link' => '/bearbeiten'],
+                ], 'rows' => [], 'note' => '']],
+                ['type' => 'slider', 'data' => ['variant' => 'fade', 'eyebrow' => 'Slider', 'title' => 'fluid in Bildern', 'intro' => 'Barrierearm nach dem Muster „Carousel“ von WAI-ARIA: Pfeile, Punkte, Tastatur und Wischen. Automatisch weiter nur mit Pause-Knopf – Halt bei Maus und Fokus, aus bei „Bewegung reduzieren“.',
+                    'slides' => [
+                        ['image' => 'fluid-website.jpg', 'eyebrow' => 'Bearbeiten', 'title' => 'Direkt auf der *Website*', 'text' => 'Texte und Bilder dort ändern, wo Besucher sie sehen.', 'button_label' => '', 'button_link' => '', 'position' => 'bottom-left', 'overlay' => 'dark'],
+                        ['image' => 'fluid-design.jpg', 'eyebrow' => 'Design', 'title' => 'Farben und Schriften live', 'text' => 'Mit Kontrastprüfung und Vorlagen.', 'button_label' => '', 'button_link' => '', 'position' => 'bottom-left', 'overlay' => 'box'],
+                        ['image' => 'fluid-blog.jpg', 'eyebrow' => 'Blog', 'title' => 'Beiträge wie Seiten', 'text' => '', 'button_label' => '', 'button_link' => '', 'position' => 'bottom-left', 'overlay' => 'dark'],
+                        ['image' => 'fluid-bearbeiten-datensatz.jpg', 'eyebrow' => 'YForm', 'title' => 'Datensätze im Kontext', 'text' => '', 'button_label' => '', 'button_link' => '', 'position' => 'bottom-left', 'overlay' => 'dark'],
+                    ],
+                    'height' => '16:9', 'loop' => true, 'arrows' => true, 'dots' => true, 'autoplay' => true, 'interval' => '6']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Bildergalerie', 'title' => 'Das Backend von REDAXO 6', 'intro' => 'Raster, Mosaik oder bündige Zeilen. Ein Klick öffnet das Bild groß – mit Tastatur, Wischen und Esc.',
+                    'images' => [
+                        ['image' => 'redaxo6-backend-struktur.jpg', 'caption' => 'Struktur'],
+                        ['image' => 'redaxo6-backend-inhalte.jpg', 'caption' => 'Inhalte'],
+                        ['image' => 'redaxo6-backend-medienpool.jpg', 'caption' => 'Medienpool'],
+                        ['image' => 'redaxo6-backend-linkmap.jpg', 'caption' => 'Linkmap'],
+                        ['image' => 'redaxo6-backend-block-hell.jpg', 'caption' => 'Block, hell'],
+                        ['image' => 'redaxo6-backend-block-dunkel.jpg', 'caption' => 'Block, dunkel'],
+                    ],
+                    'columns' => '3', 'ratio' => '16:9', 'captions' => true, 'lightbox' => true]],
+                // reveal effect (section): works in the kit „NativeCSS“, the kit fluid has no such option
+                ['type' => 'compare', 'tunes' => ['reveal' => 'curtain'], 'data' => ['eyebrow' => 'Vorher/Nachher', 'title' => 'Ein Regler, zwei Bilder',
+                    'intro' => 'Den Griff ziehen – oder mit Tab hinspringen und die Pfeiltasten nutzen. Im Kit NativeCSS öffnet sich der Abschnitt beim Hereinscrollen wie ein Vorhang (Abschnitt → Einblend-Effekt).',
+                    'before' => 'pexels-wohnzimmer-vorher.jpg', 'after' => 'pexels-wohnzimmer-nachher.jpg', 'label_before' => 'Vorher', 'label_after' => 'Nachher', 'ratio' => '3:2',
+                    'caption' => 'Foto: Curtis Adams, Pexels (Pexels-Lizenz). „Vorher“ ist dasselbe Foto, für das Beispiel flau bearbeitet.']],
+                // round 2: filter and „Hervorheben“ for cards, price list, timeline, testimonials, sortable table
+                ['type' => 'cards', 'data' => ['variant' => 'image', 'eyebrow' => 'Karten', 'title' => 'Filtern und hervorheben', 'intro' => 'Kategorie je Karte, „Filter nach Kategorie“ am Block – und eine Karte hervorgehoben.',
+                    'size' => 'm', 'ratio' => '16:9', 'filter' => true, 'more_label' => '', 'more_link' => '', 'items' => [
+                        ['image' => 'redaxo6-backend-struktur.jpg', 'eyebrow' => '', 'title' => 'Struktur', 'text' => 'Seiten und Kategorien im Baum.', 'link_label' => '', 'link' => '', 'category' => 'Backend', 'featured' => false, 'badge' => ''],
+                        ['image' => 'fluid-website.jpg', 'eyebrow' => '', 'title' => 'Bearbeiten auf der Website', 'text' => 'Texte dort ändern, wo sie stehen.', 'link_label' => '', 'link' => '', 'category' => 'Website', 'featured' => true, 'badge' => 'Neu'],
+                        ['image' => 'redaxo6-backend-medienpool.jpg', 'eyebrow' => '', 'title' => 'Medienpool', 'text' => 'Bilder, Videos, Dokumente.', 'link_label' => '', 'link' => '', 'category' => 'Backend', 'featured' => false, 'badge' => ''],
+                        ['image' => 'fluid-design.jpg', 'eyebrow' => '', 'title' => 'Design-Leiste', 'text' => 'Farben und Schriften live.', 'link_label' => '', 'link' => '', 'category' => 'Website', 'featured' => false, 'badge' => ''],
+                    ]]],
+                ['type' => 'pricing', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'list', 'eyebrow' => 'Preisliste', 'title' => 'Wie auf der Speisekarte', 'intro' => '', 'items' => [], 'rows' => [], 'note' => 'Beispielpreise.',
+                    'entries' => [
+                        ['name' => 'Espresso', 'price' => '2,40 €', 'text' => ''],
+                        ['name' => 'Cappuccino', 'price' => '3,50 €', 'text' => 'Hafermilch +0,50 €'],
+                        ['name' => 'Hausgemachte Limonade mit Minze und Zitrone', 'price' => '4,20 €', 'text' => ''],
+                    ]]],
+                ['type' => 'steps', 'data' => ['variant' => 'timeline', 'eyebrow' => 'Ablauf', 'title' => 'Zeitleiste', 'intro' => '', 'marker' => 'auto', 'colors' => 'auto', 'motion' => 'auto', 'items' => [
+                    ['meta' => '2004', 'title' => 'REDAXO erscheint', 'text' => 'Open Source, seitdem gepflegt von der Community.', 'icon' => ''],
+                    ['meta' => '2026', 'title' => 'REDAXO 6', 'text' => 'Module als Klassen, Composer, PHP 8.5.', 'icon' => ''],
+                    ['meta' => 'Heute', 'title' => 'fluid', 'text' => 'Bearbeiten direkt auf der Website.', 'icon' => 'sparkle'],
+                ]]],
+                ['type' => 'quote', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Stimmen', 'title' => 'Kundenstimmen', 'items' => [
+                    ['text' => 'Wir ändern Texte in Minuten – genau dort, wo Besucher sie lesen.', 'name' => 'Erika Musterfrau', 'role' => 'Online-Redaktion', 'image' => null],
+                    ['text' => 'Endlich sieht die Redaktion, was sie tut.', 'name' => 'Max Beispiel', 'role' => 'Agentur', 'image' => null],
+                ]]],
+                ['type' => 'datalist', 'data' => ['variant' => 'table', 'eyebrow' => 'Tabelle', 'title' => 'Sortierbar und scrollbar', 'intro' => 'Ein Klick auf einen Spaltenkopf sortiert. Ist die Tabelle breiter als der Platz, scrollt sie – mit Schatten an der Kante.',
+                    'table' => 'rex_yf_termin', 'title_field' => 'rex_yf_termin.title', 'image_field' => '', 'text_field' => 'rex_yf_termin.place', 'meta_field' => 'rex_yf_termin.date',
+                    'filter_field' => 'rex_yf_termin.online', 'filter_value' => '1', 'sort_field' => 'rex_yf_termin.date', 'sort_dir' => 'asc', 'limit' => 0, 'size' => 'm', 'detail' => false, 'empty_text' => '', 'table_sort' => true]],
+                // display „Morphing beim Scrollen“ exists only in the kit NativeCSS – in the kit fluid the block appears like „Bild rechts“
+                ['type' => 'media_text', 'data' => ['variant' => 'morph', 'eyebrow' => 'Text + Bild', 'title' => 'Morphing beim Scrollen',
+                    'text' => '<p>Im Kit NativeCSS startet das Bild groß und rückt beim Scrollen zur Seite – der Text erscheint daneben. Wer „Bewegung reduzieren“ eingestellt hat, sieht Bild und Text gleich nebeneinander.</p>',
+                    'list' => "Darstellung „Morphing beim Scrollen“ im Block „Text + Bild“\nNur CSS, ohne Skript", 'image' => 'pexels-wohnzimmer-nachher.jpg', 'ratio' => '3:2', 'split' => 'even',
+                    'button_label' => '', 'button_link' => '', 'button2_label' => '', 'button2_link' => '']],
+            ],
+        ],
+
+        [
+            'slug' => 'abschnitte-spalten', 'title' => 'Abschnitte & Spalten', 'menu' => true, 'parent' => 'plus',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
+                    'title' => 'Abschnitte, Spalten und *Raster*', 'text' => 'Eine Seite besteht aus Abschnitten. Ein Abschnitt kann Spalten enthalten, viele Blöcke ordnen sich selbst im Raster an. So sieht das aus – und so baut man es.']],
+                ['type' => 'stats', 'tunes' => ['background' => 'dark'], 'data' => ['variant' => 'row', 'eyebrow' => 'Abschnitt · Dunkel', 'title' => 'Jeder Block ist ein Abschnitt', 'intro' => 'Hintergrund, Abstand oben und unten und eine Sprungmarke – unter „Abschnitt“ in jedem Block.',
+                    'items' => [
+                        ['value' => '6', 'label' => 'Hintergründe', 'text' => 'Standard, getönt, Akzent hell, Akzent, zweite Markenfarbe, dunkel'],
+                        ['value' => '4', 'label' => 'Abstände', 'text' => 'kein, klein, normal, groß – oben und unten getrennt'],
+                        ['value' => '#', 'label' => 'Sprungmarke', 'text' => 'für Links innerhalb der Seite'],
+                    ]]],
+                ['type' => 'quote', 'tunes' => ['background' => 'tint'], 'data' => ['variant' => 'single', 'eyebrow' => '', 'title' => '', 'items' => [
+                    ['text' => 'Wechselnde Hintergründe geben der Seite Rhythmus – ohne dass die Redaktion etwas gestalten muss.', 'name' => 'Abschnitt · Akzent hell', 'role' => 'Hintergrund im Abschnitt des Blocks', 'image' => null],
+                ]]],
+                ['type' => 'layout', 'data' => ['preset' => '1-1', 'valign' => 'center', 'gap' => 'large', 'stack' => 'default', 'reverse' => false], 'children' => [
+                    [1, ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => 'Spalten · ½ + ½', 'title' => 'Zwei Spalten, mittig ausgerichtet', 'intro' => '', 'meta' => '',
+                        'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                        'text' => '<p>Der Block „Layout (Spalten)“ teilt einen Abschnitt in zwei bis vier Spalten. In jede Spalte kommen gewöhnliche Blöcke – hier Text links, ein Diagramm rechts.</p><p>„Ausrichtung vertikal: Mitte“ setzt beide Spalten auf eine Höhe.</p>']]],
+                    [2, ['type' => 'chart', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '',
+                        'chart_type' => 'donut', 'source' => '', 'labels' => "Text\nBild\nDiagramm",
+                        'series' => [['name' => 'Anteil', 'values' => '50; 30; 20']],
+                        'format' => 'percent', 'unit' => '', 'stacked' => false, 'height' => '240', 'table_view' => '', 'description' => 'Beispiel: Anteile von Text, Bild und Diagramm']]],
+                ]],
+                ['type' => 'layout', 'tunes' => ['background' => 'muted'], 'data' => ['preset' => '1-1-1', 'valign' => 'stretch', 'gap' => 'normal', 'stack' => 'default', 'reverse' => false], 'children' => [
+                    [1, ['type' => 'richtext', 'tunes' => ['background' => 'dark'], 'data' => ['variant' => 'standard', 'eyebrow' => 'Spalte 1', 'title' => 'Drei gleiche Spalten', 'intro' => '', 'meta' => '',
+                        'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off', 'text' => '<p>Raster ⅓ × 3, „Gestreckt“: alle Spalten gleich hoch.</p>']]],
+                    [2, ['type' => 'richtext', 'tunes' => ['background' => 'tint'], 'data' => ['variant' => 'standard', 'eyebrow' => 'Spalte 2', 'title' => 'Hintergrund macht die Karte', 'intro' => '', 'meta' => '',
+                        'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off', 'text' => '<p>Ein anderer Hintergrund als das Layout macht einen Block in der Spalte zur Karte.</p>']]],
+                    [3, ['type' => 'richtext', 'tunes' => ['background' => 'accent'], 'data' => ['variant' => 'standard', 'eyebrow' => 'Spalte 3', 'title' => 'Akzent', 'intro' => '', 'meta' => '',
+                        'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off', 'text' => '<p>Auch Akzentfarbe und Dunkel gehen – die Schrift passt sich an.</p>']]],
+                ]],
+                ['type' => 'layout', 'data' => ['preset' => '2-1', 'valign' => 'stretch', 'gap' => 'normal', 'stack' => 'default', 'reverse' => true], 'children' => [
+                    [1, ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => 'Spalten · ⅔ + ⅓', 'title' => 'Breit und schmal', 'intro' => '', 'meta' => '',
+                        'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                        'text' => '<p>Raster ⅔ + ⅓ für Haupttext und Randspalte. Die Breiten lassen sich im Bearbeiten-Modus am Griff zwischen den Spalten ziehen – sie rasten auf Zwölftel ein.</p><p>Hier ist „Reihenfolge mobil umkehren“ an: Auf dem Telefon steht die schmale Spalte zuerst.</p>']]],
+                    [2, ['type' => 'quote', 'tunes' => ['background' => 'tint'], 'data' => ['variant' => 'single', 'eyebrow' => '', 'title' => '', 'items' => [
+                        ['text' => 'Gestreckt: Die Randspalte ist so hoch wie der Text daneben.', 'name' => 'Randspalte', 'role' => 'Zitat in der Spalte', 'image' => null],
+                    ]]]],
+                ]],
+                ['type' => 'layout', 'data' => ['preset' => '1-1-1-1', 'valign' => 'top', 'gap' => 'small', 'stack' => 'tablet', 'reverse' => false], 'children' => [
+                    [1, ['type' => 'stats', 'data' => ['variant' => 'cards', 'eyebrow' => '', 'title' => '', 'intro' => '', 'items' => [['value' => '¼', 'label' => 'Spalte 1', 'text' => 'Raster ¼ × 4']]]]],
+                    [2, ['type' => 'stats', 'data' => ['variant' => 'cards', 'eyebrow' => '', 'title' => '', 'intro' => '', 'items' => [['value' => '¼', 'label' => 'Spalte 2', 'text' => 'Abstand: klein']]]]],
+                    [3, ['type' => 'stats', 'data' => ['variant' => 'cards', 'eyebrow' => '', 'title' => '', 'intro' => '', 'items' => [['value' => '¼', 'label' => 'Spalte 3', 'text' => 'Schon auf Tablets untereinander']]]]],
+                    [4, ['type' => 'stats', 'data' => ['variant' => 'cards', 'eyebrow' => '', 'title' => '', 'intro' => '', 'items' => [['value' => '¼', 'label' => 'Spalte 4', 'text' => 'Jede Spalte ein eigener Block']]]]],
+                ]],
+                ['type' => 'bento', 'tunes' => ['background' => 'muted'], 'data' => ['eyebrow' => 'Raster (Grid)', 'title' => 'Bento: Kacheln in festem Raster', 'intro' => 'Der Block legt seine Kacheln selbst in ein Raster – groß, breit oder klein, mit eigenen Tönen.', 'items' => [
+                    ['size' => 'big', 'tone' => 'dark', 'icon' => 'squares-four', 'image' => null, 'eyebrow' => 'Groß', 'title' => 'Zwei mal zwei Felder', 'text' => 'Für das Wichtigste.', 'link' => ''],
+                    ['size' => 's', 'tone' => 'highlight', 'icon' => '', 'image' => null, 'eyebrow' => '1 × 1', 'title' => 'Klein', 'text' => 'Ein Feld.', 'link' => ''],
+                    ['size' => 's', 'tone' => 'card', 'icon' => 'square-half', 'image' => null, 'eyebrow' => '', 'title' => 'Karte', 'text' => 'Mit Rahmen.', 'link' => ''],
+                    ['size' => 'wide', 'tone' => 'accent', 'icon' => 'arrow-right', 'image' => null, 'eyebrow' => '', 'title' => 'Breit', 'text' => 'Zwei Felder nebeneinander.', 'link' => ''],
+                ]]],
+                ['type' => 'features', 'data' => [
+                    'variant' => 'icons', 'eyebrow' => 'Flexibles Raster', 'title' => 'Kacheln, die sich der Breite anpassen', 'intro' => 'Ohne feste Spaltenzahl: Jede Kachel hat eine Mindestbreite, das Raster füllt die Zeile selbst – auf dem Telefon eine, auf dem großen Bildschirm vier.',
+                    'size' => 's',
+                    'items' => [
+                        ['icon' => 'ruler', 'title' => 'Mindestbreite', 'text' => 'Schmal, mittel oder breit – „Größe“ im Block.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'device-mobile', 'title' => 'Ohne Breakpoints', 'text' => 'Container Queries statt fester Stufen.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'browsers', 'title' => 'Zeilen füllen sich', 'text' => 'Kacheln rücken nach, nichts bleibt halb leer stehen.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'squares-four', 'title' => 'Auch in Spalten', 'text' => 'In einer Spalte rechnet das Raster mit ihrer Breite.', 'link_label' => '', 'link' => ''],
+                    ],
+                ]],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Im Backend', 'title' => 'Spalten auch in der Slice-Liste', 'intro' => 'Wer im Backend arbeitet, sieht den Aufbau wie auf der Website: Die Blöcke eines Layouts stehen nebeneinander in ihren Spalten – und bleiben echte Slices mit allen Knöpfen des Cores.',
+                    'images' => [
+                        ['image' => 'fluid-backend-raster.jpg', 'caption' => 'Spalten: das Layout als Raster, je Spalte „+ Block in Spalte“'],
+                        ['image' => 'fluid-backend-baum.jpg', 'caption' => 'Baum: Rasterskizze, darunter die Spalten-Blöcke am Ast'],
+                        ['image' => 'fluid-backend-menue.jpg', 'caption' => 'Schwebende Leiste mit ⋯: Kopieren, Ausschneiden, Einfügen – auch auf anderen Seiten'],
+                        ['image' => 'fluid-backend-overlay.jpg', 'caption' => 'Bearbeiten im Overlay – das Raster bleibt stehen'],
+                    ],
+                    'columns' => '2', 'ratio' => '16:9', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Was das Backend dazu kann', 'intro' => '', 'meta' => '',
+                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                    'text' => '<ul><li><strong>Spalten oder Baum:</strong> Ein Umschalter je Layout wechselt zwischen Raster und eingerückter Liste – im Browser gemerkt.</li><li><strong>Schwebende Leiste:</strong> Titel, Bearbeiten, ↑ ↓ und ⋯ erscheinen bei Zeiger oder Tastaturfokus, wie die Blockleiste auf der Website.</li><li><strong>Zwischenablage:</strong> Verdoppeln, Kopieren, Ausschneiden und Einfügen für alle Blöcke und Module – dieselbe Zwischenablage wie auf der Website, auch seitenübergreifend. Ausschneiden entfernt das Original erst nach dem Einfügen.</li><li><strong>In Spalten einfügen:</strong> „+ Block in Spalte n“ wählt die Spalte im Formular vor; Einfügen hinter einem Spalten-Block landet in derselben Spalte.</li><li><strong>Übersicht:</strong> Vorschauen sind in der Höhe begrenzt und in sich scrollbar; ein Layout offline zeigt, dass seine Blöcke auf der Website ebenfalls fehlen.</li><li><strong>Ohne Eingriff in den Core:</strong> Fragment, Extension Points und eine API-Funktion – hell und dunkel, ohne Inline-Styles.</li></ul>']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'So baut man es', 'intro' => '', 'meta' => '',
+                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                    'text' => '<ul><li><strong>Abschnitt:</strong> In jedem Block unter „Abschnitt“ – Hintergrund, Abstand oben und unten, Sprungmarke.</li><li><strong>Spalten:</strong> Block „Layout (Spalten)“ einfügen, Raster wählen (½ + ½, ⅔ + ⅓, ⅓ + ⅔, ⅓ × 3, ¼ × 4, ¼ + ¾, ¾ + ¼), dann „+ Block in diese Spalte“. Breiten am Griff ziehen.</li><li><strong>Verhalten:</strong> Ausrichtung oben, Mitte, unten oder gestreckt; Abstand zwischen den Spalten; auf schmalen Bildschirmen untereinander – auf Wunsch schon auf Tablets und mit umgekehrter Reihenfolge.</li><li><strong>Raster in Blöcken:</strong> Bento, Kacheln, Karten und Kennzahlen ordnen ihre Einträge selbst an – ohne Layout-Block.</li><li><strong>Im Backend:</strong> Das Layout zeigt seine Blöcke nebeneinander in den Spalten oder als Baum; Kopieren, Ausschneiden und Einfügen gehen auch dort.</li></ul><p class="t-tip"><strong>Geplant:</strong> freie Container für Grid (benannte Bereiche), Flex-Reihen und Abschnitte mit mehreren Blöcken – nach demselben Prinzip wie die Spalten: echte Blöcke in Bereichen eines Containers.</p>']],
+                $cta,
+            ],
+        ],
+
+        [
+            'slug' => 'diagramme', 'title' => 'Diagramme', 'menu' => true, 'parent' => 'plus',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
+                    'title' => 'Diagramme mit *austauschbarer Engine*', 'text' => 'Balken, Linie, Fläche, Torte und Ring – beschrieben in einem schlichten Format, gezeichnet von einer Engine, die das Projekt wählt. Standard ist Apache ECharts, selbst gehostet.']],
+                ['type' => 'chart', 'data' => ['variant' => 'standard', 'eyebrow' => 'Werte von Hand', 'title' => 'Anfragen je Monat', 'intro' => 'Zwei Reihen, Beschriftungen je Zeile, Werte mit Semikolon getrennt.',
+                    'chart_type' => 'bar', 'source' => '', 'labels' => "Jan\nFeb\nMär\nApr\nMai\nJun",
+                    'series' => [['name' => 'Website', 'values' => '42; 51; 47; 63; 78; 71'], ['name' => 'Telefon', 'values' => '18; 22; 19; 17; 21; 16']],
+                    'format' => 'number', 'unit' => '', 'stacked' => false, 'height' => '320', 'table_view' => '', 'description' => 'Anfragen je Monat über Website und Telefon, höchster Wert im Mai']],
+                ['type' => 'chart', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'split', 'eyebrow' => 'Live aus der Datenbank', 'title' => 'Was auf dieser Website steht', 'intro' => 'Eine Datenquelle des Kits zählt die Blöcke dieser Website – bei jedem Aufruf frisch. Eigene Quellen meldet ein AddOn oder das Projekt mit #[AsFluidChartSource] an.',
+                    'chart_type' => 'hbar', 'source' => 'fluid.blocks', 'labels' => '', 'series' => [],
+                    'format' => 'number', 'unit' => '', 'stacked' => false, 'height' => '320', 'table_view' => '', 'description' => '']],
+                ['type' => 'layout', 'data' => ['preset' => '1-1', 'valign' => 'top', 'gap' => 'normal', 'stack' => 'default', 'reverse' => false], 'children' => [
+                    [1, ['type' => 'chart', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Besuche gestapelt', 'intro' => '',
+                        'chart_type' => 'area', 'source' => '', 'labels' => "Mo\nDi\nMi\nDo\nFr\nSa\nSo",
+                        'series' => [['name' => 'Neu', 'values' => '120; 132; 101; 134; 90; 230; 210'], ['name' => 'Wiederkehrend', 'values' => '220; 182; 191; 234; 290; 330; 310']],
+                        'format' => 'number', 'unit' => '', 'stacked' => true, 'height' => '240', 'table_view' => '', 'description' => 'Neue und wiederkehrende Besuche je Wochentag']]],
+                    [2, ['type' => 'chart', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Anteil der Geräte', 'intro' => '',
+                        'chart_type' => 'donut', 'source' => '', 'labels' => "Smartphone\nDesktop\nTablet",
+                        'series' => [['name' => 'Anteil', 'values' => '58; 36; 6']],
+                        'format' => 'percent', 'unit' => '', 'stacked' => false, 'height' => '240', 'table_view' => '', 'description' => 'Smartphone 58 %, Desktop 36 %, Tablet 6 %']]],
+                ]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'So arbeiten die Diagramme', 'intro' => '', 'meta' => '',
+                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                    'text' => '<h3>Eigenes Format statt Bibliothek</h3><p>Blöcke und AddOns beschreiben ein Diagramm mit <code>type</code>, <code>labels</code> und <code>series</code> – nie im Format einer Bibliothek. Wer die Engine tauscht, ändert keinen Aufrufer.</p><h3>Erst laden, wenn es sichtbar wird</h3><p>Der Lader (<code>charts.mjs</code>, wenige KB) holt die Engine erst, wenn ein Diagramm in Sichtweite kommt. Seiten ohne Diagramm laden nichts.</p><h3>Barrierearm</h3><p>Jedes Diagramm hat einen Satz für Screenreader und die Werte als Tabelle („Als Tabelle anzeigen“). Ohne JavaScript bleibt die Tabelle stehen.</p><h3>Farben aus dem Kit</h3><p>Reihenfarben kommen aus CSS-Variablen (<code>--chart-1</code> … <code>--chart-8</code>), Text und Linien aus der Umgebung – hell wie dunkel, auch in dunklen Abschnitten.</p><h3>Bearbeiten auf der Website</h3><p>Der Block „Diagramm“ hat gewöhnliche Felder des Cores: Beschriftungen, Reihen als Collection, Art, Zahlenformat. Werte ändern sich in der Seitenleiste und erscheinen sofort.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Ein Diagramm ausgeben', 'intro' => 'Aus jedem Template, Modul oder AddOn – gleiche Ausgabe wie der Block.', 'note' => 'Torte und Ring zeigen eine Reihe; Stapeln gilt für Balken und Fläche.',
+                    'items' => [
+                        $c('chartRender', 'PHP', 'php'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eine Datenquelle anmelden', 'intro' => 'Eine statische Methode mit #[AsFluidChartSource] erscheint im Block unter „Daten“. Diese Quelle liefert das Diagramm oben.', 'note' => '',
+                    'items' => [
+                        $c('chartSource', 'kits/fluid/src/ChartSources.php', 'php'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Die Engine tauschen', 'intro' => 'Eine Klasse mit #[AsFluidChartEngine] nennt das ES-Modul, die Konfiguration wählt es – wie die Policies von REDAXO 6.', 'note' => 'Vorlage für eine eigene Engine: resources/js/charts-echarts.mjs in fluid.',
+                    'items' => [
+                        $c('chartEngine', 'src/Chart/ApexEngine.php', 'php'),
+                        $c('chartJs', 'charts-apex.mjs', 'javascript'),
+                    ]]],
+                $cta,
+            ],
+        ],
+
+        // ------------------------------------------------------------------ Video (Video-Block, Hintergrundvideo, AddOn video_editor)
+        [
+            'slug' => 'video', 'title' => 'Video', 'menu' => true, 'parent' => 'plus',
+            'blocks' => [
+                // kitten from Pixabay – not part of the kit: fluid:demo --media-dir=… (without the file an intro without video)
+                is_file(Path::media('kaetzchen.mp4'))
+                    ? ['type' => 'hero', 'data' => ['variant' => 'fullbleed', 'eyebrow' => 'fluid · Video',
+                        'title' => 'Videos, die *mitspielen*', 'text' => 'Hintergrundvideo, Player mit Untertiteln und Transkript, Fassungen für jeden Bildschirm – und ein Video-Editor im Medienpool, der schneidet, optimiert und Untertitel schreibt.',
+                        'button_label' => 'Zum Video-Editor', 'button_link' => '#video-editor', 'button2_label' => '', 'button2_link' => '',
+                        'points' => '', 'image' => null, 'video' => 'kaetzchen.mp4', 'overlay' => 'gradient']]
+                    : ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid · Video',
+                        'title' => 'Videos, die *mitspielen*', 'text' => 'Hintergrundvideo, Player mit Untertiteln und Transkript, Fassungen für jeden Bildschirm – und ein Video-Editor im Medienpool.']],
+                ...(is_file(Path::media('kaetzchen.mp4')) ? [
+                    ['type' => 'video', 'data' => ['variant' => 'text', 'eyebrow' => 'Block „Video & Audio“', 'title' => 'Ein Kätzchen, zwölf Sekunden',
+                        'intro' => '', 'video_url' => '', 'video_file' => 'kaetzchen.mp4', 'poster' => null, 'tracks' => [],
+                        'cc_on' => true, 'transcript' => true, 'ratio' => '16-9',
+                        'caption' => 'Video: Kätzchen beim Spielen, Pixabay (Inhaltslizenz). Untertitel als Beispiel.',
+                        'text' => '<p>Im Block ist nur die Datei gewählt. Den Rest bringt der Video-Editor mit:</p><ul><li><strong>Poster</strong> – im Medienpool auf das Bild genau gewählt</li><li><strong>Untertitel</strong> Deutsch und Englisch – die Sprache der Seite ist vorausgewählt</li><li><strong>Text zum Video</strong> darunter, aus den Untertiteln – für Suche und Barrierefreiheit</li><li><strong>Fassungen</strong> in 480p, 720p und 1080p sowie WebM – das Telefon lädt die kleine Datei, der große Bildschirm die scharfe</li></ul><p>Fehlt der Video-Editor, spielt der Block einfach das Original ab – mit Poster und Untertiteln, die im Block gewählt sind.</p>']],
+                ] : []),
+                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => [
+                    'variant' => 'icons', 'eyebrow' => 'Ohne Zusatz', 'title' => 'Was fluid mit Videos kann', 'intro' => 'Diese Blöcke gehören zu fluid – der Video-Editor ist eine Ergänzung, keine Voraussetzung.', 'size' => 'm',
+                    'items' => [
+                        ['icon' => 'youtube-logo', 'title' => 'YouTube und Vimeo', 'text' => 'Mit Zwei-Klick-Lösung: Der Player lädt erst nach Zustimmung, vorher nur ein Vorschaubild.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'film-slate', 'title' => 'Eigene Dateien', 'text' => 'MP4 oder WebM aus dem Medienpool – ohne Fremddienst, mit Poster und Seitenverhältnis.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'list-bullets', 'title' => 'Untertitel und Kapitel', 'text' => 'WebVTT-Spuren je Sprache; auf Wunsch gleich eingeschaltet.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'article', 'title' => 'Text zum Video', 'text' => 'Das Transkript aus den Untertiteln – aufklappbar unter dem Player.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'projector-screen', 'title' => 'Kino', 'text' => 'Variante „Kino“: randlos auf dunklem Grund, Titel darüber – wie der Trailer auf der Startseite.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'play-circle', 'title' => 'Hintergrundvideo', 'text' => 'Im Einstieg „Vollflächig“: stumm und in Schleife, mit Pause-Knopf; bei „Bewegung reduzieren“ bleibt das Standbild.', 'link_label' => '', 'link' => ''],
+                    ],
+                ]],
+                ['type' => 'video', 'tunes' => ['reveal' => 'fade'], 'data' => ['variant' => 'wide', 'eyebrow' => 'Block „Video & Audio“', 'title' => 'Eigenes Video mit Kapiteln und Untertiteln',
+                    'intro' => 'Datei, Untertitel und Kapitel aus dem Medienpool. Im Kit NativeCSS mit eigenem Player: Kapitel in der Zeitleiste, Untertitel im Menü, Tastatur und Vollbild.',
+                    'video_url' => '', 'video_file' => 'ncss-film.mp4', 'poster' => 'ncss-film-poster.jpg',
+                    'tracks' => [
+                        ['file' => 'ncss-film.de.vtt', 'lang' => 'de', 'kind' => 'subtitles', 'label' => ''],
+                        ['file' => 'ncss-film.en.vtt', 'lang' => 'en', 'kind' => 'subtitles', 'label' => ''],
+                        ['file' => 'ncss-film-kapitel.de.vtt', 'lang' => 'de', 'kind' => 'chapters', 'label' => ''],
+                    ],
+                    'cc_on' => false, 'transcript' => true, 'ratio' => '16-9',
+                    'caption' => 'Kurzfilm „Vier Stimmungen“ aus der Demo von NativeCSS (MIT).', 'text' => '']],
+                ['type' => 'video', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'audio', 'eyebrow' => 'Audio', 'title' => 'Podcast, Interview, Musik',
+                    'intro' => 'Zwei Audiodateien ergeben eine Playlist; die erste hat Kapitel.', 'poster' => 'ncss-gezeiten-cover.svg',
+                    'audio' => [
+                        ['file' => 'ncss-gezeiten.m4a', 'title' => 'Gezeiten', 'artist' => 'NativeCSS Ensemble', 'chapters' => 'ncss-gezeiten-kapitel.de.vtt'],
+                        ['file' => 'ncss-morgenrot.m4a', 'title' => 'Morgenrot', 'artist' => 'NativeCSS Ensemble', 'chapters' => null],
+                    ],
+                    'audio_transcript' => '<p>Instrumentalstücke ohne Sprache. „Gezeiten“: ruhige, wiegende Klangflächen in vier Teilen – Ebbe, Strömung, Flut, Stille. „Morgenrot“: langsam heller werdende Akkorde.</p>',
+                    'caption' => 'Musik aus der Demo von NativeCSS (MIT).']],
+                ['type' => 'video', 'data' => ['variant' => 'morph', 'eyebrow' => 'Video & Audio', 'title' => 'Video mit Morphing',
+                    'intro' => '', 'video_url' => '', 'video_file' => 'ncss-film.mp4', 'poster' => 'ncss-film-poster.jpg', 'tracks' => [], 'cc_on' => false, 'transcript' => false, 'ratio' => '16-9',
+                    'text' => '<p>Im Kit NativeCSS läuft das Video stumm in Schleife – mit Schalter zum Anhalten – und rückt beim Scrollen zur Seite. Bei „Bewegung reduzieren“ bleibt das Standbild neben dem Text.</p>',
+                    'caption' => '']],
+                ['type' => 'richtext', 'tunes' => ['anchor' => 'video-editor'], 'data' => ['variant' => 'standard', 'eyebrow' => 'AddOn video_editor', 'title' => 'Bearbeiten im Medienpool', 'intro' => '', 'meta' => '',
+                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                    'text' => '<p>Der <strong>Video-Editor</strong> (KLXM/video_editor) ist ein eigenes AddOn für REDAXO 6 – das Gegenstück zum Bild-Editor. Er hängt sich in die Detailansicht jedes Videos im Medienpool und arbeitet mit ffmpeg, als Aufträge im Hintergrund.</p><p>fluid braucht ihn nicht. Ist er installiert, nutzt fluid seine Poster, Fassungen und Untertitel – und im Medienfeld der Seitenleiste erscheint bei Videos „Video bearbeiten“.</p>']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Analyse', 'title' => 'Auf einen Blick: taugt das Video fürs Web?',
+                    'text' => '<p>Neben den Feldern des Mediums zeigt das Panel eine Vorschau, die wichtigsten Angaben und eine Note von 0 bis 100. Abzüge gibt es für Codecs, die Browser nicht abspielen, zu große Auflösung oder Datenrate und Videos, die erst nach dem vollständigen Laden starten – jeweils mit passender Vorlage zum Beheben.</p>',
+                    'list' => "Vorschau mit Springen (auch ohne Range-Support des Servers)\nAuflösung, Codec, Datenrate, Dauer\nEmpfehlungen mit einem Klick",
+                    'image' => 'fluid-video-panel.jpg', 'ratio' => '3:4', 'split' => 'media']],
+                ['type' => 'media_text', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'left', 'eyebrow' => 'Optimieren', 'title' => 'Mehrere Fassungen in einem Schritt',
+                    'text' => '<p>Web 1080p, 720p und 480p, WebM, Archiv, „Sofort abspielbar“, Ton entfernen, Lautstärke angleichen: ankreuzen, starten. Jede Vorlage wird ein eigener Auftrag, die Aufträge laufen nacheinander.</p><p>Das Ergebnis ist eine <strong>neue, verknüpfte Fassung</strong> – das Original bleibt. Nur wer das Recht dazu hat, darf stattdessen das Original ersetzen, und nur mit einer Vorlage.</p>',
+                    'list' => "Nie größer als das Original\nNeue Fassung oder Original ersetzen (eigenes Recht)\nWebsite wählt die Fassung je Bildschirmbreite",
+                    'image' => 'fluid-video-optimieren.jpg', 'ratio' => '3:4', 'split' => 'media']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Schneiden', 'title' => 'Zeitleiste mit Vorschaubildern',
+                    'text' => '<p>Abspielkopf setzen, teilen (S), Abschnitt anklicken und entfernen – oder an den Rändern ziehen. „Ergebnis abspielen“ überspringt die entfernten Teile.</p><p><strong>Genau</strong> schneidet bildgenau und kodiert neu. <strong>Schnell</strong> kopiert ohne Qualitätsverlust, kann aber nur an Schlüsselbildern beginnen – der Editor zeigt sie und markiert gelb, was dadurch mitkommt.</p>',
+                    'list' => "Tastatur: Leertaste, ← →, S, I/O, Entf, ⌘Z\nUntertitel werden mitgeschnitten\nErgebnis als neue Fassung",
+                    'image' => 'fluid-video-schneiden.jpg', 'ratio' => '3:2', 'split' => 'media']],
+                ['type' => 'media_text', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'left', 'eyebrow' => 'Untertitel', 'title' => 'Untertitel schreiben – mit Live-Vorschau',
+                    'text' => '<p>Untertitel, Untertitel für Gehörlose (mit Geräuschen) und Kapitel, je Sprache beliebig viele Spuren. Jede Änderung erscheint sofort im Video.</p><p>VTT- und SRT-Dateien lassen sich laden, auch in UTF-16 oder Windows-1252. Gespeichert wird gesäubertes WebVTT im Medienpool – ohne HTML, ohne Stilblöcke.</p>',
+                    'list' => "Eintrag am Abspielkopf (N)\nAnfang und Ende per Knopf setzen\nAlles um ein paar Sekunden verschieben",
+                    'image' => 'fluid-video-untertitel.jpg', 'ratio' => '3:2', 'split' => 'media']],
+                ['type' => 'gallery', 'data' => ['variant' => 'grid', 'eyebrow' => 'Und außerdem', 'title' => 'Poster, schneller Schnitt, Warteschlange', 'intro' => '',
+                    'images' => [
+                        ['image' => 'fluid-video-poster.jpg', 'caption' => 'Poster wählen: mit ±1 Bild auf die Stelle genau – ein neues ersetzt das alte überall'],
+                        ['image' => 'fluid-video-schnell.jpg', 'caption' => 'Schneller Schnitt: Schlüsselbilder auf der Zeitleiste, gelb was mitkommt'],
+                        ['image' => 'fluid-video-warteschlange.jpg', 'caption' => 'Medienliste: offene Aufträge oben und am Video, live aktualisiert'],
+                    ],
+                    'columns' => '3', 'ratio' => '3:2', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => [
+                    'variant' => 'icons', 'eyebrow' => 'Rechte und Betrieb', 'title' => 'Wer darf was – und wie läuft das?', 'intro' => '', 'size' => 'm',
+                    'items' => [
+                        ['icon' => 'eye', 'title' => 'Ansehen', 'text' => 'Vorschau, Analyse, Aufträge und Fassungen – für alle mit Zugriff auf die Medienkategorie.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'pencil-simple', 'title' => 'Bearbeiten', 'text' => 'Mit dem Recht video_editor[]: optimieren, schneiden, Poster und Untertitel.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'arrows-clockwise', 'title' => 'Original ersetzen', 'text' => 'Nur zusätzlich mit video_editor[replace] – Verwendungen bleiben erhalten.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'hourglass', 'title' => 'Warteschlange', 'text' => 'Immer nur ein Auftrag gleichzeitig, mit Fortschritt, Abbrechen und erneut Versuchen.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'terminal-window', 'title' => 'Konsole', 'text' => 'Fassungen, Poster und Untertitel auch per Befehl – etwa für viele Videos auf einmal.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'shield-check', 'title' => 'Sicher', 'text' => 'ffmpeg nur mit festen Vorlagen und Argumentlisten, keine Shell; keine Inline-Styles im Backend.', 'link_label' => '', 'link' => ''],
+                    ],
+                ]],
+                ['type' => 'code', 'data' => ['eyebrow' => 'Für Entwickler', 'title' => 'Videos im eigenen Template', 'intro' => 'Ein fertiges <video> mit Poster, Fassungen und Untertiteln – oder die Teile einzeln.', 'note' => 'Die Fassungen erscheinen als <source> mit Media-Query: 480p bis 640 px Breite, 720p bis 1280 px, darüber WebM und 1080p.',
+                    'items' => [
+                        $c('veHtml', 'Template (PHP)', 'php'),
+                        $c('veConsole', 'Terminal', 'bash'),
+                    ]]],
+                $cta,
+            ],
+        ],
+
+        [
+            'slug' => 'adressen', 'title' => 'Adressen', 'menu' => true, 'parent' => 'plus',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
+                    'title' => 'Schöne Adressen – für Seiten und Daten', 'text' => 'Der Rewriter von fluid: feste Adressen, Endung nach Wahl, Kurzlinks, Weiterleitungen, Sitemap und Seitenkopf – auch für Einträge anderer AddOns.']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'So arbeitet der Rewriter', 'intro' => '', 'meta' => '',
+                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><h3>Feste Adressen</h3><p>Jede Seite bekommt je Sprache einen Slug aus ihrem Namen – beim Anlegen, nicht bei jedem Umbenennen. Die Adresse ist der Weg durch die Elternseiten, etwa <code>/leistungen/beratung</code>. Ändern lässt sie sich in den Seiteneinstellungen; die alte leitet danach von selbst weiter.</p><h3>Eine Adresse je Seite</h3><p>Andere Schreibweisen – Großbuchstaben, Schrägstrich am Ende, eine andere Endung, <code>/EN/</code> statt <code>/en/</code>, alte Links mit <code>?article_id=</code> – leiten per 301 auf die eine richtige Adresse. Suchmaschinen sehen nie zwei Fassungen derselben Seite.</p><h3>Endung nach Wahl</h3><p>Ohne Endung, mit Schrägstrich, mit <code>.html</code>, gemischt (Menüpunkte mit <code>/</code>, Seiten mit <code>.html</code>) oder eine eigene – auf der Website unter „Website → Adressen“, mit Beispielen echter Seiten. Bisherige Schreibweisen leiten danach per 301 um.</p><h3>Adressen gestalten</h3><p>In den Seiteneinstellungen: „Eigene Adresse“ ganz ohne übergeordnete Seiten, auch mit Schrägstrich wie <code>angebot/sommer</code>. Für Menüpunkte „In den Adressen der Unterseiten ausblenden“ – aus <code>/leistungen/beratung</code> wird <code>/beratung</code>, in allen Sprachen. Umlaute und Akzente werden umschrieben: <code>Café Müller</code> wird <code>cafe-mueller</code>.</p><h3>Kurzlinks</h3><p>Für Plakate, Flyer und soziale Medien: eine Wunschadresse wie <code>/sommerfest</code> oder ein kurzer Code ohne verwechselbare Zeichen. Kurzlinks zählen Klicks, können ablaufen und führen auch zu anderen Websites. Angelegt werden sie auf der Website – ohne Backend.</p><h3>Sprachen und Domains</h3><p>Weitere Sprachen haben ein Präfix (<code>/en/…</code>). Weitere Domains leiten auf die Hauptadresse, Landing-Domains zeigen eine einzelne Seite unter eigener Adresse.</p><h3>Alles aus einer Hand</h3><p>Aus denselben Adressen entstehen <code>sitemap.xml</code> mit Sprachfassungen und Bildern, <code>robots.txt</code>, Canonical, hreflang, Open Graph und schema.org – für Seiten und für Einträge.</p><h3>Mehr als Seiten</h3><p>News, Termine oder Produkte bekommen eine eigene Adresse unter ihrer Seite – aus einer Tabelle nur mit Attributen, oder aus einer eigenen Quelle. Der Rewriter speichert die Adressen, hält sie eindeutig und leitet nach einer Änderung weiter.</p><h3>Im Code oder auf der Website</h3><p>Wie REDAXO 6 selbst: Einstellungen in <code>Project::configure()</code>, Quellen und Endpunkte als Attribute, Erweiterungen über Extension Points – etwa für Kurzlinks und Weiterleitungen. Was die Redaktion braucht, stellt sie auf der Website ein; legt das Projekt etwas im Code fest, gilt der Code. Ein Backend braucht es dafür nicht.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Adressformat und Seitenkopf einstellen', 'intro' => 'Ohne Angabe gilt die Wahl unter „Website → Adressen“ (Vorgabe: ohne Endung). Ein Wechsel braucht keinen Neuaufbau: Gespeichert wird immer ohne Endung.', 'note' => 'Startseiten (/ und /en/) haben nie eine Endung.',
+                    'items' => [
+                        $c('rconfig', 'src/Project.php', 'php'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Einträge einer Tabelle als Adressen', 'intro' => 'Nur Attribute: Tabelle, Seite und Spalten. Die Klasse bleibt leer – REDAXO findet sie selbst.', 'note' => 'Titel, Beschreibung, Bild und Adresse eines Eintrags lassen sich auf der Website in den Seiteneinstellungen der Detailseite bearbeiten.',
+                    'items' => [
+                        $c('rnews', 'src/Routing/NewsRoutes.php', 'php'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Adresse erzeugen und neu berechnen', 'intro' => 'Gleiche Titel werden durchnummeriert, Einträge weichen Seiten aus (-2, -3 …).', 'note' => '',
+                    'items' => [
+                        $c('rshow', 'PHP', 'php'),
+                        $c('rrebuild', 'Terminal', 'bash'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eine eigene Quelle', 'intro' => 'Für alles, was keine einfache Tabelle ist: entries() liefert die Einträge, meta() die Angaben für den Seitenkopf.', 'note' => 'Ein Slug darf „/“ enthalten – jeder Teil wird wie ein Seitenname bereinigt.',
+                    'items' => [
+                        $c('rcode', 'src/Routing/EventRoutes.php', 'php'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Kurzlinks und Weiterleitungen erweitern', 'intro' => 'Extension Points wie im Core: eine Klasse je Ereignis, angemeldet mit #[AsExtension].', 'note' => 'Weitere: ShortlinkAdded, ShortlinkDeleted, PageAddressChanged, UrlFormatChanged, RoutesRebuilt.',
+                    'items' => [
+                        $c('rshort', 'src/Campaigns.php', 'php'),
+                    ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eigene Adressen und Tags im Seitenkopf', 'intro' => 'Endpunkte antworten vor den Seiten. Tags mit demselben Schlüssel ersetzen die Angaben des Rewriters.', 'note' => 'Von X/Twitter kommt nur twitter:card – Titel, Text und Bild liest X aus Open Graph.',
+                    'items' => [
+                        $c('rendpoint', 'src/Calendar.php', 'php'),
+                    ]]],
+                ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Ein eigenes AddOn: routes', 'intro' => '', 'meta' => '',
+                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
+                    'text' => '<p>Adressen, Websites und Domains, SEO und GEO kommen aus dem eigenständigen AddOn <a href="https://github.com/KLXM/routes">routes</a>. Es kennt nichts von fluid und funktioniert mit jedem REDAXO-6-Projekt – mehrere Websites mit eigenen Domains, Datensätze mit Bedingungen und Veröffentlichungszeitraum, Weiterleitungen, llms.txt, Markdown-Fassungen und Hinweise für Redakteure. Alles lässt sich als Klasse festlegen; fluid ist eine Oberfläche dafür.</p>']],
+                $cta,
+            ],
+        ],
+
+        // ------------------------------------------------------------------ Daten (YForm)
+        [
+            'slug' => 'daten', 'title' => 'Daten', 'menu' => true, 'requires' => 'yform', 'parent' => 'plus',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid + YForm',
+                    'title' => 'Daten und Formulare aus *YForm*', 'text' => 'Zwei Blöcke verbinden fluid mit den Tabellen von YForm: eine Datenliste mit Detailansicht und ein Formular, das Einträge speichert. Felder und Prüfungen kommen aus dem Table Manager.']],
+                ['type' => 'datalist', 'data' => ['variant' => 'cards', 'eyebrow' => 'Datenliste', 'title' => 'Termine', 'intro' => 'Beispieldaten aus der YForm-Tabelle rex_yf_termin – nur Einträge mit „Online“, nach Datum sortiert. Das Suchfeld nutzt den Suchfilter von YForm: Work* beginnt mit, !Workshop schließt aus.',
+                    'table' => 'rex_yf_termin', 'title_field' => 'rex_yf_termin.title', 'image_field' => 'rex_yf_termin.image', 'text_field' => 'rex_yf_termin.text', 'meta_field' => 'rex_yf_termin.date',
+                    'filter_field' => 'rex_yf_termin.online', 'filter_value' => '1', 'sort_field' => 'rex_yf_termin.date', 'sort_dir' => 'asc', 'limit' => 0, 'size' => 'm', 'detail' => true, 'visitor_search' => true, 'empty_text' => '']],
+                ['type' => 'form', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'split', 'eyebrow' => 'Formular', 'title' => 'Schreiben Sie uns',
+                    'intro' => 'Das Formular ist eine Klasse im Projekt (#[AsForm]): Felder, Prüfungen und Aktionen – speichern, Mail, Bestätigung – legt YForm fest. Einträge landen in „Anfragen“.',
+                    'form' => 'anfrage',
+                    'note' => 'Ihre Angaben verwenden wir nur zur Beantwortung.']],
+            ],
+        ],
+
+        // ------------------------------------------------------------------ Press: news items from YForm (data list, paging, detail pages)
+        [
+            'slug' => 'presse', 'title' => 'Presse', 'menu' => true, 'requires' => 'yform', 'parent' => 'daten',
+            'blocks' => [
+                ['type' => 'datalist', 'data' => ['variant' => 'list', 'eyebrow' => '', 'title' => '', 'intro' => '',
+                    'table' => 'rex_yf_news', 'title_field' => 'rex_yf_news.title', 'image_field' => 'rex_yf_news.image', 'text_field' => 'rex_yf_news.teaser', 'meta_field' => 'rex_yf_news.date',
+                    'filter_field' => 'rex_yf_news.online', 'filter_value' => '1', 'sort_field' => 'rex_yf_news.date', 'sort_dir' => 'desc', 'limit' => 3, 'pager' => true, 'size' => 'm', 'detail' => true, 'empty_text' => '']],
+            ],
+        ],
+
+        // ------------------------------------------------------------------ Projects: case studies made of blocks in the YForm record (field „Fluid-Blöcke“)
+        [
+            'slug' => 'projekte', 'title' => 'Projekte', 'menu' => true, 'requires' => 'yform', 'parent' => 'daten',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'Referenzen',
+                    'title' => 'Projekte, die *für sich sprechen*', 'text' => 'Jedes Projekt ist ein YForm-Eintrag – die Fallstudie darin besteht aus Blöcken und lässt sich direkt auf der Website gestalten.']],
+                ['type' => 'datalist', 'data' => ['variant' => 'cards', 'eyebrow' => '', 'title' => '', 'intro' => '',
+                    'table' => 'rex_yf_project', 'title_field' => 'rex_yf_project.title', 'image_field' => 'rex_yf_project.image', 'text_field' => 'rex_yf_project.teaser', 'meta_field' => 'rex_yf_project.client',
+                    'filter_field' => 'rex_yf_project.online', 'filter_value' => '1', 'sort_field' => 'rex_yf_project.year', 'sort_dir' => 'desc', 'limit' => 0, 'size' => 'm', 'detail' => true, 'empty_text' => '']],
+            ],
+        ],
+
+        // ------------------------------------------------------------------ Registration: own form with three steps (BuiltForm, YForm)
+        [
+            'slug' => 'anmeldung', 'title' => 'Anmeldung', 'menu' => false, 'requires' => 'yform', 'parent' => 'daten',
+            'blocks' => [
+                ['type' => 'form', 'data' => ['variant' => 'split', 'eyebrow' => 'Formulare', 'title' => 'Zum Workshop anmelden',
+                    'intro' => 'Ein Formular, auf der Website zusammengestellt: drei Schritte, Prüfregeln und Datei-Upload von YForm, gespeichert in „Formular-Eingänge“, per E-Mail an das Team und mit Bestätigung an Sie.',
+                    'form' => '', 'mode' => 'save_mail', 'mail_to' => 'team@example.test', 'mail_subject' => 'Anmeldung von {name}',
+                    'confirm' => true, 'confirm_copy' => true, 'confirm_subject' => 'Ihre Anmeldung ist angekommen', 'confirm_text' => 'Hallo {name}, danke für Ihre Anmeldung zum Workshop „{workshop}“.',
+                    'submit' => 'Verbindlich anmelden', 'form_name' => 'Workshop-Anmeldung', 'success' => 'Danke! Ihre Anmeldung ist angekommen – die Bestätigung kommt per E-Mail.',
+                    'first_step' => 'Kontakt', 'note' => 'Beispiel – Ihre Angaben dienen nur der Anmeldung.',
+                    'fields' => [
+                        ['type' => 'text', 'label' => 'Name', 'required' => true, 'name' => 'name'],
+                        ['type' => 'email', 'label' => 'E-Mail', 'required' => true],
+                        ['type' => 'tel', 'label' => 'Telefon', 'help' => 'Für Rückfragen, optional'],
+                        ['type' => 'step', 'label' => 'Teilnahme'],
+                        ['type' => 'radio', 'label' => 'Workshop', 'name' => 'workshop', 'required' => true, 'options' => "Eigene Blöcke bauen\nVon REDAXO 5 nach 6\nBearbeiten auf der Website"],
+                        ['type' => 'checkboxes', 'label' => 'Interessen', 'options' => "Design\nYForm\nMehrsprachigkeit"],
+                        ['type' => 'date', 'label' => 'Wunschtermin', 'min' => 'today', 'max' => '+1 year', 'help' => 'Ab heute, höchstens ein Jahr im Voraus'],
+                        ['type' => 'step', 'label' => 'Abschluss'],
+                        ['type' => 'textarea', 'label' => 'Ihre Frage vorab', 'max' => '1000'],
+                        ['type' => 'file', 'label' => 'Unterlagen (optional)', 'help' => 'PDF oder Bild, höchstens 2 MB – geht als Anhang an das Team', 'file_types' => 'pdf, jpg, png', 'max_size' => '2M'],
+                        ['type' => 'checkbox', 'label' => 'Ich bin mit der Verarbeitung meiner Angaben zur Anmeldung einverstanden.', 'name' => 'datenschutz', 'required' => true],
+                    ]]],
             ],
         ],
 
@@ -1302,50 +1923,6 @@ vollständig: Module, Templates, Schema'],
         ],
 
         [
-            'slug' => 'native-module', 'title' => 'Native Module', 'menu' => true, 'parent' => 'redaxo-6',
-            'blocks' => [
-                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6',
-                    'title' => 'Native Module auf der Website', 'text' => 'Gewöhnliche REDAXO-Module – ohne fluid-Felder – lassen sich mit fluid auf der Website pflegen: in derselben Seitenleiste wie die Blöcke.']],
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
-                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p>'
-                        . '<p>„Native Module“ sind hier gewöhnliche Module von REDAXO 6: eine Klasse mit <code>#[AsModule]</code>, Feldern als Attributen und <code>output()</code> – ohne etwas von fluid. Sie stehen neben den fluid-Blöcken auf derselben Seite und werden im Backend wie immer gepflegt.</p>'
-                        . '<h3>So geht fluid damit um</h3><ul>'
-                        . '<li>Im Bearbeiten-Modus zeigt die Ausgabe eines Moduls beim Darüberfahren „… bearbeiten“.</li>'
-                        . '<li>Die Seitenleiste zeigt seine Felder im Formular von fluid – Text, Textbereich, E-Mail, Internetadresse, Zahl, Ja/Nein, Auswahl, Datum, Uhrzeit, Bild aus dem Medienpool und Seitenlink.</li>'
-                        . '<li>„Übernehmen“ prüft wie das Backend (Pflichtfelder, Länge, gültige Werte, <code>validate()</code> des Moduls), speichert in den Entwurf und erneuert die Ausgabe auf der Seite. Sichtbar für Besucher wird es mit „Veröffentlichen“.</li>'
-                        . '<li>Baut ein Modul sein Formular mit eigenem <code>input()</code> oder nutzt es andere Feldtypen (z. B. Wiederholgruppen, Mehrfachauswahl), zeigt die Seitenleiste das Formular des Cores.</li>'
-                        . '<li>Das Template „fluid“ erlaubt gewöhnliche Module neben den Blöcken des Kits. Hinzufügen lassen sie sich auch auf der Website: Die Auswahl zeigt sie unter „REDAXO-Module“ – erst kommt ihr Formular, nach „Übernehmen“ steht das Modul auf der Seite. Module mit eigenem <code>input()</code> fügt man im Backend ein.</li></ul>'
-                        . '<p><strong>Ausprobieren:</strong> Angemeldet oben auf „Bearbeiten“ tippen und mit der Maus auf die beiden Beispiele unten zeigen. Im Demo-Zugang ohne Anmeldung ist das nicht möglich.</p>']],
-                ['native' => 'hinweis', 'values' => ['headline' => 'Ein natives Modul zum Ausprobieren', 'text' => 'Dieses Modul kennt fluid nicht – es ist eine gewöhnliche Modulklasse. Im Bearbeiten-Modus öffnet „Hinweis (Beispiel) bearbeiten“ seine Felder in der Seitenleiste.', 'kind' => 'info', 'strong' => false, 'until' => null, 'image' => null, 'link' => null]],
-                ['native' => 'hinweis_eigen', 'values' => ['title' => 'Modul mit eigenem Formular', 'text' => 'Sein input() baut das Formular selbst – die Seitenleiste zeigt dafür das Formular des Cores.']],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Das Beispielmodul', 'intro' => 'Felder als Eigenschaften mit den Feld-Attributen des Cores, die Ausgabe in output(). Mehr braucht fluid nicht.', 'note' => 'Die vollständigen Beispiele liegen in examples/module des AddOns fluid.',
-                    'items' => [
-                        $c('nmodule', 'src/Module/HinweisModule.php', 'php'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eigenes Formular', 'intro' => 'Mit eigenem input() bestimmt das Modul den Aufbau seines Formulars – dann zeigt fluid das Formular des Cores.', 'note' => '',
-                    'items' => [
-                        $c('nmodule_input', 'src/Module/HinweisEigenesFormularModule.php', 'php'),
-                    ]]],
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => 'Weiter mit fluid', 'title' => 'Vom nativen Modul zum fluid-Block', 'intro' => '', 'meta' => '',
-                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p>Ein natives Modul funktioniert mit fluid ohne Änderung. Soll es sich anfühlen wie die Blöcke von fluid, sind es drei Schritte:</p>'
-                        . '<ol><li><strong>Klasse:</strong> erbt von <code>FluidBlock</code> statt von <code>Module</code>; der Schlüssel beginnt mit <code>fluid.</code>.</li>'
-                        . '<li><strong>Felder:</strong> bleiben, wie sie sind – die Attribute des Cores samt <code>Collection</code>. Wer mag, nimmt die gleichnamigen aus <code>Klxm\\Fluid\\Field</code>: dieselben Parameter, dazu optional <code>width</code>, <code>variants</code> oder <code>placeholder</code> für die Seitenleiste. Felder nur von fluid: <code>Link</code>, <code>RichText</code>, <code>Icon</code> und andere.</li>'
-                        . '<li><strong>Ausgabe:</strong> <code>output()</code> bleibt <code>output()</code>; <code>$this-&gt;edit(\'feld\')</code> macht ein Feld direkt auf der Seite bearbeitbar.</li></ol>'
-                        . '<p><strong>Was man gewinnt:</strong> Texte direkt auf der Seite, Vorschau beim Tippen, der Block erscheint in der Blockauswahl der Website, Hintergrund und Abstände je Abschnitt, Layout-Spalten, Kopieren und Einfügen, Greifer – und die Gestaltung kommt aus dem Kit, auch beim Wechsel der Design-Vorlage.</p>'
-                        . '<p><strong>Gut zu wissen:</strong> Der Schlüssel ändert sich, vorhandene Slices des nativen Moduls werden nicht von selbst zu Blöcken. Beides darf nebeneinander bestehen – neue Inhalte mit dem Block, alte bleiben, bis sie ersetzt sind.</p>']],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Derselbe Hinweis als fluid-Block', 'intro' => 'Eine Klasse: Felder als Attribute, Ausgabe in output() – wie das Modul, nur mit anderer Basisklasse.', 'note' => 'Mehr dazu in der Entwickler-Referenz (docs/entwickler.md, „Ein eigener Block“) und auf der Seite „Eigenes Kit“.',
-                    'items' => [
-                        $c('hblock', 'src/Block/Hinweis.php', 'php'),
-                    ]]],
-                // the same hint as a block – only if examples/block/Hinweis.php is in the project
-                ['type' => 'hinweis', 'data' => ['headline' => 'Derselbe Hinweis als fluid-Block', 'text' => 'Diesen Text direkt hier auf der Seite ändern – alle Felder stehen wie bei jedem Block in der Seitenleiste.', 'kind' => 'ok', 'strong' => false, 'until' => '', 'link' => '', 'image' => '']],
-                $cta,
-            ],
-        ],
-
-        [
             'slug' => 'yform', 'title' => 'YForm', 'menu' => true, 'parent' => 'redaxo-6', 'requires' => 'yform',
             'blocks' => [
                 ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6',
@@ -1389,572 +1966,23 @@ vollständig: Module, Templates, Schema'],
             ],
         ],
 
-        // ------------------------------------------------------------------ fluid (overview with subpages)
-        [
-            'slug' => 'fluid', 'title' => 'fluid', 'menu' => true,
-            'blocks' => [
-                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'AddOn für REDAXO 6',
-                    'title' => 'fluid: Bearbeiten direkt auf der Website', 'text' => 'Was die Redaktion damit kann, welche Blöcke es gibt – und wie Entwickler eigene Blöcke und Kits bauen.']],
-                ['type' => 'features', 'data' => [
-                    'variant' => 'icons', 'eyebrow' => 'Themen', 'title' => 'Die Seiten in diesem Bereich', 'intro' => '', 'size' => 'm',
-                    'items' => [
-                        ['icon' => 'pencil-simple', 'title' => 'Bearbeiten', 'text' => 'Texte, Bilder, Blöcke und Design direkt auf der Seite – mit Entwurf und Veröffentlichen.', 'link_label' => 'Ansehen', 'link' => '/bearbeiten'],
-                        ['icon' => 'squares-four', 'title' => 'Elemente', 'text' => 'Weitere Elemente des Kits: Logos, Bento, Reiter, Preise und mehr.', 'link_label' => 'Ansehen', 'link' => '/elemente'],
-                        ['icon' => 'terminal-window', 'title' => 'fluid-Projekt', 'text' => 'fluid einbinden, Demo anlegen und eigene Blöcke bauen.', 'link_label' => 'Lesen', 'link' => '/fluid-projekt'],
-                        ['icon' => 'paint-brush', 'title' => 'Eigenes Kit', 'text' => 'Was ein Kit ist und wie man eins baut – vererbt von fluid, mit eigenen Views und eigenem CSS.', 'link_label' => 'Lesen', 'link' => '/eigenes-kit'],
-                        ['icon' => 'signpost', 'title' => 'Adressen', 'text' => 'Feste Adressen, Kurzlinks, Weiterleitungen, Sitemap und Seitenkopf – auch für Einträge anderer AddOns.', 'link_label' => 'Lesen', 'link' => '/adressen'],
-                        ['icon' => 'chart-line-up', 'title' => 'Diagramme', 'text' => 'Balken, Linie, Torte – von Hand oder live aus Daten, mit austauschbarer Engine.', 'link_label' => 'Ansehen', 'link' => '/diagramme'],
-                        ['icon' => 'squares-four', 'title' => 'Abschnitte & Spalten', 'text' => 'Hintergründe, Spalten, Raster und flexible Kacheln – mit Beispielen.', 'link_label' => 'Ansehen', 'link' => '/abschnitte-spalten'],
-                        ['icon' => 'film-slate', 'title' => 'Video', 'text' => 'Video-Block, Hintergrundvideo und der Video-Editor im Medienpool – mit einem Kätzchen.', 'link_label' => 'Ansehen', 'link' => '/video'],
-                    ],
-                ]],
-                $cta,
-            ],
-        ],
-
-        // ------------------------------------------------------------------ Bearbeiten
-        [
-            'slug' => 'bearbeiten', 'title' => 'Bearbeiten', 'menu' => true, 'parent' => 'fluid',
-            'blocks' => [
-                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
-                    'title' => 'Bearbeiten direkt auf der Website', 'text' => 'Ein Feldschema je Block – daraus entstehen Backend-Formular, Bearbeiten im Kontext, Live-Vorschau und Ausgabe.']],
-                ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Blöcke in Datensätzen', 'text' => '<p>Auch Einträge aus YForm-Tabellen bekommen Blöcke – bearbeitet direkt in der Detailansicht, mit derselben Seitenleiste wie auf jeder Seite.</p>',
-                    'image' => 'fluid-bearbeiten-datensatz.jpg', 'ratio' => '4:3', 'split' => 'even']],
-                ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Formulare zum Zusammenklicken', 'text' => '<p>Felder, Schritte, Bestätigung: Formulare entstehen in der Seitenleiste und speichern über YForm.</p>',
-                    'image' => 'fluid-formular-schritte.jpg', 'ratio' => '4:3', 'split' => 'even']],
-                ['type' => 'features', 'data' => [
-                    'variant' => 'icons', 'eyebrow' => 'Im Alltag', 'title' => 'Was die Redaktion kann', 'intro' => '', 'size' => 'm',
-                    'items' => [
-                        ['icon' => 'pencil-simple', 'title' => 'Text direkt ändern', 'text' => 'Überschriften und Texte an Ort und Stelle – formatiert mit fett, kursiv, Marker, Farben, Listen und Links.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'sidebar-simple', 'title' => 'Alle Felder in der Seitenleiste', 'text' => 'Darstellung, Bilder aus dem Medienpool, Links über die Linkmap – mit Vorschau beim Tippen.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'squares-four', 'title' => 'Blöcke in Spalten', 'text' => 'Layout wählen, Blöcke in die Spalten stellen – auf dem Telefon automatisch untereinander.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'palette', 'title' => 'Design mit Vorlagen', 'text' => 'Farben, Schriften, Formen, Kopf und Fuß – live auf der Seite, mit Prüfung des Kontrasts.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'eye', 'title' => 'Entwurf und Veröffentlichen', 'text' => 'Änderungen landen in der Arbeitsversion – „Veröffentlichen“ bringt sie auf die Website.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'toggle-left', 'title' => 'Online/Offline, verschieben, löschen', 'text' => 'Jeder Block hat seine Leiste – auch Blöcke in Spalten.', 'link_label' => '', 'link' => ''],
-                    ],
-                ]],
-                ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => [
-                    'variant' => 'standard', 'eyebrow' => 'Im Vergleich', 'title' => 'Was fluid anders macht als MForm, MBlock und blÖcks', 'intro' => '',
-                    'measure' => 'wide', 'meta' => '', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p>Die bewährten AddOns lösen je eine Aufgabe im Backend: <strong>MForm</strong> baut Eingabeformulare für Module, <strong>MBlock</strong> macht Feldgruppen innerhalb eines Slices wiederholbar, <strong>blÖcks</strong> ergänzt die Slice-Liste um Verschieben, Kopieren und Online/Offline.</p>'
-                        . '<p><strong>fluid</strong> setzt eine Ebene tiefer an – beim Modul selbst:</p>'
-                        . '<ul><li><strong>Felder wie im Core:</strong> Ein Block ist ein Modul des Cores mit Feld-Attributen. Daraus entstehen das Formular im Backend, das Bearbeiten auf der Website, die Vorschau und die Werte der Ausgabe.</li>'
-                        . '<li><strong>Echte Slices:</strong> Jeder Block ist ein Slice – auch die Blöcke in Layout-Spalten. Modulrechte, Arbeitsversion, Historie, Online/Offline und das Backend gelten wie immer.</li>'
-                        . '<li><strong>Native Werte:</strong> Gespeichert wird wie bei jedem Modul des Cores in der JSON-Spalte data des Slices (je Feld unter seinem Schlüssel, dazu der Abschnitt). Keine eigenen Tabellen, nichts neben REDAXO vorbei.</li>'
-                        . '<li><strong>Wiederholgruppen mit Collection:</strong> dem Feld des Cores statt MBlock – Einträge hinzufügen, sortieren, entfernen, im Backend und in der Seitenleiste gleich.</li>'
-                        . '<li><strong>Medienpool und Linkmap:</strong> Die Auswahl öffnet Medienpool und Linkmap des Cores als Overlay; Links auf Artikel bleiben als redaxo://ID gültig, auch wenn der Artikel umzieht.</li>'
-                        . '<li><strong>Kit mit Design-System:</strong> Blöcke, Template und CSS gehören zusammen – mit Style-Editor und Vorlagen.</li></ul>',
-                ]],
-                ['type' => 'layout', 'data' => ['preset' => '1-1', 'valign' => 'stretch', 'gap' => 'normal', 'stack' => 'default', 'reverse' => false],
-                    'children' => [
-                        [1, ['type' => 'cta', 'data' => ['variant' => 'box', 'eyebrow' => 'Für Entwickler', 'title' => 'Ein Block = eine kleine Klasse',
-                            'text' => 'Felder ins Kit, Ausgabe als View-Datei, fertig. Formular, Speichern und Bearbeiten auf der Website kommen von fluid.',
-                            'button_label' => 'Technik', 'button_link' => '/technik', 'button2_label' => '', 'button2_link' => '']]],
-                        [2, ['type' => 'cta', 'data' => ['variant' => 'box', 'eyebrow' => 'Für die Redaktion', 'title' => 'Sehen, was man ändert',
-                            'text' => 'Kein Rätselraten mehr zwischen Formular und Ergebnis – bearbeitet wird dort, wo der Text steht.',
-                            'button_label' => 'Zur Startseite', 'button_link' => '/start', 'button2_label' => '', 'button2_link' => '']]],
-                    ],
-                ],
-            ],
-        ],
-
-        // ------------------------------------------------------------------ Elements (the kit's blocks in use)
-        [
-            'slug' => 'elemente', 'title' => 'Elemente', 'renamed_from' => ['Bausteine'], 'menu' => true, 'parent' => 'fluid',
-            'blocks' => [
-                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'Kit fluid',
-                    'title' => 'Elemente für jede Seite', 'text' => 'Jeder Abschnitt ist ein Element – ein REDAXO-Modul mit kleinen Extras von fluid, gespeichert als echter Slice. Eigene Elemente sind Modulklassen, gewöhnliche Module laufen mit.']],
-                ['type' => 'logos', 'data' => ['variant' => 'marquee', 'eyebrow' => '', 'title' => 'Gebaut auf bewährter Technik', 'items' => [
-                    ['name' => 'REDAXO', 'link' => '', 'image' => null], ['name' => 'PHP 8.5', 'link' => '', 'image' => null],
-                    ['name' => 'Composer', 'link' => '', 'image' => null], ['name' => 'Symfony', 'link' => '', 'image' => null],
-                    ['name' => 'Intervention Image', 'link' => '', 'image' => null], ['name' => 'Friends Of REDAXO', 'link' => '', 'image' => null],
-                ]]],
-                ['type' => 'bento', 'tunes' => ['reveal' => 'rise'], 'data' => ['eyebrow' => 'Auf einen Blick', 'title' => 'Was fluid mitbringt', 'intro' => '', 'items' => [
-                    ['size' => 'big', 'tone' => 'dark', 'icon' => 'sparkle', 'image' => null, 'eyebrow' => 'Bearbeiten im Kontext', 'title' => 'Texte, Bilder und Design direkt auf der Seite ändern.', 'text' => 'Mit Live-Vorschau, Arbeitsversion und Veröffentlichen.', 'link' => '/bearbeiten'],
-                    ['size' => 's', 'tone' => 'highlight', 'icon' => '', 'image' => null, 'eyebrow' => '18', 'title' => 'Design-Vorlagen', 'text' => 'Von der Kanzlei bis zum Startup.', 'link' => ''],
-                    ['size' => 's', 'tone' => 'card', 'icon' => 'squares-four', 'image' => null, 'eyebrow' => '', 'title' => 'Layout mit Spalten', 'text' => 'Spalten-Blöcke sind echte Slices.', 'link' => ''],
-                    ['size' => 'wide', 'tone' => 'accent', 'icon' => 'palette', 'image' => null, 'eyebrow' => '', 'title' => 'Style-Editor live auf der Seite', 'text' => 'Farben, Schriften, Formen – mit Kontrastprüfung.', 'link' => ''],
-                    ['size' => 's', 'tone' => 'tint', 'icon' => 'pencil-simple', 'image' => null, 'eyebrow' => '', 'title' => 'Bilder bearbeiten', 'text' => 'Zuschneiden, Drehen, Entzerren – das Original bleibt.', 'link' => ''],
-                    ['size' => 's', 'tone' => 'card', 'icon' => 'package', 'image' => null, 'eyebrow' => '', 'title' => 'Composer-Pakete', 'text' => 'fluid und image_editor als AddOns.', 'link' => ''],
-                ]]],
-                ['type' => 'tabs', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'top', 'eyebrow' => 'Für wen', 'title' => 'Ein System, drei Blickwinkel', 'intro' => '', 'items' => [
-                    ['label' => 'Redaktion', 'text' => '<p>Sehen, was man ändert: Text direkt auf der Seite, alle Felder in der Seitenleiste, Bilder aus dem Medienpool, Links über die Linkmap. Änderungen landen im Entwurf – erst „Veröffentlichen“ bringt sie live.</p>', 'image' => 'fluid-bearbeiten-datensatz.jpg'],
-                    ['label' => 'Entwicklung', 'text' => '<p>Ein Block ist eine kleine Klasse: Felder ins Kit, Ausgabe als View-Datei. Formular, Speichern und Bearbeiten auf der Website kommen von fluid. Daten liegen nativ in der Spalte data des Slices – keine eigenen Tabellen.</p>', 'image' => 'fluid-yform-maske.jpg'],
-                    ['label' => 'Agentur', 'text' => '<p>Kits mit Design-System und Vorlagen: ein Projekt schnell auf das Erscheinungsbild der Kundschaft bringen – und die Redaktion pflegt danach selbst.</p>', 'image' => 'fluid-website.jpg'],
-                ]]],
-                ['type' => 'pricing', 'data' => ['variant' => 'cards', 'eyebrow' => 'Mitmachen', 'title' => 'Drei Wege zu fluid', 'intro' => 'Open Source unter MIT-Lizenz – Beispielwege, keine Preisliste.', 'items' => [
-                    ['name' => 'Ausprobieren', 'badge' => '', 'price' => '0 €', 'period' => 'MIT-Lizenz', 'text' => 'Lokal mit REDAXO 6 installieren und die Demo durchklicken.', 'features' => "REDAXO 6\nfluid:demo legt alles an\nKeine Anmeldung nötig", 'highlight' => false, 'button_label' => 'Technik', 'button_link' => '/technik'],
-                    ['name' => 'Mitmachen', 'badge' => 'Empfohlen', 'price' => '0 €', 'period' => 'Friends Of REDAXO', 'text' => 'Ideen, Fehlerberichte und Blöcke beisteuern.', 'features' => "Issues und Pull Requests\nEigene Kits und Blöcke\nÜbersetzungen", 'highlight' => true, 'button_label' => 'Was sich ändert', 'button_link' => '/was-sich-aendert'],
-                    ['name' => 'Einsetzen', 'badge' => '', 'price' => '0 €', 'period' => 'sobald stabil', 'text' => 'In Projekten nutzen, wenn REDAXO 6 erscheint.', 'features' => "Composer-Paket\nArbeitsversion und Historie\nRechte wie gewohnt", 'highlight' => false, 'button_label' => 'Bearbeiten', 'button_link' => '/bearbeiten'],
-                ], 'rows' => [], 'note' => '']],
-                ['type' => 'slider', 'data' => ['variant' => 'fade', 'eyebrow' => 'Slider', 'title' => 'fluid in Bildern', 'intro' => 'Barrierearm nach dem Muster „Carousel“ von WAI-ARIA: Pfeile, Punkte, Tastatur und Wischen. Automatisch weiter nur mit Pause-Knopf – Halt bei Maus und Fokus, aus bei „Bewegung reduzieren“.',
-                    'slides' => [
-                        ['image' => 'fluid-website.jpg', 'eyebrow' => 'Bearbeiten', 'title' => 'Direkt auf der *Website*', 'text' => 'Texte und Bilder dort ändern, wo Besucher sie sehen.', 'button_label' => '', 'button_link' => '', 'position' => 'bottom-left', 'overlay' => 'dark'],
-                        ['image' => 'fluid-design.jpg', 'eyebrow' => 'Design', 'title' => 'Farben und Schriften live', 'text' => 'Mit Kontrastprüfung und Vorlagen.', 'button_label' => '', 'button_link' => '', 'position' => 'bottom-left', 'overlay' => 'box'],
-                        ['image' => 'fluid-blog.jpg', 'eyebrow' => 'Blog', 'title' => 'Beiträge wie Seiten', 'text' => '', 'button_label' => '', 'button_link' => '', 'position' => 'bottom-left', 'overlay' => 'dark'],
-                        ['image' => 'fluid-bearbeiten-datensatz.jpg', 'eyebrow' => 'YForm', 'title' => 'Datensätze im Kontext', 'text' => '', 'button_label' => '', 'button_link' => '', 'position' => 'bottom-left', 'overlay' => 'dark'],
-                    ],
-                    'height' => '16:9', 'loop' => true, 'arrows' => true, 'dots' => true, 'autoplay' => true, 'interval' => '6']],
-                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Bildergalerie', 'title' => 'Das Backend von REDAXO 6', 'intro' => 'Raster, Mosaik oder bündige Zeilen. Ein Klick öffnet das Bild groß – mit Tastatur, Wischen und Esc.',
-                    'images' => [
-                        ['image' => 'redaxo6-backend-struktur.jpg', 'caption' => 'Struktur'],
-                        ['image' => 'redaxo6-backend-inhalte.jpg', 'caption' => 'Inhalte'],
-                        ['image' => 'redaxo6-backend-medienpool.jpg', 'caption' => 'Medienpool'],
-                        ['image' => 'redaxo6-backend-linkmap.jpg', 'caption' => 'Linkmap'],
-                        ['image' => 'redaxo6-backend-block-hell.jpg', 'caption' => 'Block, hell'],
-                        ['image' => 'redaxo6-backend-block-dunkel.jpg', 'caption' => 'Block, dunkel'],
-                    ],
-                    'columns' => '3', 'ratio' => '16:9', 'captions' => true, 'lightbox' => true]],
-                // reveal effect (section): works in the kit „NativeCSS“, the kit fluid has no such option
-                ['type' => 'compare', 'tunes' => ['reveal' => 'curtain'], 'data' => ['eyebrow' => 'Vorher/Nachher', 'title' => 'Ein Regler, zwei Bilder',
-                    'intro' => 'Den Griff ziehen – oder mit Tab hinspringen und die Pfeiltasten nutzen. Im Kit NativeCSS öffnet sich der Abschnitt beim Hereinscrollen wie ein Vorhang (Abschnitt → Einblend-Effekt).',
-                    'before' => 'pexels-wohnzimmer-vorher.jpg', 'after' => 'pexels-wohnzimmer-nachher.jpg', 'label_before' => 'Vorher', 'label_after' => 'Nachher', 'ratio' => '3:2',
-                    'caption' => 'Foto: Curtis Adams, Pexels (Pexels-Lizenz). „Vorher“ ist dasselbe Foto, für das Beispiel flau bearbeitet.']],
-                // round 2: filter and „Hervorheben“ for cards, price list, timeline, testimonials, sortable table
-                ['type' => 'cards', 'data' => ['variant' => 'image', 'eyebrow' => 'Karten', 'title' => 'Filtern und hervorheben', 'intro' => 'Kategorie je Karte, „Filter nach Kategorie“ am Block – und eine Karte hervorgehoben.',
-                    'size' => 'm', 'ratio' => '16:9', 'filter' => true, 'more_label' => '', 'more_link' => '', 'items' => [
-                        ['image' => 'redaxo6-backend-struktur.jpg', 'eyebrow' => '', 'title' => 'Struktur', 'text' => 'Seiten und Kategorien im Baum.', 'link_label' => '', 'link' => '', 'category' => 'Backend', 'featured' => false, 'badge' => ''],
-                        ['image' => 'fluid-website.jpg', 'eyebrow' => '', 'title' => 'Bearbeiten auf der Website', 'text' => 'Texte dort ändern, wo sie stehen.', 'link_label' => '', 'link' => '', 'category' => 'Website', 'featured' => true, 'badge' => 'Neu'],
-                        ['image' => 'redaxo6-backend-medienpool.jpg', 'eyebrow' => '', 'title' => 'Medienpool', 'text' => 'Bilder, Videos, Dokumente.', 'link_label' => '', 'link' => '', 'category' => 'Backend', 'featured' => false, 'badge' => ''],
-                        ['image' => 'fluid-design.jpg', 'eyebrow' => '', 'title' => 'Design-Leiste', 'text' => 'Farben und Schriften live.', 'link_label' => '', 'link' => '', 'category' => 'Website', 'featured' => false, 'badge' => ''],
-                    ]]],
-                ['type' => 'pricing', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'list', 'eyebrow' => 'Preisliste', 'title' => 'Wie auf der Speisekarte', 'intro' => '', 'items' => [], 'rows' => [], 'note' => 'Beispielpreise.',
-                    'entries' => [
-                        ['name' => 'Espresso', 'price' => '2,40 €', 'text' => ''],
-                        ['name' => 'Cappuccino', 'price' => '3,50 €', 'text' => 'Hafermilch +0,50 €'],
-                        ['name' => 'Hausgemachte Limonade mit Minze und Zitrone', 'price' => '4,20 €', 'text' => ''],
-                    ]]],
-                ['type' => 'steps', 'data' => ['variant' => 'timeline', 'eyebrow' => 'Ablauf', 'title' => 'Zeitleiste', 'intro' => '', 'marker' => 'auto', 'colors' => 'auto', 'motion' => 'auto', 'items' => [
-                    ['meta' => '2004', 'title' => 'REDAXO erscheint', 'text' => 'Open Source, seitdem gepflegt von der Community.', 'icon' => ''],
-                    ['meta' => '2026', 'title' => 'REDAXO 6', 'text' => 'Module als Klassen, Composer, PHP 8.5.', 'icon' => ''],
-                    ['meta' => 'Heute', 'title' => 'fluid', 'text' => 'Bearbeiten direkt auf der Website.', 'icon' => 'sparkle'],
-                ]]],
-                ['type' => 'quote', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Stimmen', 'title' => 'Kundenstimmen', 'items' => [
-                    ['text' => 'Wir ändern Texte in Minuten – genau dort, wo Besucher sie lesen.', 'name' => 'Erika Musterfrau', 'role' => 'Online-Redaktion', 'image' => null],
-                    ['text' => 'Endlich sieht die Redaktion, was sie tut.', 'name' => 'Max Beispiel', 'role' => 'Agentur', 'image' => null],
-                ]]],
-                ['type' => 'datalist', 'data' => ['variant' => 'table', 'eyebrow' => 'Tabelle', 'title' => 'Sortierbar und scrollbar', 'intro' => 'Ein Klick auf einen Spaltenkopf sortiert. Ist die Tabelle breiter als der Platz, scrollt sie – mit Schatten an der Kante.',
-                    'table' => 'rex_yf_termin', 'title_field' => 'rex_yf_termin.title', 'image_field' => '', 'text_field' => 'rex_yf_termin.place', 'meta_field' => 'rex_yf_termin.date',
-                    'filter_field' => 'rex_yf_termin.online', 'filter_value' => '1', 'sort_field' => 'rex_yf_termin.date', 'sort_dir' => 'asc', 'limit' => 0, 'size' => 'm', 'detail' => false, 'empty_text' => '', 'table_sort' => true]],
-                // display „Morphing beim Scrollen“ exists only in the kit NativeCSS – in the kit fluid the block appears like „Bild rechts“
-                ['type' => 'media_text', 'data' => ['variant' => 'morph', 'eyebrow' => 'Text + Bild', 'title' => 'Morphing beim Scrollen',
-                    'text' => '<p>Im Kit NativeCSS startet das Bild groß und rückt beim Scrollen zur Seite – der Text erscheint daneben. Wer „Bewegung reduzieren“ eingestellt hat, sieht Bild und Text gleich nebeneinander.</p>',
-                    'list' => "Darstellung „Morphing beim Scrollen“ im Block „Text + Bild“\nNur CSS, ohne Skript", 'image' => 'pexels-wohnzimmer-nachher.jpg', 'ratio' => '3:2', 'split' => 'even',
-                    'button_label' => '', 'button_link' => '', 'button2_label' => '', 'button2_link' => '']],
-            ],
-        ],
-
-        [
-            'slug' => 'fluid-projekt', 'title' => 'fluid-Projekt', 'menu' => true, 'parent' => 'fluid',
-            'blocks' => [
-                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
-                    'title' => 'Ein Projekt mit fluid', 'text' => 'Bearbeiten direkt auf der Website: fluid einbinden, Demo anlegen, eigene Blöcke bauen.']],
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
-                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>fluid ist ein AddOn für REDAXO 6 und noch nicht auf Packagist. Composer holt es – wie YForm 6 – direkt von GitHub. YForm ist optional; ohne fehlen nur Formulare, Datenlisten und das Postfach.</p>']],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'fluid einbinden', 'intro' => '', 'note' => '',
-                    'items' => [
-                        $c('frequire', 'Terminal', 'bash'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Mit der Demo starten', 'intro' => 'Alternativ auf der Website „Erste Schritte“ nutzen.', 'note' => '',
-                    'items' => [
-                        $c('fdemo', 'Terminal', 'bash'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Ein eigener Block', 'intro' => 'Felder als Attribute wie bei jedem Modul des Cores, Ausgabe in output(). Formular im Backend, Bearbeiten auf der Website und Vorschau kommen von fluid.', 'note' => 'Mit $this->edit() wird ein Feld direkt auf der Website bearbeitbar.',
-                    'items' => [
-                        $c('fblock', 'src/Block/Teaser.php', 'php'),
-                    ]]],
-                $cta,
-            ],
-        ],
-
-        [
-            'slug' => 'eigenes-kit', 'title' => 'Eigenes Kit', 'menu' => true, 'parent' => 'fluid',
-            'blocks' => [
-                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
-                    'title' => 'Ein eigenes Kit bauen', 'text' => 'Was ein Kit ist, wann man eins braucht – und wie es Schritt für Schritt entsteht.']],
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Was ist ein Kit?', 'intro' => '', 'meta' => '',
-                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Ein <strong>Kit</strong> bestimmt, wie die ganze Website aussieht: den Seitenrahmen mit Kopf, Menü und Fuß, das CSS, die Ausgabe jedes Blocks (Views) und die Möglichkeiten der Design-Leiste. Es legt auch fest, welche Darstellungen und Hintergründe ein Block anbietet.</p><p>Die <strong>Inhalte</strong> gehören zu keinem Kit. Ein Block „Handlungsaufruf“ bleibt ein Slice mit denselben Feldern – das Kit entscheidet nur, wie er aussieht. Darum lässt sich das Kit unter <em>Website → Kit</em> wechseln, ohne eine Seite anzufassen.</p><p>Jedes Kit <strong>erbt</strong> von einem anderen (Standard: <code>fluid</code>) und bringt nur mit, was es ändert. Alle Blöcke sind also immer da, und Updates von fluid kommen beim eigenen Kit mit an. Das mitgelieferte Kit „NativeCSS“ ist so gebaut: eigener Seitenrahmen und eigene Views für einige Blöcke, alles andere von <code>fluid</code>.</p>']],
-                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => [
-                    'variant' => 'icons', 'eyebrow' => 'Abwägen', 'title' => 'Braucht es ein Kit?', 'intro' => 'Drei Wege, die Website zu gestalten – vom einfachsten zum gründlichsten.', 'size' => 'm',
-                    'items' => [
-                        ['icon' => 'palette', 'title' => 'Design-Leiste', 'text' => 'Farben, Schriften, Formen, Kopf und Fuß – direkt auf der Seite, ohne Code. Reicht für die meisten Websites.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'squares-four', 'title' => 'Eigener Block', 'text' => 'Ein neuer Inhaltstyp mit eigenen Feldern – im Projekt, ohne das Kit zu ändern.', 'link_label' => 'So geht es', 'link' => '/fluid-projekt'],
-                        ['icon' => 'code', 'title' => 'Eigenes Kit', 'text' => 'Anderes Markup und CSS für die ganze Website, eigene Darstellungen und Hintergründe – vererbt von fluid.', 'link_label' => '', 'link' => ''],
-                    ],
-                ]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '1. Kit anlegen', 'intro' => 'Der Befehl legt das Kit im Projekt an. Mit --view kopiert er Views des Eltern-Kits zum Anpassen, mit --template den Seitenrahmen.', 'note' => '',
-                    'items' => [
-                        $c('kitCreate', 'Terminal', 'bash'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '2. Die Kit-Klasse', 'intro' => 'Das Attribut #[AsFluidKit] meldet das Kit an – Schlüssel, Name und Eltern-Kit. Die Klasse selbst bleibt leer.', 'note' => '',
-                    'items' => [
-                        $c('kitClass', 'src/Kit/Nature/NatureKit.php', 'php'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '3. Die Definition: nur, was anders ist', 'intro' => '$parent ist die Definition des Eltern-Kits. backgrounds und assets werden je Schlüssel ergänzt, css wird angehängt; blocks legt sich über die Blockklassen (Darstellungen kommen hinzu). Alles andere wird ersetzt.', 'note' => '',
-                    'items' => [
-                        $c('kitDef', 'src/Kit/Nature/kit.php', 'php'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '4. Eigenes CSS', 'intro' => 'Geladen nach dem CSS von fluid. Die Variablen der Design-Leiste (--f-…) gelten weiter – darauf aufbauen statt Farben fest einzutragen.', 'note' => '',
-                    'items' => [
-                        $c('kitCss', 'src/Kit/Nature/assets/css/kit.css', 'css'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '5. Eine View ersetzen', 'intro' => 'Eine Datei views/{typ}.php ersetzt die Ausgabe dieses Blocks. $b ist der Block, $d seine Daten – wie beim eigenen Block.', 'note' => '',
-                    'items' => [
-                        $c('kitView', 'src/Kit/Nature/views/cta.php', 'php'),
-                    ]]],
-                ['type' => 'media_text', 'data' => ['variant' => 'left', 'eyebrow' => 'Ergebnis', 'title' => 'Der Handlungsaufruf im Kit „Nature“',
-                    'text' => '<p>Hintergrund „Sand“ und Darstellung „Mit Blatt“ stehen jetzt in der Seitenleiste zur Auswahl. Alle anderen Blöcke, die Design-Leiste und der Seitenrahmen kommen unverändert von fluid.</p>',
-                    'list' => "Ausgewählt unter Website → Kit\nInhalte bleiben beim Wechsel\nDesign-Werte speichert jedes Kit für sich", 'image' => 'redaxo6-kit-nature.jpg', 'ratio' => '16:9', 'split' => 'media']],
-                ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Was ein Kit ersetzen kann', 'intro' => '', 'meta' => '',
-                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<ul><li><strong><code>views/{typ}.php</code></strong> – die Ausgabe eines Blocktyps</li><li><strong><code>template.view.php</code></strong> – der Seitenrahmen mit Kopf, Menü und Fuß</li><li><strong><code>assets/…</code></strong> – einzelne Dateien, z. B. <code>assets/css/b-cards.css</code> statt der von fluid</li><li><strong><code>functions.php</code></strong> – zusätzliche Hilfsfunktionen für Views</li><li><strong><code>kit.php</code></strong> – die Definition: Hintergründe, Design-Leiste, zusätzliche Darstellungen der Blöcke (ihre Felder stehen in den Blockklassen)</li></ul><p><strong>Design-Werte</strong> speichert jedes Kit für sich; solange ein neues Kit keine eigenen hat, übernimmt es die des Eltern-Kits. <strong>Assets</strong> veröffentlicht fluid bei <code>console migrate</code> – auf dem Server also den Kit-Ordner mit ausliefern und <code>migrate</code> ausführen. Ein Kit je Domain wählt der Extension Point <code>FLUID_KIT</code>.</p>']],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Als Composer-Paket für mehrere Projekte', 'intro' => 'Ein Kit für mehrere Projekte ist ein AddOn: REDAXO sucht Klassen mit #[AsFluidKit] nur im Projekt und in aktiven AddOns. Die Dateien des Kits liegen neben der Kit-Klasse in src/.', 'note' => 'Nach composer require und console migrate steht das Kit in der Auswahl.',
-                    'items' => [
-                        $c('kitPackage', 'composer.json', 'json'),
-                        $c('kitAddon', 'src/NatureAddon.php', 'php'),
-                    ]]],
-                $cta,
-            ],
-        ],
-
-        [
-            'slug' => 'adressen', 'title' => 'Adressen', 'menu' => true, 'parent' => 'fluid',
-            'blocks' => [
-                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
-                    'title' => 'Schöne Adressen – für Seiten und Daten', 'text' => 'Der Rewriter von fluid: feste Adressen, Endung nach Wahl, Kurzlinks, Weiterleitungen, Sitemap und Seitenkopf – auch für Einträge anderer AddOns.']],
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'So arbeitet der Rewriter', 'intro' => '', 'meta' => '',
-                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><h3>Feste Adressen</h3><p>Jede Seite bekommt je Sprache einen Slug aus ihrem Namen – beim Anlegen, nicht bei jedem Umbenennen. Die Adresse ist der Weg durch die Elternseiten, etwa <code>/leistungen/beratung</code>. Ändern lässt sie sich in den Seiteneinstellungen; die alte leitet danach von selbst weiter.</p><h3>Eine Adresse je Seite</h3><p>Andere Schreibweisen – Großbuchstaben, Schrägstrich am Ende, eine andere Endung, <code>/EN/</code> statt <code>/en/</code>, alte Links mit <code>?article_id=</code> – leiten per 301 auf die eine richtige Adresse. Suchmaschinen sehen nie zwei Fassungen derselben Seite.</p><h3>Endung nach Wahl</h3><p>Ohne Endung, mit Schrägstrich, mit <code>.html</code>, gemischt (Menüpunkte mit <code>/</code>, Seiten mit <code>.html</code>) oder eine eigene – auf der Website unter „Website → Adressen“, mit Beispielen echter Seiten. Bisherige Schreibweisen leiten danach per 301 um.</p><h3>Adressen gestalten</h3><p>In den Seiteneinstellungen: „Eigene Adresse“ ganz ohne übergeordnete Seiten, auch mit Schrägstrich wie <code>angebot/sommer</code>. Für Menüpunkte „In den Adressen der Unterseiten ausblenden“ – aus <code>/leistungen/beratung</code> wird <code>/beratung</code>, in allen Sprachen. Umlaute und Akzente werden umschrieben: <code>Café Müller</code> wird <code>cafe-mueller</code>.</p><h3>Kurzlinks</h3><p>Für Plakate, Flyer und soziale Medien: eine Wunschadresse wie <code>/sommerfest</code> oder ein kurzer Code ohne verwechselbare Zeichen. Kurzlinks zählen Klicks, können ablaufen und führen auch zu anderen Websites. Angelegt werden sie auf der Website – ohne Backend.</p><h3>Sprachen und Domains</h3><p>Weitere Sprachen haben ein Präfix (<code>/en/…</code>). Weitere Domains leiten auf die Hauptadresse, Landing-Domains zeigen eine einzelne Seite unter eigener Adresse.</p><h3>Alles aus einer Hand</h3><p>Aus denselben Adressen entstehen <code>sitemap.xml</code> mit Sprachfassungen und Bildern, <code>robots.txt</code>, Canonical, hreflang, Open Graph und schema.org – für Seiten und für Einträge.</p><h3>Mehr als Seiten</h3><p>News, Termine oder Produkte bekommen eine eigene Adresse unter ihrer Seite – aus einer Tabelle nur mit Attributen, oder aus einer eigenen Quelle. Der Rewriter speichert die Adressen, hält sie eindeutig und leitet nach einer Änderung weiter.</p><h3>Im Code oder auf der Website</h3><p>Wie REDAXO 6 selbst: Einstellungen in <code>Project::configure()</code>, Quellen und Endpunkte als Attribute, Erweiterungen über Extension Points – etwa für Kurzlinks und Weiterleitungen. Was die Redaktion braucht, stellt sie auf der Website ein; legt das Projekt etwas im Code fest, gilt der Code. Ein Backend braucht es dafür nicht.</p>']],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Adressformat und Seitenkopf einstellen', 'intro' => 'Ohne Angabe gilt die Wahl unter „Website → Adressen“ (Vorgabe: ohne Endung). Ein Wechsel braucht keinen Neuaufbau: Gespeichert wird immer ohne Endung.', 'note' => 'Startseiten (/ und /en/) haben nie eine Endung.',
-                    'items' => [
-                        $c('rconfig', 'src/Project.php', 'php'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Einträge einer Tabelle als Adressen', 'intro' => 'Nur Attribute: Tabelle, Seite und Spalten. Die Klasse bleibt leer – REDAXO findet sie selbst.', 'note' => 'Titel, Beschreibung, Bild und Adresse eines Eintrags lassen sich auf der Website in den Seiteneinstellungen der Detailseite bearbeiten.',
-                    'items' => [
-                        $c('rnews', 'src/Routing/NewsRoutes.php', 'php'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Adresse erzeugen und neu berechnen', 'intro' => 'Gleiche Titel werden durchnummeriert, Einträge weichen Seiten aus (-2, -3 …).', 'note' => '',
-                    'items' => [
-                        $c('rshow', 'PHP', 'php'),
-                        $c('rrebuild', 'Terminal', 'bash'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eine eigene Quelle', 'intro' => 'Für alles, was keine einfache Tabelle ist: entries() liefert die Einträge, meta() die Angaben für den Seitenkopf.', 'note' => 'Ein Slug darf „/“ enthalten – jeder Teil wird wie ein Seitenname bereinigt.',
-                    'items' => [
-                        $c('rcode', 'src/Routing/EventRoutes.php', 'php'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Kurzlinks und Weiterleitungen erweitern', 'intro' => 'Extension Points wie im Core: eine Klasse je Ereignis, angemeldet mit #[AsExtension].', 'note' => 'Weitere: ShortlinkAdded, ShortlinkDeleted, PageAddressChanged, UrlFormatChanged, RoutesRebuilt.',
-                    'items' => [
-                        $c('rshort', 'src/Campaigns.php', 'php'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eigene Adressen und Tags im Seitenkopf', 'intro' => 'Endpunkte antworten vor den Seiten. Tags mit demselben Schlüssel ersetzen die Angaben des Rewriters.', 'note' => 'Von X/Twitter kommt nur twitter:card – Titel, Text und Bild liest X aus Open Graph.',
-                    'items' => [
-                        $c('rendpoint', 'src/Calendar.php', 'php'),
-                    ]]],
-                ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Ein eigenes AddOn: routes', 'intro' => '', 'meta' => '',
-                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p>Adressen, Websites und Domains, SEO und GEO kommen aus dem eigenständigen AddOn <a href="https://github.com/KLXM/routes">routes</a>. Es kennt nichts von fluid und funktioniert mit jedem REDAXO-6-Projekt – mehrere Websites mit eigenen Domains, Datensätze mit Bedingungen und Veröffentlichungszeitraum, Weiterleitungen, llms.txt, Markdown-Fassungen und Hinweise für Redakteure. Alles lässt sich als Klasse festlegen; fluid ist eine Oberfläche dafür.</p>']],
-                $cta,
-            ],
-        ],
-
-        [
-            'slug' => 'diagramme', 'title' => 'Diagramme', 'menu' => true, 'parent' => 'fluid',
-            'blocks' => [
-                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
-                    'title' => 'Diagramme mit *austauschbarer Engine*', 'text' => 'Balken, Linie, Fläche, Torte und Ring – beschrieben in einem schlichten Format, gezeichnet von einer Engine, die das Projekt wählt. Standard ist Apache ECharts, selbst gehostet.']],
-                ['type' => 'chart', 'data' => ['variant' => 'standard', 'eyebrow' => 'Werte von Hand', 'title' => 'Anfragen je Monat', 'intro' => 'Zwei Reihen, Beschriftungen je Zeile, Werte mit Semikolon getrennt.',
-                    'chart_type' => 'bar', 'source' => '', 'labels' => "Jan\nFeb\nMär\nApr\nMai\nJun",
-                    'series' => [['name' => 'Website', 'values' => '42; 51; 47; 63; 78; 71'], ['name' => 'Telefon', 'values' => '18; 22; 19; 17; 21; 16']],
-                    'format' => 'number', 'unit' => '', 'stacked' => false, 'height' => '320', 'table_view' => '', 'description' => 'Anfragen je Monat über Website und Telefon, höchster Wert im Mai']],
-                ['type' => 'chart', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'split', 'eyebrow' => 'Live aus der Datenbank', 'title' => 'Was auf dieser Website steht', 'intro' => 'Eine Datenquelle des Kits zählt die Blöcke dieser Website – bei jedem Aufruf frisch. Eigene Quellen meldet ein AddOn oder das Projekt mit #[AsFluidChartSource] an.',
-                    'chart_type' => 'hbar', 'source' => 'fluid.blocks', 'labels' => '', 'series' => [],
-                    'format' => 'number', 'unit' => '', 'stacked' => false, 'height' => '320', 'table_view' => '', 'description' => '']],
-                ['type' => 'layout', 'data' => ['preset' => '1-1', 'valign' => 'top', 'gap' => 'normal', 'stack' => 'default', 'reverse' => false], 'children' => [
-                    [1, ['type' => 'chart', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Besuche gestapelt', 'intro' => '',
-                        'chart_type' => 'area', 'source' => '', 'labels' => "Mo\nDi\nMi\nDo\nFr\nSa\nSo",
-                        'series' => [['name' => 'Neu', 'values' => '120; 132; 101; 134; 90; 230; 210'], ['name' => 'Wiederkehrend', 'values' => '220; 182; 191; 234; 290; 330; 310']],
-                        'format' => 'number', 'unit' => '', 'stacked' => true, 'height' => '240', 'table_view' => '', 'description' => 'Neue und wiederkehrende Besuche je Wochentag']]],
-                    [2, ['type' => 'chart', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Anteil der Geräte', 'intro' => '',
-                        'chart_type' => 'donut', 'source' => '', 'labels' => "Smartphone\nDesktop\nTablet",
-                        'series' => [['name' => 'Anteil', 'values' => '58; 36; 6']],
-                        'format' => 'percent', 'unit' => '', 'stacked' => false, 'height' => '240', 'table_view' => '', 'description' => 'Smartphone 58 %, Desktop 36 %, Tablet 6 %']]],
-                ]],
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'So arbeiten die Diagramme', 'intro' => '', 'meta' => '',
-                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<h3>Eigenes Format statt Bibliothek</h3><p>Blöcke und AddOns beschreiben ein Diagramm mit <code>type</code>, <code>labels</code> und <code>series</code> – nie im Format einer Bibliothek. Wer die Engine tauscht, ändert keinen Aufrufer.</p><h3>Erst laden, wenn es sichtbar wird</h3><p>Der Lader (<code>charts.mjs</code>, wenige KB) holt die Engine erst, wenn ein Diagramm in Sichtweite kommt. Seiten ohne Diagramm laden nichts.</p><h3>Barrierearm</h3><p>Jedes Diagramm hat einen Satz für Screenreader und die Werte als Tabelle („Als Tabelle anzeigen“). Ohne JavaScript bleibt die Tabelle stehen.</p><h3>Farben aus dem Kit</h3><p>Reihenfarben kommen aus CSS-Variablen (<code>--chart-1</code> … <code>--chart-8</code>), Text und Linien aus der Umgebung – hell wie dunkel, auch in dunklen Abschnitten.</p><h3>Bearbeiten auf der Website</h3><p>Der Block „Diagramm“ hat gewöhnliche Felder des Cores: Beschriftungen, Reihen als Collection, Art, Zahlenformat. Werte ändern sich in der Seitenleiste und erscheinen sofort.</p>']],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Ein Diagramm ausgeben', 'intro' => 'Aus jedem Template, Modul oder AddOn – gleiche Ausgabe wie der Block.', 'note' => 'Torte und Ring zeigen eine Reihe; Stapeln gilt für Balken und Fläche.',
-                    'items' => [
-                        $c('chartRender', 'PHP', 'php'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eine Datenquelle anmelden', 'intro' => 'Eine statische Methode mit #[AsFluidChartSource] erscheint im Block unter „Daten“. Diese Quelle liefert das Diagramm oben.', 'note' => '',
-                    'items' => [
-                        $c('chartSource', 'kits/fluid/src/ChartSources.php', 'php'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Die Engine tauschen', 'intro' => 'Eine Klasse mit #[AsFluidChartEngine] nennt das ES-Modul, die Konfiguration wählt es – wie die Policies von REDAXO 6.', 'note' => 'Vorlage für eine eigene Engine: resources/js/charts-echarts.mjs in fluid.',
-                    'items' => [
-                        $c('chartEngine', 'src/Chart/ApexEngine.php', 'php'),
-                        $c('chartJs', 'charts-apex.mjs', 'javascript'),
-                    ]]],
-                $cta,
-            ],
-        ],
-
-        [
-            'slug' => 'abschnitte-spalten', 'title' => 'Abschnitte & Spalten', 'menu' => true, 'parent' => 'fluid',
-            'blocks' => [
-                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
-                    'title' => 'Abschnitte, Spalten und *Raster*', 'text' => 'Eine Seite besteht aus Abschnitten. Ein Abschnitt kann Spalten enthalten, viele Blöcke ordnen sich selbst im Raster an. So sieht das aus – und so baut man es.']],
-                ['type' => 'stats', 'tunes' => ['background' => 'dark'], 'data' => ['variant' => 'row', 'eyebrow' => 'Abschnitt · Dunkel', 'title' => 'Jeder Block ist ein Abschnitt', 'intro' => 'Hintergrund, Abstand oben und unten und eine Sprungmarke – unter „Abschnitt“ in jedem Block.',
-                    'items' => [
-                        ['value' => '6', 'label' => 'Hintergründe', 'text' => 'Standard, getönt, Akzent hell, Akzent, zweite Markenfarbe, dunkel'],
-                        ['value' => '4', 'label' => 'Abstände', 'text' => 'kein, klein, normal, groß – oben und unten getrennt'],
-                        ['value' => '#', 'label' => 'Sprungmarke', 'text' => 'für Links innerhalb der Seite'],
-                    ]]],
-                ['type' => 'quote', 'tunes' => ['background' => 'tint'], 'data' => ['variant' => 'single', 'eyebrow' => '', 'title' => '', 'items' => [
-                    ['text' => 'Wechselnde Hintergründe geben der Seite Rhythmus – ohne dass die Redaktion etwas gestalten muss.', 'name' => 'Abschnitt · Akzent hell', 'role' => 'Hintergrund im Abschnitt des Blocks', 'image' => null],
-                ]]],
-                ['type' => 'layout', 'data' => ['preset' => '1-1', 'valign' => 'center', 'gap' => 'large', 'stack' => 'default', 'reverse' => false], 'children' => [
-                    [1, ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => 'Spalten · ½ + ½', 'title' => 'Zwei Spalten, mittig ausgerichtet', 'intro' => '', 'meta' => '',
-                        'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                        'text' => '<p>Der Block „Layout (Spalten)“ teilt einen Abschnitt in zwei bis vier Spalten. In jede Spalte kommen gewöhnliche Blöcke – hier Text links, ein Diagramm rechts.</p><p>„Ausrichtung vertikal: Mitte“ setzt beide Spalten auf eine Höhe.</p>']]],
-                    [2, ['type' => 'chart', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '',
-                        'chart_type' => 'donut', 'source' => '', 'labels' => "Text\nBild\nDiagramm",
-                        'series' => [['name' => 'Anteil', 'values' => '50; 30; 20']],
-                        'format' => 'percent', 'unit' => '', 'stacked' => false, 'height' => '240', 'table_view' => '', 'description' => 'Beispiel: Anteile von Text, Bild und Diagramm']]],
-                ]],
-                ['type' => 'layout', 'tunes' => ['background' => 'muted'], 'data' => ['preset' => '1-1-1', 'valign' => 'stretch', 'gap' => 'normal', 'stack' => 'default', 'reverse' => false], 'children' => [
-                    [1, ['type' => 'richtext', 'tunes' => ['background' => 'dark'], 'data' => ['variant' => 'standard', 'eyebrow' => 'Spalte 1', 'title' => 'Drei gleiche Spalten', 'intro' => '', 'meta' => '',
-                        'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off', 'text' => '<p>Raster ⅓ × 3, „Gestreckt“: alle Spalten gleich hoch.</p>']]],
-                    [2, ['type' => 'richtext', 'tunes' => ['background' => 'tint'], 'data' => ['variant' => 'standard', 'eyebrow' => 'Spalte 2', 'title' => 'Hintergrund macht die Karte', 'intro' => '', 'meta' => '',
-                        'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off', 'text' => '<p>Ein anderer Hintergrund als das Layout macht einen Block in der Spalte zur Karte.</p>']]],
-                    [3, ['type' => 'richtext', 'tunes' => ['background' => 'accent'], 'data' => ['variant' => 'standard', 'eyebrow' => 'Spalte 3', 'title' => 'Akzent', 'intro' => '', 'meta' => '',
-                        'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off', 'text' => '<p>Auch Akzentfarbe und Dunkel gehen – die Schrift passt sich an.</p>']]],
-                ]],
-                ['type' => 'layout', 'data' => ['preset' => '2-1', 'valign' => 'stretch', 'gap' => 'normal', 'stack' => 'default', 'reverse' => true], 'children' => [
-                    [1, ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => 'Spalten · ⅔ + ⅓', 'title' => 'Breit und schmal', 'intro' => '', 'meta' => '',
-                        'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                        'text' => '<p>Raster ⅔ + ⅓ für Haupttext und Randspalte. Die Breiten lassen sich im Bearbeiten-Modus am Griff zwischen den Spalten ziehen – sie rasten auf Zwölftel ein.</p><p>Hier ist „Reihenfolge mobil umkehren“ an: Auf dem Telefon steht die schmale Spalte zuerst.</p>']]],
-                    [2, ['type' => 'quote', 'tunes' => ['background' => 'tint'], 'data' => ['variant' => 'single', 'eyebrow' => '', 'title' => '', 'items' => [
-                        ['text' => 'Gestreckt: Die Randspalte ist so hoch wie der Text daneben.', 'name' => 'Randspalte', 'role' => 'Zitat in der Spalte', 'image' => null],
-                    ]]]],
-                ]],
-                ['type' => 'layout', 'data' => ['preset' => '1-1-1-1', 'valign' => 'top', 'gap' => 'small', 'stack' => 'tablet', 'reverse' => false], 'children' => [
-                    [1, ['type' => 'stats', 'data' => ['variant' => 'cards', 'eyebrow' => '', 'title' => '', 'intro' => '', 'items' => [['value' => '¼', 'label' => 'Spalte 1', 'text' => 'Raster ¼ × 4']]]]],
-                    [2, ['type' => 'stats', 'data' => ['variant' => 'cards', 'eyebrow' => '', 'title' => '', 'intro' => '', 'items' => [['value' => '¼', 'label' => 'Spalte 2', 'text' => 'Abstand: klein']]]]],
-                    [3, ['type' => 'stats', 'data' => ['variant' => 'cards', 'eyebrow' => '', 'title' => '', 'intro' => '', 'items' => [['value' => '¼', 'label' => 'Spalte 3', 'text' => 'Schon auf Tablets untereinander']]]]],
-                    [4, ['type' => 'stats', 'data' => ['variant' => 'cards', 'eyebrow' => '', 'title' => '', 'intro' => '', 'items' => [['value' => '¼', 'label' => 'Spalte 4', 'text' => 'Jede Spalte ein eigener Block']]]]],
-                ]],
-                ['type' => 'bento', 'tunes' => ['background' => 'muted'], 'data' => ['eyebrow' => 'Raster (Grid)', 'title' => 'Bento: Kacheln in festem Raster', 'intro' => 'Der Block legt seine Kacheln selbst in ein Raster – groß, breit oder klein, mit eigenen Tönen.', 'items' => [
-                    ['size' => 'big', 'tone' => 'dark', 'icon' => 'squares-four', 'image' => null, 'eyebrow' => 'Groß', 'title' => 'Zwei mal zwei Felder', 'text' => 'Für das Wichtigste.', 'link' => ''],
-                    ['size' => 's', 'tone' => 'highlight', 'icon' => '', 'image' => null, 'eyebrow' => '1 × 1', 'title' => 'Klein', 'text' => 'Ein Feld.', 'link' => ''],
-                    ['size' => 's', 'tone' => 'card', 'icon' => 'square-half', 'image' => null, 'eyebrow' => '', 'title' => 'Karte', 'text' => 'Mit Rahmen.', 'link' => ''],
-                    ['size' => 'wide', 'tone' => 'accent', 'icon' => 'arrow-right', 'image' => null, 'eyebrow' => '', 'title' => 'Breit', 'text' => 'Zwei Felder nebeneinander.', 'link' => ''],
-                ]]],
-                ['type' => 'features', 'data' => [
-                    'variant' => 'icons', 'eyebrow' => 'Flexibles Raster', 'title' => 'Kacheln, die sich der Breite anpassen', 'intro' => 'Ohne feste Spaltenzahl: Jede Kachel hat eine Mindestbreite, das Raster füllt die Zeile selbst – auf dem Telefon eine, auf dem großen Bildschirm vier.',
-                    'size' => 's',
-                    'items' => [
-                        ['icon' => 'ruler', 'title' => 'Mindestbreite', 'text' => 'Schmal, mittel oder breit – „Größe“ im Block.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'device-mobile', 'title' => 'Ohne Breakpoints', 'text' => 'Container Queries statt fester Stufen.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'browsers', 'title' => 'Zeilen füllen sich', 'text' => 'Kacheln rücken nach, nichts bleibt halb leer stehen.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'squares-four', 'title' => 'Auch in Spalten', 'text' => 'In einer Spalte rechnet das Raster mit ihrer Breite.', 'link_label' => '', 'link' => ''],
-                    ],
-                ]],
-                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Im Backend', 'title' => 'Spalten auch in der Slice-Liste', 'intro' => 'Wer im Backend arbeitet, sieht den Aufbau wie auf der Website: Die Blöcke eines Layouts stehen nebeneinander in ihren Spalten – und bleiben echte Slices mit allen Knöpfen des Cores.',
-                    'images' => [
-                        ['image' => 'fluid-backend-raster.jpg', 'caption' => 'Spalten: das Layout als Raster, je Spalte „+ Block in Spalte“'],
-                        ['image' => 'fluid-backend-baum.jpg', 'caption' => 'Baum: Rasterskizze, darunter die Spalten-Blöcke am Ast'],
-                        ['image' => 'fluid-backend-menue.jpg', 'caption' => 'Schwebende Leiste mit ⋯: Kopieren, Ausschneiden, Einfügen – auch auf anderen Seiten'],
-                        ['image' => 'fluid-backend-overlay.jpg', 'caption' => 'Bearbeiten im Overlay – das Raster bleibt stehen'],
-                    ],
-                    'columns' => '2', 'ratio' => '16:9', 'captions' => true, 'lightbox' => true]],
-                ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Was das Backend dazu kann', 'intro' => '', 'meta' => '',
-                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<ul><li><strong>Spalten oder Baum:</strong> Ein Umschalter je Layout wechselt zwischen Raster und eingerückter Liste – im Browser gemerkt.</li><li><strong>Schwebende Leiste:</strong> Titel, Bearbeiten, ↑ ↓ und ⋯ erscheinen bei Zeiger oder Tastaturfokus, wie die Blockleiste auf der Website.</li><li><strong>Zwischenablage:</strong> Verdoppeln, Kopieren, Ausschneiden und Einfügen für alle Blöcke und Module – dieselbe Zwischenablage wie auf der Website, auch seitenübergreifend. Ausschneiden entfernt das Original erst nach dem Einfügen.</li><li><strong>In Spalten einfügen:</strong> „+ Block in Spalte n“ wählt die Spalte im Formular vor; Einfügen hinter einem Spalten-Block landet in derselben Spalte.</li><li><strong>Übersicht:</strong> Vorschauen sind in der Höhe begrenzt und in sich scrollbar; ein Layout offline zeigt, dass seine Blöcke auf der Website ebenfalls fehlen.</li><li><strong>Ohne Eingriff in den Core:</strong> Fragment, Extension Points und eine API-Funktion – hell und dunkel, ohne Inline-Styles.</li></ul>']],
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'So baut man es', 'intro' => '', 'meta' => '',
-                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<ul><li><strong>Abschnitt:</strong> In jedem Block unter „Abschnitt“ – Hintergrund, Abstand oben und unten, Sprungmarke.</li><li><strong>Spalten:</strong> Block „Layout (Spalten)“ einfügen, Raster wählen (½ + ½, ⅔ + ⅓, ⅓ + ⅔, ⅓ × 3, ¼ × 4, ¼ + ¾, ¾ + ¼), dann „+ Block in diese Spalte“. Breiten am Griff ziehen.</li><li><strong>Verhalten:</strong> Ausrichtung oben, Mitte, unten oder gestreckt; Abstand zwischen den Spalten; auf schmalen Bildschirmen untereinander – auf Wunsch schon auf Tablets und mit umgekehrter Reihenfolge.</li><li><strong>Raster in Blöcken:</strong> Bento, Kacheln, Karten und Kennzahlen ordnen ihre Einträge selbst an – ohne Layout-Block.</li><li><strong>Im Backend:</strong> Das Layout zeigt seine Blöcke nebeneinander in den Spalten oder als Baum; Kopieren, Ausschneiden und Einfügen gehen auch dort.</li></ul><p class="t-tip"><strong>Geplant:</strong> freie Container für Grid (benannte Bereiche), Flex-Reihen und Abschnitte mit mehreren Blöcken – nach demselben Prinzip wie die Spalten: echte Blöcke in Bereichen eines Containers.</p>']],
-                $cta,
-            ],
-        ],
-
-        // ------------------------------------------------------------------ Video (Video-Block, Hintergrundvideo, AddOn video_editor)
-        [
-            'slug' => 'video', 'title' => 'Video', 'menu' => true, 'parent' => 'fluid',
-            'blocks' => [
-                // kitten from Pixabay – not part of the kit: fluid:demo --media-dir=… (without the file an intro without video)
-                is_file(Path::media('kaetzchen.mp4'))
-                    ? ['type' => 'hero', 'data' => ['variant' => 'fullbleed', 'eyebrow' => 'fluid · Video',
-                        'title' => 'Videos, die *mitspielen*', 'text' => 'Hintergrundvideo, Player mit Untertiteln und Transkript, Fassungen für jeden Bildschirm – und ein Video-Editor im Medienpool, der schneidet, optimiert und Untertitel schreibt.',
-                        'button_label' => 'Zum Video-Editor', 'button_link' => '#video-editor', 'button2_label' => '', 'button2_link' => '',
-                        'points' => '', 'image' => null, 'video' => 'kaetzchen.mp4', 'overlay' => 'gradient']]
-                    : ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid · Video',
-                        'title' => 'Videos, die *mitspielen*', 'text' => 'Hintergrundvideo, Player mit Untertiteln und Transkript, Fassungen für jeden Bildschirm – und ein Video-Editor im Medienpool.']],
-                ...(is_file(Path::media('kaetzchen.mp4')) ? [
-                    ['type' => 'video', 'data' => ['variant' => 'text', 'eyebrow' => 'Block „Video & Audio“', 'title' => 'Ein Kätzchen, zwölf Sekunden',
-                        'intro' => '', 'video_url' => '', 'video_file' => 'kaetzchen.mp4', 'poster' => null, 'tracks' => [],
-                        'cc_on' => true, 'transcript' => true, 'ratio' => '16-9',
-                        'caption' => 'Video: Kätzchen beim Spielen, Pixabay (Inhaltslizenz). Untertitel als Beispiel.',
-                        'text' => '<p>Im Block ist nur die Datei gewählt. Den Rest bringt der Video-Editor mit:</p><ul><li><strong>Poster</strong> – im Medienpool auf das Bild genau gewählt</li><li><strong>Untertitel</strong> Deutsch und Englisch – die Sprache der Seite ist vorausgewählt</li><li><strong>Text zum Video</strong> darunter, aus den Untertiteln – für Suche und Barrierefreiheit</li><li><strong>Fassungen</strong> in 480p, 720p und 1080p sowie WebM – das Telefon lädt die kleine Datei, der große Bildschirm die scharfe</li></ul><p>Fehlt der Video-Editor, spielt der Block einfach das Original ab – mit Poster und Untertiteln, die im Block gewählt sind.</p>']],
-                ] : []),
-                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => [
-                    'variant' => 'icons', 'eyebrow' => 'Ohne Zusatz', 'title' => 'Was fluid mit Videos kann', 'intro' => 'Diese Blöcke gehören zu fluid – der Video-Editor ist eine Ergänzung, keine Voraussetzung.', 'size' => 'm',
-                    'items' => [
-                        ['icon' => 'youtube-logo', 'title' => 'YouTube und Vimeo', 'text' => 'Mit Zwei-Klick-Lösung: Der Player lädt erst nach Zustimmung, vorher nur ein Vorschaubild.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'film-slate', 'title' => 'Eigene Dateien', 'text' => 'MP4 oder WebM aus dem Medienpool – ohne Fremddienst, mit Poster und Seitenverhältnis.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'list-bullets', 'title' => 'Untertitel und Kapitel', 'text' => 'WebVTT-Spuren je Sprache; auf Wunsch gleich eingeschaltet.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'article', 'title' => 'Text zum Video', 'text' => 'Das Transkript aus den Untertiteln – aufklappbar unter dem Player.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'projector-screen', 'title' => 'Kino', 'text' => 'Variante „Kino“: randlos auf dunklem Grund, Titel darüber – wie der Trailer auf der Startseite.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'play-circle', 'title' => 'Hintergrundvideo', 'text' => 'Im Einstieg „Vollflächig“: stumm und in Schleife, mit Pause-Knopf; bei „Bewegung reduzieren“ bleibt das Standbild.', 'link_label' => '', 'link' => ''],
-                    ],
-                ]],
-                ['type' => 'video', 'tunes' => ['reveal' => 'fade'], 'data' => ['variant' => 'wide', 'eyebrow' => 'Block „Video & Audio“', 'title' => 'Eigenes Video mit Kapiteln und Untertiteln',
-                    'intro' => 'Datei, Untertitel und Kapitel aus dem Medienpool. Im Kit NativeCSS mit eigenem Player: Kapitel in der Zeitleiste, Untertitel im Menü, Tastatur und Vollbild.',
-                    'video_url' => '', 'video_file' => 'ncss-film.mp4', 'poster' => 'ncss-film-poster.jpg',
-                    'tracks' => [
-                        ['file' => 'ncss-film.de.vtt', 'lang' => 'de', 'kind' => 'subtitles', 'label' => ''],
-                        ['file' => 'ncss-film.en.vtt', 'lang' => 'en', 'kind' => 'subtitles', 'label' => ''],
-                        ['file' => 'ncss-film-kapitel.de.vtt', 'lang' => 'de', 'kind' => 'chapters', 'label' => ''],
-                    ],
-                    'cc_on' => false, 'transcript' => true, 'ratio' => '16-9',
-                    'caption' => 'Kurzfilm „Vier Stimmungen“ aus der Demo von NativeCSS (MIT).', 'text' => '']],
-                ['type' => 'video', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'audio', 'eyebrow' => 'Audio', 'title' => 'Podcast, Interview, Musik',
-                    'intro' => 'Zwei Audiodateien ergeben eine Playlist; die erste hat Kapitel.', 'poster' => 'ncss-gezeiten-cover.svg',
-                    'audio' => [
-                        ['file' => 'ncss-gezeiten.m4a', 'title' => 'Gezeiten', 'artist' => 'NativeCSS Ensemble', 'chapters' => 'ncss-gezeiten-kapitel.de.vtt'],
-                        ['file' => 'ncss-morgenrot.m4a', 'title' => 'Morgenrot', 'artist' => 'NativeCSS Ensemble', 'chapters' => null],
-                    ],
-                    'audio_transcript' => '<p>Instrumentalstücke ohne Sprache. „Gezeiten“: ruhige, wiegende Klangflächen in vier Teilen – Ebbe, Strömung, Flut, Stille. „Morgenrot“: langsam heller werdende Akkorde.</p>',
-                    'caption' => 'Musik aus der Demo von NativeCSS (MIT).']],
-                ['type' => 'video', 'data' => ['variant' => 'morph', 'eyebrow' => 'Video & Audio', 'title' => 'Video mit Morphing',
-                    'intro' => '', 'video_url' => '', 'video_file' => 'ncss-film.mp4', 'poster' => 'ncss-film-poster.jpg', 'tracks' => [], 'cc_on' => false, 'transcript' => false, 'ratio' => '16-9',
-                    'text' => '<p>Im Kit NativeCSS läuft das Video stumm in Schleife – mit Schalter zum Anhalten – und rückt beim Scrollen zur Seite. Bei „Bewegung reduzieren“ bleibt das Standbild neben dem Text.</p>',
-                    'caption' => '']],
-                ['type' => 'richtext', 'tunes' => ['anchor' => 'video-editor'], 'data' => ['variant' => 'standard', 'eyebrow' => 'AddOn video_editor', 'title' => 'Bearbeiten im Medienpool', 'intro' => '', 'meta' => '',
-                    'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p>Der <strong>Video-Editor</strong> (KLXM/video_editor) ist ein eigenes AddOn für REDAXO 6 – das Gegenstück zum Bild-Editor. Er hängt sich in die Detailansicht jedes Videos im Medienpool und arbeitet mit ffmpeg, als Aufträge im Hintergrund.</p><p>fluid braucht ihn nicht. Ist er installiert, nutzt fluid seine Poster, Fassungen und Untertitel – und im Medienfeld der Seitenleiste erscheint bei Videos „Video bearbeiten“.</p>']],
-                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Analyse', 'title' => 'Auf einen Blick: taugt das Video fürs Web?',
-                    'text' => '<p>Neben den Feldern des Mediums zeigt das Panel eine Vorschau, die wichtigsten Angaben und eine Note von 0 bis 100. Abzüge gibt es für Codecs, die Browser nicht abspielen, zu große Auflösung oder Datenrate und Videos, die erst nach dem vollständigen Laden starten – jeweils mit passender Vorlage zum Beheben.</p>',
-                    'list' => "Vorschau mit Springen (auch ohne Range-Support des Servers)\nAuflösung, Codec, Datenrate, Dauer\nEmpfehlungen mit einem Klick",
-                    'image' => 'fluid-video-panel.jpg', 'ratio' => '3:4', 'split' => 'media']],
-                ['type' => 'media_text', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'left', 'eyebrow' => 'Optimieren', 'title' => 'Mehrere Fassungen in einem Schritt',
-                    'text' => '<p>Web 1080p, 720p und 480p, WebM, Archiv, „Sofort abspielbar“, Ton entfernen, Lautstärke angleichen: ankreuzen, starten. Jede Vorlage wird ein eigener Auftrag, die Aufträge laufen nacheinander.</p><p>Das Ergebnis ist eine <strong>neue, verknüpfte Fassung</strong> – das Original bleibt. Nur wer das Recht dazu hat, darf stattdessen das Original ersetzen, und nur mit einer Vorlage.</p>',
-                    'list' => "Nie größer als das Original\nNeue Fassung oder Original ersetzen (eigenes Recht)\nWebsite wählt die Fassung je Bildschirmbreite",
-                    'image' => 'fluid-video-optimieren.jpg', 'ratio' => '3:4', 'split' => 'media']],
-                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Schneiden', 'title' => 'Zeitleiste mit Vorschaubildern',
-                    'text' => '<p>Abspielkopf setzen, teilen (S), Abschnitt anklicken und entfernen – oder an den Rändern ziehen. „Ergebnis abspielen“ überspringt die entfernten Teile.</p><p><strong>Genau</strong> schneidet bildgenau und kodiert neu. <strong>Schnell</strong> kopiert ohne Qualitätsverlust, kann aber nur an Schlüsselbildern beginnen – der Editor zeigt sie und markiert gelb, was dadurch mitkommt.</p>',
-                    'list' => "Tastatur: Leertaste, ← →, S, I/O, Entf, ⌘Z\nUntertitel werden mitgeschnitten\nErgebnis als neue Fassung",
-                    'image' => 'fluid-video-schneiden.jpg', 'ratio' => '3:2', 'split' => 'media']],
-                ['type' => 'media_text', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'left', 'eyebrow' => 'Untertitel', 'title' => 'Untertitel schreiben – mit Live-Vorschau',
-                    'text' => '<p>Untertitel, Untertitel für Gehörlose (mit Geräuschen) und Kapitel, je Sprache beliebig viele Spuren. Jede Änderung erscheint sofort im Video.</p><p>VTT- und SRT-Dateien lassen sich laden, auch in UTF-16 oder Windows-1252. Gespeichert wird gesäubertes WebVTT im Medienpool – ohne HTML, ohne Stilblöcke.</p>',
-                    'list' => "Eintrag am Abspielkopf (N)\nAnfang und Ende per Knopf setzen\nAlles um ein paar Sekunden verschieben",
-                    'image' => 'fluid-video-untertitel.jpg', 'ratio' => '3:2', 'split' => 'media']],
-                ['type' => 'gallery', 'data' => ['variant' => 'grid', 'eyebrow' => 'Und außerdem', 'title' => 'Poster, schneller Schnitt, Warteschlange', 'intro' => '',
-                    'images' => [
-                        ['image' => 'fluid-video-poster.jpg', 'caption' => 'Poster wählen: mit ±1 Bild auf die Stelle genau – ein neues ersetzt das alte überall'],
-                        ['image' => 'fluid-video-schnell.jpg', 'caption' => 'Schneller Schnitt: Schlüsselbilder auf der Zeitleiste, gelb was mitkommt'],
-                        ['image' => 'fluid-video-warteschlange.jpg', 'caption' => 'Medienliste: offene Aufträge oben und am Video, live aktualisiert'],
-                    ],
-                    'columns' => '3', 'ratio' => '3:2', 'captions' => true, 'lightbox' => true]],
-                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => [
-                    'variant' => 'icons', 'eyebrow' => 'Rechte und Betrieb', 'title' => 'Wer darf was – und wie läuft das?', 'intro' => '', 'size' => 'm',
-                    'items' => [
-                        ['icon' => 'eye', 'title' => 'Ansehen', 'text' => 'Vorschau, Analyse, Aufträge und Fassungen – für alle mit Zugriff auf die Medienkategorie.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'pencil-simple', 'title' => 'Bearbeiten', 'text' => 'Mit dem Recht video_editor[]: optimieren, schneiden, Poster und Untertitel.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'arrows-clockwise', 'title' => 'Original ersetzen', 'text' => 'Nur zusätzlich mit video_editor[replace] – Verwendungen bleiben erhalten.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'hourglass', 'title' => 'Warteschlange', 'text' => 'Immer nur ein Auftrag gleichzeitig, mit Fortschritt, Abbrechen und erneut Versuchen.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'terminal-window', 'title' => 'Konsole', 'text' => 'Fassungen, Poster und Untertitel auch per Befehl – etwa für viele Videos auf einmal.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'shield-check', 'title' => 'Sicher', 'text' => 'ffmpeg nur mit festen Vorlagen und Argumentlisten, keine Shell; keine Inline-Styles im Backend.', 'link_label' => '', 'link' => ''],
-                    ],
-                ]],
-                ['type' => 'code', 'data' => ['eyebrow' => 'Für Entwickler', 'title' => 'Videos im eigenen Template', 'intro' => 'Ein fertiges <video> mit Poster, Fassungen und Untertiteln – oder die Teile einzeln.', 'note' => 'Die Fassungen erscheinen als <source> mit Media-Query: 480p bis 640 px Breite, 720p bis 1280 px, darüber WebM und 1080p.',
-                    'items' => [
-                        $c('veHtml', 'Template (PHP)', 'php'),
-                        $c('veConsole', 'Terminal', 'bash'),
-                    ]]],
-                $cta,
-            ],
-        ],
-
-        // ------------------------------------------------------------------ Search (not in the menu – magnifier in the header)
-        [
-            'slug' => 'suche', 'title' => 'Suche', 'menu' => false,
-            'blocks' => [
-                ['type' => 'search', 'data' => ['eyebrow' => '', 'title' => 'Suche', 'intro' => 'Durchsucht alle veröffentlichten Seiten – auch mit Tippfehlern.', 'placeholder' => '', 'limit' => 20, 'empty_text' => '']],
-            ],
-        ],
-
-        // ------------------------------------------------------------------ Daten (YForm)
-        [
-            'slug' => 'daten', 'title' => 'Daten', 'menu' => true, 'requires' => 'yform',
-            'blocks' => [
-                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid + YForm',
-                    'title' => 'Daten und Formulare aus *YForm*', 'text' => 'Zwei Blöcke verbinden fluid mit den Tabellen von YForm: eine Datenliste mit Detailansicht und ein Formular, das Einträge speichert. Felder und Prüfungen kommen aus dem Table Manager.']],
-                ['type' => 'datalist', 'data' => ['variant' => 'cards', 'eyebrow' => 'Datenliste', 'title' => 'Termine', 'intro' => 'Beispieldaten aus der YForm-Tabelle rex_yf_termin – nur Einträge mit „Online“, nach Datum sortiert. Das Suchfeld nutzt den Suchfilter von YForm: Work* beginnt mit, !Workshop schließt aus.',
-                    'table' => 'rex_yf_termin', 'title_field' => 'rex_yf_termin.title', 'image_field' => 'rex_yf_termin.image', 'text_field' => 'rex_yf_termin.text', 'meta_field' => 'rex_yf_termin.date',
-                    'filter_field' => 'rex_yf_termin.online', 'filter_value' => '1', 'sort_field' => 'rex_yf_termin.date', 'sort_dir' => 'asc', 'limit' => 0, 'size' => 'm', 'detail' => true, 'visitor_search' => true, 'empty_text' => '']],
-                ['type' => 'form', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'split', 'eyebrow' => 'Formular', 'title' => 'Schreiben Sie uns',
-                    'intro' => 'Das Formular ist eine Klasse im Projekt (#[AsForm]): Felder, Prüfungen und Aktionen – speichern, Mail, Bestätigung – legt YForm fest. Einträge landen in „Anfragen“.',
-                    'form' => 'anfrage',
-                    'note' => 'Ihre Angaben verwenden wir nur zur Beantwortung.']],
-            ],
-        ],
-
-        // ------------------------------------------------------------------ Press: news items from YForm (data list, paging, detail pages)
-        [
-            'slug' => 'presse', 'title' => 'Presse', 'menu' => true, 'requires' => 'yform',
-            'blocks' => [
-                ['type' => 'datalist', 'data' => ['variant' => 'list', 'eyebrow' => '', 'title' => '', 'intro' => '',
-                    'table' => 'rex_yf_news', 'title_field' => 'rex_yf_news.title', 'image_field' => 'rex_yf_news.image', 'text_field' => 'rex_yf_news.teaser', 'meta_field' => 'rex_yf_news.date',
-                    'filter_field' => 'rex_yf_news.online', 'filter_value' => '1', 'sort_field' => 'rex_yf_news.date', 'sort_dir' => 'desc', 'limit' => 3, 'pager' => true, 'size' => 'm', 'detail' => true, 'empty_text' => '']],
-            ],
-        ],
-
-        // ------------------------------------------------------------------ Projects: case studies made of blocks in the YForm record (field „Fluid-Blöcke“)
-        [
-            'slug' => 'projekte', 'title' => 'Projekte', 'menu' => true, 'requires' => 'yform',
-            'blocks' => [
-                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'Referenzen',
-                    'title' => 'Projekte, die *für sich sprechen*', 'text' => 'Jedes Projekt ist ein YForm-Eintrag – die Fallstudie darin besteht aus Blöcken und lässt sich direkt auf der Website gestalten.']],
-                ['type' => 'datalist', 'data' => ['variant' => 'cards', 'eyebrow' => '', 'title' => '', 'intro' => '',
-                    'table' => 'rex_yf_project', 'title_field' => 'rex_yf_project.title', 'image_field' => 'rex_yf_project.image', 'text_field' => 'rex_yf_project.teaser', 'meta_field' => 'rex_yf_project.client',
-                    'filter_field' => 'rex_yf_project.online', 'filter_value' => '1', 'sort_field' => 'rex_yf_project.year', 'sort_dir' => 'desc', 'limit' => 0, 'size' => 'm', 'detail' => true, 'empty_text' => '']],
-            ],
-        ],
-
-        // ------------------------------------------------------------------ Registration: own form with three steps (BuiltForm, YForm)
-        [
-            'slug' => 'anmeldung', 'title' => 'Anmeldung', 'menu' => false, 'requires' => 'yform',
-            'blocks' => [
-                ['type' => 'form', 'data' => ['variant' => 'split', 'eyebrow' => 'Formulare', 'title' => 'Zum Workshop anmelden',
-                    'intro' => 'Ein Formular, auf der Website zusammengestellt: drei Schritte, Prüfregeln und Datei-Upload von YForm, gespeichert in „Formular-Eingänge“, per E-Mail an das Team und mit Bestätigung an Sie.',
-                    'form' => '', 'mode' => 'save_mail', 'mail_to' => 'team@example.test', 'mail_subject' => 'Anmeldung von {name}',
-                    'confirm' => true, 'confirm_copy' => true, 'confirm_subject' => 'Ihre Anmeldung ist angekommen', 'confirm_text' => 'Hallo {name}, danke für Ihre Anmeldung zum Workshop „{workshop}“.',
-                    'submit' => 'Verbindlich anmelden', 'form_name' => 'Workshop-Anmeldung', 'success' => 'Danke! Ihre Anmeldung ist angekommen – die Bestätigung kommt per E-Mail.',
-                    'first_step' => 'Kontakt', 'note' => 'Beispiel – Ihre Angaben dienen nur der Anmeldung.',
-                    'fields' => [
-                        ['type' => 'text', 'label' => 'Name', 'required' => true, 'name' => 'name'],
-                        ['type' => 'email', 'label' => 'E-Mail', 'required' => true],
-                        ['type' => 'tel', 'label' => 'Telefon', 'help' => 'Für Rückfragen, optional'],
-                        ['type' => 'step', 'label' => 'Teilnahme'],
-                        ['type' => 'radio', 'label' => 'Workshop', 'name' => 'workshop', 'required' => true, 'options' => "Eigene Blöcke bauen\nVon REDAXO 5 nach 6\nBearbeiten auf der Website"],
-                        ['type' => 'checkboxes', 'label' => 'Interessen', 'options' => "Design\nYForm\nMehrsprachigkeit"],
-                        ['type' => 'date', 'label' => 'Wunschtermin', 'min' => 'today', 'max' => '+1 year', 'help' => 'Ab heute, höchstens ein Jahr im Voraus'],
-                        ['type' => 'step', 'label' => 'Abschluss'],
-                        ['type' => 'textarea', 'label' => 'Ihre Frage vorab', 'max' => '1000'],
-                        ['type' => 'file', 'label' => 'Unterlagen (optional)', 'help' => 'PDF oder Bild, höchstens 2 MB – geht als Anhang an das Team', 'file_types' => 'pdf, jpg, png', 'max_size' => '2M'],
-                        ['type' => 'checkbox', 'label' => 'Ich bin mit der Verarbeitung meiner Angaben zur Anmeldung einverstanden.', 'name' => 'datenschutz', 'required' => true],
-                    ]]],
-            ],
-        ],
-
         // ------------------------------------------------------------------ Blog: menu page with „Blog / News“, posts = pages inside it
         [
-            'slug' => 'neuigkeiten', 'title' => 'Neuigkeiten', 'menu' => true, 'blog' => true,
+            'slug' => 'neuigkeiten', 'title' => 'News', 'renamed_from' => ['Neuigkeiten'], 'menu' => true, 'blog' => true,
             'blocks' => [
                 ['type' => 'posts', 'data' => ['variant' => 'featured', 'eyebrow' => '', 'title' => '', 'intro' => '', 'blog' => '', 'limit' => 6, 'pager' => true, 'tags' => true, 'size' => 'm', 'more' => '', 'empty_text' => '']],
+            ],
+        ],
+
+        // ------------------------------------------------------------------ Post: NativeCSS
+        [
+            'slug' => 'nativecss', 'title' => 'NativeCSS: CSS, das der Browser schon kann', 'parent' => 'neuigkeiten',
+            'post' => ['date' => '2026-11-28', 'author' => 'KLXM Crossmedia', 'tags' => 'NativeCSS, CSS, Kits', 'excerpt' => 'Das Designsystem hinter dem Kit von fluid plus: modernes CSS ohne Build-Schritt, barrierefrei von Grund auf – und mit Storytelling, das ohne JavaScript-Bibliothek auskommt.'],
+            'blocks' => [
+                ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Diese Website sieht so aus, wie sie aussieht, weil der Browser heute fast alles selbst kann. NativeCSS nutzt genau das.</p><h2>Was NativeCSS ist</h2><p>NativeCSS ist ein Designsystem aus reinem, modernem CSS. Kein Sass, kein Bundler, kein Build-Schritt: <code>@import</code> und Cascade Layers regeln die Reihenfolge, ein einziges Token-System liefert alle Werte. Schriften und Abstände sind fließend, Komponenten reagieren mit Container Queries auf ihren Platz statt auf die Bildschirmbreite, und hell und dunkel kommen mit <code>light-dark()</code>. Barrierefreiheit ist in jedem Baustein eingebaut, nicht nachgerüstet. NativeCSS steht unter MIT-Lizenz auf <a href="https://github.com/skerbis/nativecss">GitHub</a>.</p><h2>Warum fluid es nutzt</h2><p>Das Kit „NativeCSS“ in fluid plus baut Seitenrahmen und Elemente mit NativeCSS. Geladen wird nur, was eine Seite braucht: Ein Laufband bringt sein CSS mit, eine Seite ohne Laufband nicht. Die Farben, Schriften und Formen aus dem Style-Editor von fluid werden zu Tokens von NativeCSS – ein Wechsel der Design-Vorlage färbt alles um.</p>']],
+                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => 'Auf dieser Website', 'title' => 'Storytelling aus CSS.', 'intro' => 'Scroll-getriebene Effekte mit animation-timeline – ohne JavaScript-Bibliothek. Bei „Bewegung reduzieren“ steht alles still und bleibt lesbar.', 'size' => 'm', 'items' => [['icon' => 'squares-four', 'title' => 'Gestapelte Karten', 'text' => 'Karten gleiten beim Scrollen übereinander – auf der Startseite „Was fluid allein kann“.', 'link_label' => '', 'link' => ''], ['icon' => 'arrows-clockwise', 'title' => 'Querlauf', 'text' => 'Eine Reihe läuft beim Scrollen seitwärts durch.', 'link_label' => '', 'link' => ''], ['icon' => 'article', 'title' => 'Aufdecken', 'text' => 'Ein Satz erscheint Wort für Wort.', 'link_label' => '', 'link' => ''], ['icon' => 'sparkle', 'title' => 'Fließender Hintergrund', 'text' => 'Weiche, treibende Farbfelder hinter einem Abschnitt – nur mit transform.', 'link_label' => '', 'link' => ''], ['icon' => 'list-bullets', 'title' => 'Laufband, Zähler, Zeitleiste', 'text' => 'Laufendes Band, hochzählende Zahlen und der Fahrplan.', 'link_label' => '', 'link' => ''], ['icon' => 'eye', 'title' => 'Scrollytelling', 'text' => 'Ein Bild bleibt stehen, der Text daneben erzählt weiter.', 'link_label' => '', 'link' => '']]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Eine Familie</h2><p>Der Schriftzug von fluid folgt dem von NativeCSS: Schreibschrift für den Namen, bei fluid plus dazu „plus“ fett. fluid in Orange, fluid plus im Blau von NativeCSS.</p>']],
+                $cta,
             ],
         ],
 
@@ -2029,22 +2057,22 @@ vollständig: Module, Templates, Schema'],
             ],
         ],
 
+        // ------------------------------------------------------------------ Post: how news works
         [
-            'slug' => 'blog-mit-fluid', 'title' => 'So funktioniert der Blog', 'parent' => 'neuigkeiten',
-            'post' => ['date' => '2026-10-05', 'author' => 'Redaktion', 'tags' => 'Anleitung', 'excerpt' => 'Eine Menüseite wird zum Blog, ihre Seiten zu Beiträgen – mit Datum, Autor und Schlagworten.'],
+            'slug' => 'blog-mit-fluid', 'title' => 'So funktionieren News', 'parent' => 'neuigkeiten', 'renamed_from' => ['So funktioniert der Blog'],
+            'post' => ['date' => '2026-10-05', 'author' => 'Redaktion', 'tags' => 'Anleitung', 'excerpt' => 'Eine Menüseite wird zum News-Bereich, ihre Seiten zu Beiträgen – mit Datum, Autor und Schlagworten.'],
             'blocks' => [
-                ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal',
-                    'text' => '<h2>In drei Schritten</h2><ol><li>Bei einer Menüseite in den Seiteneinstellungen „Blog / News“ anhaken.</li><li>Dort den Block „Beiträge“ einfügen.</li><li>„+ Neuer Beitrag“ – Titel eingeben, schreiben, veröffentlichen.</li></ol><p>Datum, Autor und Schlagworte stehen in den Seiteneinstellungen des Beitrags. Teaserbild und Kurztext sind das Bild für soziale Netzwerke und die Beschreibung für Suchmaschinen.</p>']],
+                ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>In drei Schritten</h2><ol><li>Bei einer Menüseite in den Seiteneinstellungen „News-Bereich“ anhaken.</li><li>Dort das Element „Beiträge“ einfügen.</li><li>„+ Neuer Beitrag“ – Titel eingeben, schreiben, veröffentlichen.</li></ol><p>Datum, Autor und Schlagworte stehen in den Seiteneinstellungen des Beitrags, im Backend beim Artikel. Neue Beiträge bekommen das heutige Datum und Ihren Namen. Sortiert wird nach Datum, neueste zuerst – im Backend genauso wie auf der Website. Teaserbild und Kurztext sind das Bild für soziale Netzwerke und die Beschreibung für Suchmaschinen.</p>']],
             ],
         ],
 
+        // ------------------------------------------------------------------ Search (not in the menu – magnifier in the header)
         [
-            'slug' => 'sommerfest', 'title' => 'Rückblick: Sommerfest', 'parent' => 'neuigkeiten',
-            'post' => ['date' => '2026-07-04', 'author' => 'Redaktion', 'tags' => 'Veranstaltung', 'excerpt' => 'Grill, Musik und viele Gäste – ein Beispielbeitrag mit Schlagwort „Veranstaltung“.'],
+            'slug' => 'suche', 'title' => 'Suche', 'menu' => false,
             'blocks' => [
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal',
-                    'text' => '<p>Ein Beispielbeitrag, damit Übersicht, Schlagworte und „Älterer/Neuerer Beitrag“ etwas zu zeigen haben.</p>']],
+                ['type' => 'search', 'data' => ['eyebrow' => '', 'title' => 'Suche', 'intro' => 'Durchsucht alle veröffentlichten Seiten – auch mit Tippfehlern.', 'placeholder' => '', 'limit' => 20, 'empty_text' => '']],
             ],
         ],
+
     ],
 ];
