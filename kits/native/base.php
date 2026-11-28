@@ -47,13 +47,10 @@ return [
         'css/b-logos.css' => ['logos'],
         'css/b-stats.css' => ['stats'],
         'css/b-chart.css' => ['chart'],
-        'css/b-media.css' => ['gallery', 'slider'],
-        'js/media.js' => ['gallery', 'slider'],
         'css/b-quote.css' => ['quote'],
         'css/b-steps.css' => ['steps'],
         'css/b-pricing.css' => ['pricing'],
         'css/b-faq.css' => ['faq'],
-        'css/b-tabs.css' => ['tabs'],
         'css/b-scrolly.css' => ['scrolly'],
         'css/b-contact.css' => ['contact', 'map'],
         'css/pages.css' => ['contact'],
@@ -61,21 +58,17 @@ return [
         'css/b-video.css' => ['video'],
         'js/embed.js' => ['video'],
         'js/compare.js' => ['hero:compare', 'compare'],
-        'css/b-downloads.css' => ['downloads'],
         'css/dataform.css' => ['contact', 'form'],
         'css/b-form.css' => ['form', 'contact'],
         'js/formsteps.js' => ['form'],
         'css/data.css' => ['datalist', 'posts', 'glossary'],
         'css/b-posts.css' => ['posts', '@post', 'datalist'],
-        'js/tabs.js' => ['tabs'],
-        'css/b-code.css' => ['code'],
         // Tables (scroll shadows, „Spalten sortierbar“) and „Filter nach Kategorie“ – their scripts from NativeCSS
         // (FluidTemplate.view.php, Kit::used('@tablesort' | '@filter'))
         'css/tables.css' => ['@table', '@tablesort'],
         'css/filter.css' => ['@filter'],
         'css/glossary.css' => ['@glossary', 'glossary'], 'js/glossary.js' => ['@glossary', 'glossary'],   // glossary (block and terms in the text)
         'css/knowledge.css' => ['@knowledge', 'datalist:toc'], 'js/knowledge.js' => ['@knowledge'],        // knowledge base
-        'js/code.js' => ['code'],
         'js/reel.js' => ['quote', 'cards'],
         'js/scrolly.js' => ['scrolly'],
         // Interactive image (Klxm\Fluid\Hotspots): buttons, popup, list

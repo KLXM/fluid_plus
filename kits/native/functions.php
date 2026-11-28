@@ -977,8 +977,8 @@ function fluid_nav_sheet(array $menu): string
 }
 
 /**
- * Image gallery and slider (kit blocks gallery/slider, from KLXM Studio – Core\MediaBlocks): link to the large version for
- * the lightbox (an ordinary link without JavaScript), class for „Zeilen“ (aspect ratio × 10) and dialog/script.
+ * Image gallery (kit block gallery, from KLXM Studio – Core\MediaBlocks): link to the large version for the lightbox of
+ * NativeCSS (an ordinary link without JavaScript) and class for „Zeilen“ (aspect ratio × 10).
  */
 function fluid_lightbox_link(string $file, string $caption): string
 {
@@ -1001,23 +1001,4 @@ function fluid_aspect_class(string $file): string
     $h = (int) ($m?->height ?? 0);
 
     return 'ar-' . ($w && $h ? max(5, min(24, (int) round($w / $h * 10))) : 13);
-}
-
-/**
- * Lightbox dialog once per page (js/media.js fills it) – not in edit mode.
- */
-function fluid_lightbox(): string
-{
-    static $done = false;
-    if ($done || is_editing()) {
-        return '';
-    }
-    $done = true;
-    $svg = static fn (string $p) => '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2"><path d="' . $p . '"/></svg>';
-
-    return '<dialog class="cms-lb" aria-label="' . e(lt('Bildansicht')) . '" data-count="' . e(lt('Bild {n} von {total}')) . '">'
-        . '<button type="button" class="cms-lb__btn cms-lb__close" aria-label="' . e(lt('Schließen')) . '">' . $svg('M6 6l12 12M18 6 6 18') . '</button>'
-        . '<figure class="cms-lb__fig"><img class="cms-lb__img" alt="" sizes="100vw"><figcaption class="cms-lb__cap" aria-live="polite"><span></span><span class="cms-lb__count"></span></figcaption></figure>'
-        . '<button type="button" class="cms-lb__btn cms-lb__prev" data-d="-1" aria-label="' . e(lt('Vorheriges Bild')) . '">' . $svg('M15 5l-7 7 7 7') . '</button>'
-        . '<button type="button" class="cms-lb__btn cms-lb__next" data-d="1" aria-label="' . e(lt('Nächstes Bild')) . '">' . $svg('M9 5l7 7-7 7') . '</button></dialog>';
 }

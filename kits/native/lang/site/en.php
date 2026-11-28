@@ -466,4 +466,8 @@ return [
     'Kapitel blättern' => 'Chapter navigation',
     'Navigation' => 'Navigation',
     'Bild bleibt vom vorigen Abschnitt' => 'Image stays from the previous section',
+    'Herunterladen' => 'Download',
+    'Reiter' => 'Tabs',
+    'Folie wählen' => 'Choose slide',
+    'Folie {n} von {total}' => 'Slide {n} of {total}',
 ];

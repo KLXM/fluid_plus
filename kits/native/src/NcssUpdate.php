@@ -65,18 +65,23 @@ final class NcssUpdate
         'components/dropdown.css',       // Language switch in the header from three languages on (@dropdown)
         'components/scroll-horizontal.css', // Cards „Querlauf“ (@scroll)
         'components/text-reveal.css',    // Quote „Aufdecken“ (@reveal)
+        'components/tabs.css',           // Tabs (<ncss-tabs>)
+        'components/lightbox.css',       // Gallery and slider with lightbox (data-ncss-lightbox)
     ];
+
+    /** Syntax highlighting of the code block (components/code-block.css, js/code-block.js): Prism from vendor/prismjs of NativeCSS */
+    public const string PRISM = 'vendor/prismjs';
 
     /** NativeCSS components fluid doesn't use (yet) – not in the manifest, the files are still available */
     public const array UNUSED = [
         'components/livesearch.css', 'components/scroll-video.css', 'components/scroll-frames.css',
         'components/video-text.css', 'components/video-float.css', 'components/video-card.css', 'components/theme-toggle.css',
-        'components/lightbox.css', 'components/subnav.css', 'components/spotlight.css', 'components/expand-panels.css',
+        'components/subnav.css', 'components/spotlight.css', 'components/expand-panels.css',
         'components/command-palette.css', 'components/hovercard.css', 'components/notification.css', 'components/aurora.css',
         'components/backdrop.css', 'components/curtain.css',
         'components/reveal-pin.css',
         // in the manifest since 1.1.0, no block in fluid (yet)
-        'components/tabs.css', 'components/tooltip.css', 'components/pagination.css', 'components/alert.css', 'components/avatar.css',
+        'components/tooltip.css', 'components/pagination.css', 'components/alert.css', 'components/avatar.css',
         'components/tag.css', 'components/stat.css', 'components/empty-state.css', 'components/spinner.css', 'components/kbd.css',
         'components/floating-label.css', 'components/segmented.css', 'components/rating.css', 'components/dropzone.css',
         'components/countdown.css', 'components/back-to-top.css', 'components/app-shell.css',
@@ -129,7 +134,7 @@ final class NcssUpdate
             }
             $tmp = $this->tmpDir();
             $tar = $tmp . '/dist.tar';
-            self::run(['git', '-C', $root, 'archive', '--format=tar', '-o', $tar, $ref, 'dist', 'LICENSE', 'package.json']);
+            self::run(['git', '-C', $root, 'archive', '--format=tar', '-o', $tar, $ref, 'dist', 'LICENSE', 'package.json', self::PRISM]);
             self::run(['tar', '-xf', $tar, '-C', $tmp]);
             $this->info = ['version' => self::packageVersion($tmp) ?? self::gitOut($root, ['describe', '--tags', '--always', $ref]), 'commit' => self::gitOut($root, ['rev-parse', '--short', $ref]),
                 'date' => self::gitOut($root, ['log', '-1', '--format=%cs', $ref]), 'source' => $root . ' @ ' . $ref, 'dirty' => false];
@@ -281,6 +286,13 @@ final class NcssUpdate
         $this->dist = $dist;
         $this->license = is_file($license) ? $license : '';
         $this->files = array_filter(self::list($dist), static fn (string $rel) => 1 === preg_match(self::DIRS, $rel), ARRAY_FILTER_USE_KEY);
+        // Prism (MIT) lives next to dist/ in NativeCSS – copied to ncss/vendor/prismjs/
+        $prism = dirname($dist) . '/' . self::PRISM;
+        foreach (is_dir($prism) ? self::list($prism) : [] as $rel => $src) {
+            if (1 === preg_match('~^(prism-[a-z-]+\.min\.js|VERSION)$~', $rel)) {
+                $this->files[self::PRISM . '/' . $rel] = $src;
+            }
+        }
         foreach ([...self::ON_DEMAND] as $rel) {
             if (!isset($this->files[$rel])) {
                 throw new RuntimeException('NativeCSS ohne ' . $rel . ' – fluid lädt die Datei bei Bedarf. Bitte NcssUpdate::ON_DEMAND und kit.php anpassen.');

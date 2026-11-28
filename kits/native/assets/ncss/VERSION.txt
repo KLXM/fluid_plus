@@ -1,2 +1,4 @@
-NativeCSS 1.4.0 (2026-11-21) – https://github.com/skerbis/nativecss
-Übernommen mit fluid:kit:ncss-update am 2026-11-21 aus https://github.com/skerbis/nativecss (v1.4.0)
+NativeCSS 1.4.0 8f505ebf (2026-11-28) – https://github.com/skerbis/nativecss
+Übernommen mit fluid:kit:ncss-update am 2026-11-28 aus skerbis/nativecss, Branch feat/slideshow-fade-loop-justified (8f505ebf)
+Stand: main mit #14 (Nav) und PR #15 (Slideshow fade/loop/arrows/dots, .ncss-justified), noch nicht gemergt.
+Lokal geändert: js/video-player.js (iOS: playable-Check statt networkState === 3) – noch nicht upstream; beim nächsten Update erhalten.

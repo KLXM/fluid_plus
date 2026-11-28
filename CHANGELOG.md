@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.9 – 2026-11-28
+
+- **Reiter, Slider, Galerie, Code und Downloads bauen auf NativeCSS auf.** Reiter mit `<ncss-tabs>`, Slider mit `<ncss-slideshow>` (Überblenden, endlos, nur Pfeile oder nur Punkte, automatisch mit Pause-Knopf), Galerie mit `.ncss-grid`, `.ncss-masonry` und `.ncss-justified` und der Lightbox von NativeCSS, Code mit dem Code-Block von NativeCSS (Kopierknopf, Hervorhebung mit Prism für HTML, CSS, JavaScript und Terminal), Downloads mit der Dateiliste von NativeCSS. Die alten Dateien des Kits fluid (`b-media.css`, `media.css`, `media.js`, `b-tabs.css`, `tabs.js`, `b-code.css`, `code.js`, `b-downloads.css`) und `fluid_lightbox()` sind entfernt.
+- **NativeCSS aktualisiert:** main mit skerbis/nativecss#14 (Navigation) und skerbis/nativecss#15 (Slideshow: `--fade`, `loop`, `--arrows`, `--dots`; Layout `.ncss-justified`). Dazu Prism aus `vendor/prismjs` von NativeCSS; `NcssUpdate` kopiert es mit. Der iOS-Fix im Videoplayer bleibt lokal erhalten.
+
 ## 1.0.0-beta.8 – 2026-11-28
 
 - **Das Kit „fluid“ ist in NativeCSS aufgegangen.** Ein Kit: NativeCSS (Schlüssel `native`). Elemente, Ansichten (`views/`, frühere Varianten in `views/base/`), Grund-CSS (`css/site.css` als Layer „fluid“), Style-Editor (`design.php`), Funktionen, Symbole und Demo-Inhalte liegen in `kits/native/`. Websites mit „fluid“ nutzen beim ersten Start NativeCSS und behalten ihre Design-Werte. **Bricht:** Namensraum `Klxm\FluidPlus\Kit\Fluid` → `Klxm\FluidPlus\Kit\Native` (z. B. `FluidBlock`); der Template-Schlüssel `fluid` bleibt.

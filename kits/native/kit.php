@@ -176,5 +176,15 @@ return Kit::merge($parent, [
         'css/b-media-text.css' => ['media_text:split', 'media_text:overlap'],
         'css/b-cta.css' => ['cta:split', 'cta:big'],
         'css/b-faq.css' => [],
+        // Round 3 (elements on NativeCSS): tabs, code, downloads, gallery, slider
+        'css/ncss-tabs.css' => ['tabs'], 'css/nv-tabs.css' => ['tabs'], 'ncss/js/tabs.js' => ['tabs'],
+        // code-block.css is in the base; Prism (HTML, CSS, JavaScript, terminal) with manual start, then copy button
+        'css/nv-code.css' => ['code'],
+        'js/prism-manual.js' => ['code'], 'ncss/vendor/prismjs/prism-core.min.js' => ['code'], 'ncss/vendor/prismjs/prism-markup.min.js' => ['code'],
+        'ncss/vendor/prismjs/prism-css.min.js' => ['code'], 'ncss/vendor/prismjs/prism-clike.min.js' => ['code'],
+        'ncss/vendor/prismjs/prism-javascript.min.js' => ['code'], 'ncss/vendor/prismjs/prism-bash.min.js' => ['code'], 'ncss/js/code-block.js' => ['code'],
+        'css/nv-downloads.css' => ['downloads'],
+        'css/nv-gallery.css' => ['gallery'], 'css/ncss-lightbox.css' => ['gallery'], 'ncss/js/lightbox.js' => ['gallery'],
+        'css/nv-slider.css' => ['slider'], 'ncss/js/slideshow.js' => ['slider'],
     ],
 ]);

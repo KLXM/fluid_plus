@@ -1,0 +1,2 @@
+/* Downloads (views/downloads.php): two actions („Ansehen“, „Herunterladen“) next to each other in the list of NativeCSS. */
+.nv-downloads-actions{display:flex;flex-wrap:wrap;gap:var(--ncss-space-2xs);justify-content:flex-end}

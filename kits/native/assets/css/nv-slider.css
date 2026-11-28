@@ -1,0 +1,32 @@
+/* Slider (views/slider.php) on <ncss-slideshow> of NativeCSS: height, text on the slide, full width. Controls,
+   crossfading, loop and autoplay come from NativeCSS. */
+.nv-slider{container-type:inline-size;--ncss-slideshow-fade-duration:.7s}
+.nv-slider>.ncss-slideshow-track{gap:0;border-radius:var(--ncss-radius-lg)}
+.nv-slider--bleed>.ncss-slideshow-track{border-radius:0}
+.nv-slide{position:relative;display:flex;flex-direction:column;overflow:hidden;aspect-ratio:16/9;scroll-snap-stop:always;background:var(--ncss-color-text);color:#fff}
+.nv-slider--h-21-9 .nv-slide{aspect-ratio:21/9}.nv-slider--h-3-2 .nv-slide{aspect-ratio:3/2}.nv-slider--h-4-3 .nv-slide{aspect-ratio:4/3}
+.nv-slider--h-screen .nv-slide{aspect-ratio:auto;block-size:100vh;block-size:100svh}
+.nv-slide__media{position:absolute;inset:0}
+.nv-slide__media picture{display:block;inline-size:100%;block-size:100%}
+.nv-slide__media img{display:block;inline-size:100%;block-size:100%;max-inline-size:none;object-fit:cover}
+.nv-slide::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.nv-slide--ov-dark::before{background:linear-gradient(0deg,rgb(0 0 0/.72),rgb(0 0 0/.25) 55%,rgb(0 0 0/.04))}
+.nv-slide--ov-dark.nv-slide--top-left::before{background:linear-gradient(180deg,rgb(0 0 0/.72),rgb(0 0 0/.25) 55%,transparent)}
+.nv-slide--ov-dark:is(.nv-slide--center,.nv-slide--center-left)::before{background:rgb(0 0 0/.5)}
+.nv-slide--ov-light{color:var(--ncss-color-text)}
+.nv-slide--ov-light::before{background:color-mix(in srgb,var(--ncss-color-bg) 84%,transparent)}
+.nv-slide--ov-none .nv-slide__box{text-shadow:0 1px 3px rgb(0 0 0/.6),0 0 24px rgb(0 0 0/.4)}
+.nv-slide__body{position:relative;z-index:2;inline-size:100%;margin-block-start:auto;padding:clamp(1.25rem,5cqi,3.5rem)}
+.nv-slider--bleed .nv-slide__body{padding-block:clamp(2.5rem,8cqi,6rem)}
+.nv-slide--top-left .nv-slide__body{margin-block-start:0}
+:is(.nv-slide--center,.nv-slide--center-left) .nv-slide__body{margin-block:auto}
+:is(.nv-slide--center,.nv-slide--bottom-center){text-align:center}
+:is(.nv-slide--center,.nv-slide--bottom-center) .nv-slide__box{margin-inline:auto}
+.nv-slide__box{max-inline-size:38rem}
+.nv-slide--ov-box .nv-slide__box{padding:clamp(1.25rem,3cqi,2.25rem);border-radius:var(--ncss-radius-lg);background:var(--ncss-color-bg);color:var(--ncss-color-text);box-shadow:var(--ncss-shadow-lg)}
+.nv-slide__eyebrow{margin:0 0 .6rem;font-size:var(--ncss-font-size-sm);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.nv-slide__title{margin:0;color:inherit;font-size:max(var(--ncss-font-size-xl),min(calc(var(--ncss-font-size-2xl) * 1.6),6cqi));line-height:1.06;text-wrap:balance}
+.nv-slide__text{margin:.9rem 0 0;font-size:var(--ncss-font-size-lg);line-height:1.5}
+:is(.nv-slide--center,.nv-slide--bottom-center) .nv-slide__text{margin-inline:auto;max-inline-size:32rem}
+.nv-slide__cta{margin:1.5rem 0 0}
+@container (max-width:40rem){.nv-slider--h-21-9 .nv-slide{aspect-ratio:16/9}.nv-slide:has(.nv-slide__body){aspect-ratio:auto;min-block-size:min(78svh,28rem)}.nv-slider--h-screen .nv-slide{min-block-size:0}}

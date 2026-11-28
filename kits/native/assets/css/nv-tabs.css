@@ -1,0 +1,6 @@
+/* Tabs (views/tabs.php) on <ncss-tabs> of NativeCSS – only the panel with image and the edit mode. */
+.nv-tabs__panel--media{display:grid;gap:var(--ncss-space-lg);align-items:start}
+@container (min-width:48rem){.nv-tabs__panel--media{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.nv-tabs__media{border-radius:var(--ncss-radius-lg);overflow:hidden}
+.nv-tabs__media img{display:block;inline-size:100%;block-size:auto}
+.nv-tabs--edit .ncss-tabs-panel+.ncss-tabs-panel{margin-block-start:var(--ncss-space-xl);padding-block-start:var(--ncss-space-lg);border-block-start:var(--ncss-border-width) solid var(--ncss-color-border)}

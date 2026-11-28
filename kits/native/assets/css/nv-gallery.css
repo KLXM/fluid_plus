@@ -1,0 +1,18 @@
+/* Gallery (views/gallery.php) on .ncss-grid / .ncss-masonry / .ncss-justified, lightbox of NativeCSS. Column width per
+   „Spalten“, ratio classes r-* (grid) and ar-* (justified → --ncss-ar; no style attribute because of the CSP). */
+.nv-gallery{--ncss-grid-min:16rem;--ncss-masonry-column-min:16rem;--ncss-justified-row:clamp(8rem,3rem + 16vw,16rem)}
+.nv-gallery.cols-2{--ncss-grid-min:24rem;--ncss-masonry-column-min:24rem;--ncss-justified-row:clamp(10rem,4rem + 20vw,21rem)}
+.nv-gallery.cols-4{--ncss-grid-min:12rem;--ncss-masonry-column-min:12rem;--ncss-justified-row:clamp(7rem,3rem + 11vw,12.5rem)}
+.nv-gallery.cols-5{--ncss-grid-min:9.5rem;--ncss-masonry-column-min:9.5rem;--ncss-justified-row:clamp(6rem,2.5rem + 9vw,10rem)}
+.nv-gallery__item,.nv-gallery__fig{margin:0}
+.nv-gallery__link{position:relative;display:block;overflow:hidden;border-radius:var(--ncss-radius-lg);background:var(--ncss-color-bg-subtle)}
+.nv-gallery__link picture{display:contents}
+.nv-gallery__link img{display:block;inline-size:100%;block-size:auto}
+.nv-gallery--grid .nv-gallery__link img{position:absolute;inset:0;block-size:100%;object-fit:cover}
+.nv-gallery__link.r-16-9{aspect-ratio:16/9}.nv-gallery__link.r-3-2{aspect-ratio:3/2}.nv-gallery__link.r-4-3{aspect-ratio:4/3}.nv-gallery__link.r-1-1{aspect-ratio:1}.nv-gallery__link.r-3-4{aspect-ratio:3/4}
+a.nv-gallery__link{cursor:zoom-in}
+a.nv-gallery__link:focus-visible{outline:var(--ncss-focus-ring-width,2px) solid var(--ncss-color-focus-ring);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){a.nv-gallery__link img{transition:scale .6s cubic-bezier(.2,.7,.2,1)}a.nv-gallery__link:hover img{scale:1.035}}
+.nv-gallery__cap{margin-block-start:var(--ncss-space-2xs);color:var(--ncss-color-text-muted);font-size:var(--ncss-font-size-sm);line-height:1.45}
+.nv-gallery--single-medium{max-inline-size:44rem;margin-inline:auto}
+.ar-5{--ncss-ar:.5}.ar-6{--ncss-ar:.6}.ar-7{--ncss-ar:.7}.ar-8{--ncss-ar:.8}.ar-9{--ncss-ar:.9}.ar-10{--ncss-ar:1}.ar-11{--ncss-ar:1.1}.ar-12{--ncss-ar:1.2}.ar-13{--ncss-ar:1.3}.ar-14{--ncss-ar:1.4}.ar-15{--ncss-ar:1.5}.ar-16{--ncss-ar:1.6}.ar-17{--ncss-ar:1.7}.ar-18{--ncss-ar:1.8}.ar-19{--ncss-ar:1.9}.ar-20{--ncss-ar:2}.ar-21{--ncss-ar:2.1}.ar-22{--ncss-ar:2.2}.ar-23{--ncss-ar:2.3}.ar-24{--ncss-ar:2.4}
