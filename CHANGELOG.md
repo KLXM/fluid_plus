@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.15 – 2026-11-29
+
+- Hintergrund „Fließend“ im Dunkelmodus: Tropfen und Wellen leuchten in der Akzentfarbe statt schmutzig braun, Glanzpunkt in Orange statt Grau (Farben mit Transparenz statt mit dem Seitenhintergrund gemischt).
+- Einstieg „Großer Schriftzug“: Der freie Bildplatz ist beim Bearbeiten ein schmaler Streifen statt einer 16:9-Fläche.
+
 ## 1.0.0-beta.14 – 2026-11-29
 
 - Kopfleiste: Pfeil des Handlungsaufrufs dicht am Text.

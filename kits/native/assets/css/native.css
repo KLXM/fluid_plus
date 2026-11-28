@@ -352,7 +352,8 @@
   /* Section background „Fließend“: liquid, not a gradient – two layers of waves at the bottom drift against each other (mask
      with a seamless wave, colour from the accent, transform only), in the hero additionally a large drop that slowly changes
      its shape behind the text. Text stays the page's colour. Still with reduced motion / without has-motion, off in forced colours. */
-  .sec.bg-fluid { --nv-fl-w1: color-mix(in oklch, var(--f-a) 22%, var(--f-bg)); --nv-fl-w2: color-mix(in oklch, var(--f-a) 48%, var(--f-bg));
+  .sec.bg-fluid { --nv-fl-w1: color-mix(in oklch, var(--f-a) 22%, transparent); --nv-fl-w2: color-mix(in oklch, var(--f-a) 48%, transparent);
+    --nv-fl-hi: color-mix(in oklch, var(--f-a) 18%, white);
     --nv-fl-h: clamp(4.5rem, 3rem + 7vw, 9rem); position: relative; isolation: isolate; overflow: clip; background-color: var(--f-bg);
     padding-block-end: calc(var(--f-sec) + var(--nv-fl-h) * .6); }
   .sec.bg-fluid::before, .sec.bg-fluid::after { content: ""; position: absolute; z-index: -1; inset-inline-start: 0; inset-block-end: -1px;
@@ -367,10 +368,10 @@
   .sec--hero.bg-fluid .nv-hero::after { content: ""; position: absolute; z-index: -1; inset-block-start: 50%; inset-inline-end: clamp(-12rem, -8vw, -2rem);
     inline-size: clamp(16rem, 12rem + 26vw, 38rem); aspect-ratio: 1; pointer-events: none; translate: 0 -55%;
     background:
-      radial-gradient(ellipse 22% 14% at 30% 24%, rgb(255 255 255 / .85), transparent 70%),
-      radial-gradient(circle at 70% 78%, color-mix(in oklch, var(--f-a) 62%, var(--f-bg)), transparent 55%),
-      radial-gradient(circle at 34% 30%, color-mix(in oklch, var(--f-a) 12%, var(--f-bg)) 0 10%, color-mix(in oklch, var(--f-a) 32%, var(--f-bg)) 48%, color-mix(in oklch, var(--f-a) 50%, var(--f-bg)) 100%);
-    box-shadow: inset -1.5rem -2rem 4rem color-mix(in oklch, var(--f-a) 35%, transparent), inset 1rem 1.25rem 3rem rgb(255 255 255 / .5),
+      radial-gradient(ellipse 22% 14% at 30% 24%, color-mix(in srgb, var(--nv-fl-hi) 80%, transparent), transparent 70%),
+      radial-gradient(circle at 70% 78%, color-mix(in oklch, var(--f-a) 60%, transparent), transparent 55%),
+      radial-gradient(circle at 34% 30%, color-mix(in oklch, var(--f-a) 10%, transparent) 0 10%, color-mix(in oklch, var(--f-a) 30%, transparent) 48%, color-mix(in oklch, var(--f-a) 50%, transparent) 100%);
+    box-shadow: inset -1.5rem -2rem 4rem color-mix(in oklch, var(--f-a) 35%, transparent), inset 1rem 1.25rem 3rem color-mix(in srgb, var(--nv-fl-hi) 40%, transparent),
       0 2.5rem 5rem -2.5rem color-mix(in oklch, var(--f-a) 45%, transparent);
     border-radius: 58% 42% 55% 45% / 48% 52% 48% 52%; opacity: .85; animation: nv-fluid-drop 18s ease-in-out infinite alternate; }
   @keyframes nv-fluid-drop {
@@ -378,6 +379,8 @@
     33% { border-radius: 42% 58% 38% 62% / 60% 38% 62% 40%; rotate: 40deg; scale: 1.06; }
     66% { border-radius: 64% 36% 60% 40% / 40% 62% 38% 60%; rotate: 85deg; scale: .96; }
     100% { border-radius: 46% 54% 42% 58% / 56% 44% 56% 44%; rotate: 120deg; scale: 1.03; } }
+  /* optional image of the hero „Großer Schriftzug“: while editing a slim strip instead of a 16:9 area */
+  .nv-hero--type > .frame--empty { aspect-ratio: auto; min-block-size: 0; padding: var(--f-s-s) var(--f-s-m); background: none; border: 1px dashed var(--f-line); }
   @container (max-width: 48rem) { .sec--hero.bg-fluid .nv-hero::after { opacity: .5; inset-block-start: 20%; } }
   @media (prefers-reduced-motion: reduce) { .sec.bg-fluid::before, .sec.bg-fluid::after, .sec--hero.bg-fluid .nv-hero::after { animation: none; will-change: auto; } }
   html:not(.has-motion) .sec.bg-fluid::before, html:not(.has-motion) .sec.bg-fluid::after, html:not(.has-motion) .sec--hero.bg-fluid .nv-hero::after { animation: none; }
