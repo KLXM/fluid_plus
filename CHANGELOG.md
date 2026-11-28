@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.2 – 2026-11-28
+
+- Diagramme (`Klxm\FluidPlus\Chart`, ECharts) und MCP-Server (`Klxm\FluidPlus\Mcp`, Backend-Seite für Zugangsschlüssel) aus fluid übernommen. Die Tabelle `rex_fluid_mcp_token` gehört jetzt fluid_plus, ihre Einträge bleiben.
+
 ## 1.0.0-beta.1 – 2026-11-28
 
 - Erste Fassung: die Kits „fluid“ und „NativeCSS“ aus fluid übernommen (Elemente, Ansichten, Template, Design,
