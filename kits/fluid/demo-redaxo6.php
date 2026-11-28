@@ -245,11 +245,11 @@ $code = [
         }
         CODE,
     // ordinary module: the file that is also in the project (examples/module)
-    'nmodule' => (string) file_get_contents(__DIR__ . '/../../examples/module/HinweisModule.php'),
+    'nmodule' => (string) file_get_contents(\Redaxo\Core\Addon\Addon::require('fluid')->getPath('examples/module/HinweisModule.php')),
     // the same hint as a block: the file that is also in the project
-    'hblock' => (string) file_get_contents(__DIR__ . '/../../examples/block/Hinweis.php'),
+    'hblock' => (string) file_get_contents(\Redaxo\Core\Addon\Addon::require('fluid')->getPath('examples/block/Hinweis.php')),
     // addresses (routing): the file that is also in the project (examples/routing)
-    'rnews' => (string) file_get_contents(__DIR__ . '/../../examples/routing/NewsRoutes.php'),
+    'rnews' => (string) file_get_contents(\Redaxo\Core\Addon\Addon::require('fluid')->getPath('examples/routing/NewsRoutes.php')),
     'udeploy' => <<<'CODE'
         # Sicherung der Datenbank – Verbindungsdaten liefert die Konsole
         mariadb-dump --single-transaction $(php bin/console db:connection-options | tr '\n' ' ') | gzip > backup.sql.gz
@@ -635,7 +635,7 @@ $code = [
         php bin/console fluid:demo --set=redaxo6 --media --design=redaxo
         CODE,
     // custom block: the file that is also in the project (examples/block)
-    'fblock' => (string) file_get_contents(__DIR__ . '/../../examples/block/Teaser.php'),
+    'fblock' => (string) file_get_contents(\Redaxo\Core\Addon\Addon::require('fluid')->getPath('examples/block/Teaser.php')),
     'beModule' => <<<'CODE'
         <?php
 
@@ -2009,6 +2009,26 @@ vollständig: Module, Templates, Schema'],
             'slug' => 'neuigkeiten', 'title' => 'Neuigkeiten', 'menu' => true, 'blog' => true,
             'blocks' => [
                 ['type' => 'posts', 'data' => ['variant' => 'featured', 'eyebrow' => '', 'title' => '', 'intro' => '', 'blog' => '', 'limit' => 6, 'pager' => true, 'tags' => true, 'size' => 'm', 'more' => '', 'empty_text' => '']],
+            ],
+        ],
+
+        [
+            'slug' => 'die-fluid-story', 'title' => 'Die fluid-Story: von der Idee bis fluid für REDAXO 6', 'parent' => 'neuigkeiten',
+            'post' => ['date' => '2026-11-28', 'author' => 'KLXM Crossmedia', 'tags' => 'fluid, KLXM Studio, REDAXO 6', 'excerpt' => 'Erst eine Idee, dann ein eigenes CMS, dann der Weg zu REDAXO: wie KLXM Studio den Anstoß für fluid gab.'],
+            'blocks' => [
+                ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Am Anfang stand eine einfache Idee: Inhalte dort bearbeiten, wo sie stehen – auf der Website, nicht in einem Backend daneben.</p><h2>Die Idee</h2><p>Redaktionen denken in Seiten, nicht in Formularen. Sie wollen einen Text anklicken und ändern, ein Bild austauschen, einen Abschnitt verschieben – und dabei sehen, wie es aussieht. Das Backend bleibt für Technik und Betrieb, die Redaktion bleibt auf der Website.</p><h2>Ein eigenes CMS: KLXM Studio</h2><p>Um die Idee ohne Kompromisse umzusetzen, haben wir ein eigenes CMS gebaut: <strong>KLXM Studio</strong>, ein schlankes Multi-Site-CMS ohne Framework. Bearbeitet wird direkt auf der Website, mit Blockeditor, Entwurf, Versionen und Veröffentlichen. Die Gestaltung kommt aus Kits, ein Style-Editor passt Farben und Schriften an. Seit dem 26. September 2026 ist KLXM Studio öffentlich, unter MIT-Lizenz.</p><h2>Der Auslöser</h2><p>KLXM Studio hat im Alltag mit echten Websites gezeigt, dass das Konzept trägt. Damit war die Frage nicht mehr, ob Bearbeiten auf der Website funktioniert – sondern warum es das für REDAXO nicht gibt. Und REDAXO 6 entsteht gerade neu: Module als Klassen, Felder als Attribute, ein moderner Core. Der richtige Moment.</p><h2>fluid für REDAXO 6</h2><p>Am 8. Oktober 2026 entstand die erste Fassung von fluid. Vieles kam aus KLXM Studio: das Bearbeiten auf der Seite, der Style-Editor, die Kits und ihre Elemente. Neu war der REDAXO-Weg: Jedes Element ist ein echter Slice, jedes Feld ein Attribut des Cores, der Entwurf ist die Arbeitsversion des Cores, die Rechte sind die des Backends.</p><h2>Gewachsen – und wieder geschärft</h2><p>In sieben Wochen kamen über 330 Commits zusammen: Adressen und Domains, SEO, News, Suche, Glossar, Diagramme, YForm auf der Website, TipTap als Text-Editor. Dann kam der Schnitt: fluid wurde wieder schlank, fluid plus bringt den Rest, und vieles steckt jetzt in eigenen AddOns für alle – mehr dazu im Beitrag „Vom All-in-one-AddOn zum Werkzeug“.</p><h2>Wie es weitergeht</h2><p>Das Ziel ist fluid 1.0 zusammen mit REDAXO 6. Für fluid 1.1 ist vorgemerkt, auch gewöhnliche Module direkt auf der Seite zu bearbeiten. Und KLXM Studio entwickelt sich weiter – gute Ideen wandern von dort zu fluid, zuletzt die Gliederung der Element-Formulare in Reiter und Abschnitte.</p>']],
+                $cta,
+            ],
+        ],
+
+        [
+            'slug' => 'vom-alleskoenner-zum-werkzeug', 'title' => 'Vom All-in-one-AddOn zum Werkzeug', 'parent' => 'neuigkeiten',
+            'post' => ['date' => '2026-11-28', 'author' => 'KLXM Crossmedia', 'tags' => 'fluid, fluid plus, AddOns', 'excerpt' => 'fluid konnte fast alles – zu viel für ein AddOn. Jetzt ist es ein schlanker Kern, fluid plus bringt den Rest, und vieles steckt in eigenen AddOns, die jedes REDAXO-6-Projekt nutzen kann.'],
+            'blocks' => [
+                ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Nach sieben Wochen konnte fluid fast alles: Bearbeiten auf der Website, Adressen und Domains, SEO, Blog, Suche, Glossar, Karten, Diagramme, Formulare. Genau das war das Problem.</p><h2>Zu viel in einem Paket</h2><p>Ein AddOn, das alles selbst macht, verträgt sich schlecht mit anderen. Wer yrewrite nutzt, hätte zwei Lösungen für Adressen gehabt. Wer nur einen guten Text-Editor oder eine Bildbearbeitung sucht, hätte gleich das ganze Bearbeiten auf der Website installieren müssen. Und vieles, was allen nützt, war in fluid eingesperrt.</p><h2>Der Schnitt</h2><p>Also haben wir angehalten und aufgeräumt. Für jedes Teil stand dieselbe Frage: Gehört es zum Bearbeiten auf der Website – oder kann es auch allein bestehen?</p><ul><li><strong>fluid</strong> ist der Kern: Bearbeiten auf der Website und das Kit-System. Ohne eigenen Rewriter, ohne YForm. Ohne Kit pflegt man einfach die Module und Templates des Projekts.</li><li><strong>fluid plus</strong> bringt alles für komplette Websites: Kits mit Elementen, News, Formulare und Daten mit YForm, Suche, Diagramme, interaktive Bilder, Websites und Domains, MCP-Werkzeuge.</li><li><strong>Eigene AddOns</strong> für alles, was allen nützt. Sie kennen fluid nicht und laufen in jedem REDAXO-6-Projekt. fluid plus bedient sich ihrer – nicht umgekehrt.</li></ul>']],
+                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => 'Eigenständig', 'title' => 'Kompatibel mit fluid – aber nicht darauf angewiesen', 'intro' => '', 'size' => 'm', 'items' => [['icon' => 'signpost', 'title' => 'routes', 'text' => 'Adressen, Websites und Domains, Weiterleitungen, SEO und GEO.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/routes'], ['icon' => 'pencil-simple', 'title' => 'tiptap', 'text' => 'Der Text-Editor für Backend, YForm und Module – mit Profilen als PHP-Klassen.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/tiptap'], ['icon' => 'image', 'title' => 'image_editor', 'text' => 'Bilder im Medienpool zuschneiden, drehen und ausrichten, ohne das Original zu verlieren.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/image_editor'], ['icon' => 'film-slate', 'title' => 'video_editor', 'text' => 'Videos kürzen und Vorschaubilder setzen, direkt im Medienpool.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/video_editor'], ['icon' => 'article', 'title' => 'glossary', 'text' => 'Begriffe pflegen und auf der Website automatisch erklären.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/glossary'], ['icon' => 'list-bullets', 'title' => 'navigation_array', 'text' => 'Die Navigation als Baum typisierter Einträge, dazu Brotkrumen.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/navigation_array']]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Der Core zuerst</h2><p>Beim Aufräumen haben wir gelernt: Vieles muss gar nicht in ein AddOn. REDAXO 6 bringt es schon mit.</p><ul><li>Zusatzfelder für Seiten und Kategorien sind <strong>Meta-Schemas</strong> des Cores. fluid zeigt sie auf der Website in den Seiteneinstellungen – auch die von anderen AddOns oder aus dem Projekt.</li><li>Lange Formulare gliedern Elemente mit <code>#[Fieldset]</code> des Cores, als Abschnitte und Reiter in der Seitenleiste.</li><li>Die Reihenfolge der News kommt über <code>ArticleListOrder</code> des Cores – im Backend und auf der Website gleich.</li></ul><h2>Erweitern statt einbauen</h2><p>Was fluid nicht selbst kann, docken andere an: eigene Dialoge wie die Bild- und Videobearbeitung, Aktionen für die Programmierschnittstelle, Selbsttests und Bereiche in den Seiteneinstellungen. fluid plus nutzt genau diese Schnittstellen – jedes andere AddOn kann es auch.</p><h2>Und yrewrite?</h2><p>fluid und routes setzen derzeit auf ein eigenes Adress-System. Zusammen mit yrewrite kämen sich beide in die Quere, deshalb lassen sie sich nicht gemeinsam installieren. Das ist keine Wertung: routes ist entstanden, als es yrewrite für REDAXO 6 noch nicht gab.</p>']],
+                $cta,
             ],
         ],
 
