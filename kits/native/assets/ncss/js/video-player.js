@@ -281,7 +281,11 @@
       box.focus({ preventScroll: true });
     });
     on(media, "dblclick", fullscreen);
-    if (media.error || (media.networkState === 3 && sources().length)) {
+    // Fehler, der schon vor diesem Skript passiert ist: media.error – oder keine <source> hat einen abspielbaren Typ.
+    // networkState 3 (NETWORK_NO_SOURCE) allein reicht NICHT: iOS-Safari lädt bei preload="none" vor dem ersten Tippen
+    // nichts und meldet so lange NETWORK_NO_SOURCE – das Video wäre fälschlich „nicht ladbar“.
+    const playable = [...sources()].some((s) => !s.type || "" !== media.canPlayType(s.type));
+    if (media.error || (media.networkState === 3 && sources().length && !playable)) {
       showError();
     }
 
