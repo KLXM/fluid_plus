@@ -1,0 +1,51 @@
+{
+    "name": "klxm/fluid_plus",
+    "description": "fluid plus for REDAXO 6: kits with elements and design, blog, forms and data lists, search, glossary, charts and the connection to routes – the complete fluid",
+    "homepage": "https://github.com/KLXM/fluid_plus",
+    "type": "redaxo-addon",
+    "license": "MIT",
+    "keywords": ["redaxo", "redaxo-addon", "redaxo6", "fluid", "frontend-editing", "kit", "elements"],
+    "authors": [
+        {"name": "Thomas Skerbis", "homepage": "https://github.com/skerbis", "role": "Lead"},
+        {"name": "KLXM Crossmedia GmbH", "homepage": "https://klxm.de"}
+    ],
+    "support": {
+        "issues": "https://github.com/KLXM/fluid_plus/issues",
+        "source": "https://github.com/KLXM/fluid_plus"
+    },
+    "require": {
+        "php": "^8.5",
+        "redaxo/core": "^6.0@dev",
+        "klxm/fluid": "^1.0@dev",
+        "klxm/routes": "^1.0@dev",
+        "klxm/tiptap": "^1.0@dev",
+        "klxm/navigation_array": "^1.0@dev",
+        "klxm/meta_extras": "^1.0@dev"
+    },
+    "conflict": {
+        "klxm/fluid": "<1.0.0-beta.26"
+    },
+    "suggest": {
+        "yakamara/yform": "Forms, data lists, inbox and records on the website",
+        "klxm/image_editor": "Edit images on the website",
+        "klxm/video_editor": "Web versions, posters and subtitles for videos"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5 || ^13.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Klxm\\FluidPlus\\": "src/",
+            "Klxm\\FluidPlus\\Kit\\Fluid\\": "kits/fluid/src/",
+            "Klxm\\FluidPlus\\Kit\\Native\\": "kits/native/src/"
+        }
+    },
+    "extra": {
+        "redaxo": {
+            "addon-class": "Klxm\\FluidPlus\\FluidPlusAddon"
+        },
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    }
+}
