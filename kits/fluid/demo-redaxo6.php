@@ -932,7 +932,7 @@ fluid und fluid plus']],
                 // trailer right below the intro (only if the file is in the media pool – not part of the kit: fluid:demo --media-dir=…)
                 ...(is_file(Path::media('fluid-trailer.mp4')) ? [
                     ['type' => 'video', 'tunes' => ['background' => 'dark'], 'data' => ['variant' => 'cinema', 'eyebrow' => 'Trailer',
-                        'title' => 'fluid in 25 Sekunden', 'intro' => '', 'video_url' => '', 'video_file' => 'fluid-trailer.mp4', 'poster' => 'fluid-trailer.jpg',
+                        'title' => 'fluid in 90 Sekunden', 'intro' => '', 'video_url' => '', 'video_file' => 'fluid-trailer.mp4', 'poster' => 'fluid-trailer.jpg',
                         'tracks' => [['file' => 'fluid-trailer.de.vtt', 'lang' => 'de', 'kind' => 'subtitles', 'label' => 'Deutsch'], ['file' => 'fluid-trailer.en.vtt', 'lang' => 'en', 'kind' => 'subtitles', 'label' => 'English']],
                         'cc_on' => false, 'transcript' => false, 'ratio' => '16-9', 'caption' => '', 'text' => '']],
                 ] : []),
