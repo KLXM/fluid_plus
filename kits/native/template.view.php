@@ -126,6 +126,11 @@ return static function (ArticleContent $content): void {
     if ($hideOnScroll) {
         $kit->markUsed('@hidescroll');
     }
+    $footer = (string) $kit->design()->get('footer') ?: 'columns';
+    $metaBar = (string) $kit->design()->get('topbar');
+    $statement = trim((string) setting('footer_statement', '')) ?: fluid_name(true);
+    $ftrCta = fluid_footer_cta();
+    $ftrBtn = static fn (array $c, string $class): string => '<a class="btn btn--primary ' . $class . '" ' . fluid_link_attrs($c['link']) . '>' . e($c['label']) . icon('arrow-right') . '</a>';
 ?><!doctype html>
 <html lang="<?= e(Language::getCurrent()->code) ?>" <?= KitHead::htmlAttributes() ?>>
 <head>
@@ -137,6 +142,17 @@ return static function (ArticleContent $content): void {
 <a class="skip" id="top" href="#main"><?= e(lt('Zum Inhalt springen')) ?></a>
 <div class="page">
 <?php if ('' !== $notice): ?><div class="topnote" role="note"><div class="wrap"><?= fluid_title($notice) ?></div></div><?php endif ?>
+<?php if ('' !== $metaBar && 'off' !== $metaBar): $mText = trim((string) setting('topbar_text', ''));
+$mTel = fluid_phone_href() ?>
+<div class="nv-meta" role="region" aria-label="<?= e(lt('Kontakt')) ?>"><div class="nv-meta__in">
+  <?php if ('' !== $mText): ?><p class="nv-meta__text"><?= fluid_title($mText) ?></p><?php endif ?>
+  <ul class="nv-meta__list" role="list">
+    <?php if ($mTel && '' !== fluid_phone()): ?><li><a href="<?= e($mTel) ?>"><?= icon('phone') ?><span><?= e(fluid_phone()) ?></span></a></li><?php endif ?>
+    <?php if ('' !== fluid_email()): ?><li class="nv-meta__mail"><a href="mailto:<?= e(fluid_email()) ?>"><?= icon('envelope-simple') ?><span><?= e(fluid_email()) ?></span></a></li><?php endif ?>
+    <?php foreach ($social as $so): ?><li class="nv-meta__social"><a href="<?= e($so['url']) ?>" target="_blank" rel="noopener me"><?= e($so['label']) ?><span class="sr-only"> <?= e(lt('(öffnet in neuem Tab)')) ?></span></a></li><?php endforeach ?>
+  </ul>
+</div></div>
+<?php endif ?>
 <header class="ncss-topbar nv-topbar<?= $hideOnScroll ? ' ncss-hide-on-scroll' : '' ?>" data-header>
   <div class="ncss-topbar-inner">
     <?= $brand('ncss-topbar-brand') ?>
@@ -175,13 +191,29 @@ return static function (ArticleContent $content): void {
 <?= $main ?>
 <?= $isPost ? fluid_post_footer($article) : '' ?>
 </main>
-<footer class="ncss-footer nv-footer">
+<footer class="ncss-footer nv-footer nv-footer--<?= e($footer) ?>">
+  <?php if ('statement' === $footer): ?>
+  <div class="nv-footer__statement">
+    <p class="nv-footer__big"><?= fluid_title($statement) ?></p>
+    <?php if ($ftrCta): ?><?= $ftrBtn($ftrCta, 'nv-footer__cta') ?>
+    <?php elseif ($cta): ?><a class="btn btn--primary nv-footer__cta" <?= fluid_link_attrs($cta['link']) ?>><?= e($cta['label']) ?><?= icon('arrow-right') ?></a><?php endif ?>
+  </div>
+  <?php endif ?>
+  <?php if ('simple' === $footer || 'centered' === $footer): ?>
+  <div class="nv-footer__row">
+    <?= $brand('nv-brand--footer') ?>
+    <?php if ('' !== $tagline): ?><p class="nv-footer__tagline"><?= fluid_title($tagline) ?></p><?php endif ?>
+    <?php if ($menu): ?><nav aria-label="<?= e(lt('Seiten')) ?>"><ul class="ncss-cluster nv-footer__inline" role="list" data-fluid-nav="footer"><?php foreach ($menu as $m): ?><li><a href="<?= e($m['href']) ?>"<?= $m['current'] ? ' aria-current="page"' : '' ?>><?= e($m['label']) ?></a></li><?php endforeach ?></ul></nav><?php endif ?>
+    <?php if ($ftrCta): ?><?= $ftrBtn($ftrCta, 'nv-footer__btn') ?><?php endif ?>
+  </div>
+  <?php if ('' !== $ftrText): ?><p class="ncss-text-sm nv-footer__text"><?= nl2br(fluid_title($ftrText), false) ?></p><?php endif ?>
+  <?php else: ?>
   <div class="ncss-footer-inner ncss-grid <?= e(InlineStyle::class('--ncss-grid-min:13rem')) ?>">
     <div class="ncss-stack nv-footer__about">
       <?= $brand('nv-brand--footer') ?>
       <?php if ('' !== $tagline): ?><p class="nv-footer__tagline"><?= fluid_title($tagline) ?></p><?php endif ?>
       <?php if ('' !== $ftrText): ?><p class="ncss-text-sm"><?= nl2br(fluid_title($ftrText), false) ?></p><?php endif ?>
-      <?php if ($ftrCta = fluid_footer_cta()): ?><p class="nv-footer__action"><a class="btn btn--primary" <?= fluid_link_attrs($ftrCta['link']) ?>><?= e($ftrCta['label']) ?><?= icon('arrow-right') ?></a></p><?php endif ?>
+      <?php if ($ftrCta && 'statement' !== $footer): ?><p class="nv-footer__action"><?= $ftrBtn($ftrCta, '') ?></p><?php endif ?>
     </div>
     <?php if ($address || '' !== fluid_phone() || '' !== fluid_email()): ?>
     <div class="ncss-stack">
@@ -204,9 +236,11 @@ return static function (ArticleContent $content): void {
     </div>
     <?php endif ?>
   </div>
+  <?php endif ?>
   <div class="ncss-footer-bottom nv-footer__bottom">
     <p>© <?= e(date('Y')) ?> <?= e($name) ?></p>
     <?php if ($legal): ?><nav aria-label="<?= e(lt('Rechtliches')) ?>"><ul class="ncss-cluster nv-footer__legal" role="list"><?php foreach ($legal as $l): ?><li><a href="<?= e($l['href']) ?>"><?= e($l['label']) ?></a></li><?php endforeach ?></ul></nav><?php endif ?>
+    <?php if (('simple' === $footer || 'centered' === $footer) && $social): ?><ul class="ncss-cluster nv-footer__legal" role="list" aria-label="<?= e(lt('Social Media')) ?>"><?php foreach ($social as $so): ?><li><a href="<?= e($so['url']) ?>" target="_blank" rel="noopener me"><?= e($so['label']) ?></a></li><?php endforeach ?></ul><?php endif ?>
   </div>
 </footer>
 </div>

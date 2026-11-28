@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.17 – 2026-11-29
+
+- **Infoleiste und Fuß-Varianten wieder da** (Design → Kopf & Fuß), im Seitenrahmen von NativeCSS: Infoleiste über dem Kopf (Telefon, E-Mail, Social Media, kurzer Text; Fläche, Akzent, Zweitfarbe oder dunkel), Fußbereich Spalten, Einfach, Zentriert oder Statement (großer Satz mit Handlungsaufruf), Hintergrund des Fußbereichs und Linie darüber (Linie, Schatten, Prägung, Farbband).
+- Kontakt im Fußbereich: Symbol neben Telefon und E-Mail statt darüber.
+
 ## 1.0.0-beta.16 – 2026-11-29
 
 - **Kopf-Varianten wieder da** (Design → Kopf & Fuß), jetzt im Seitenrahmen von NativeCSS: Leiste, Zentriert, Geteilt, Schwebend (Pille), Minimal, Seitenleiste (Logo und Menü links ab 64rem, Unterseiten im Fluss, darunter normale Leiste mit Menüknopf). Dazu Kopf beim Scrollen sichtbar halten, **neu: beim Runterscrollen ausblenden, beim Hochscrollen zeigen** (`.ncss-hide-on-scroll` von NativeCSS, Skript nur für Browser ohne scroll-state), Hintergrund des Kopfbereichs, Menüpunkte (Unterstrich, Pille, Versalien, Punkt), Höhe und Logo-Größe.

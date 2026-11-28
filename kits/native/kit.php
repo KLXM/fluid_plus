@@ -33,8 +33,9 @@ $design = $parent['design'];
 $p = static fn (string $key): string => I18n::rawMsg('fluid_plus_design_' . $key);
 // Group „Kopf & Fuß“ with what the NativeCSS frame implements (template.view.php, CSS in native.css): header variants
 // on .ncss-topbar, sticky / hide on scroll (.ncss-hide-on-scroll of NativeCSS), background, menu style, height, logo
-// size, footer density. Not (yet): meta bar, footer variants and colours, sidebar banner/tree options.
-$navKeep = ['header', 'header_scroll', 'header_sticky', 'header_bg', 'nav_style', 'header_height', 'logo_size', 'footer_density'];
+// size, info bar, footer variants, colour and line, footer density. Not: banner and menu tree of the old sidebar.
+$navKeep = ['header', 'header_scroll', 'header_sticky', 'header_bg', 'nav_style', 'topbar', 'header_height', 'logo_size',
+    'footer', 'footer_density', 'footer_bg', 'footer_line', 'footer_line_color', 'footer_line_width'];
 $headerOptions = ['inline', 'centered', 'split', 'floating', 'minimal', 'sidebar'];
 foreach ($design['groups'] as &$g) {
     if ('navigation' !== ($g['id'] ?? '')) {
