@@ -81,7 +81,7 @@ return static function (ArticleContent $content): void {
         if (!$m['children']) {
             return '<li class="ncss-nav-item"><a href="' . e($m['href']) . '"' . $cur . ($m['active'] ? ' data-active' : '') . '>' . e($m['label']) . '</a></li>';
         }
-        $h = '<li class="ncss-nav-item"><details class="ncss-nav-dropdown"' . ($m['active'] ? ' data-active' : '') . '><summary>' . e($m['label']) . '</summary><ul class="ncss-nav-submenu">'
+        $h = '<li class="ncss-nav-item"><details class="ncss-nav-dropdown" name="ncss-nav"' . ($m['active'] ? ' data-active' : '') . '><summary>' . e($m['label']) . '</summary><ul class="ncss-nav-submenu">'
             . '<li><a href="' . e($m['href']) . '"' . $cur . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . '</a></li>';
         foreach ($m['children'] as $c) {
             $h .= '<li><a href="' . e($c['href']) . '"' . ($c['current'] ? ' aria-current="page"' : '') . '>' . e($c['label']) . '</a></li>';
