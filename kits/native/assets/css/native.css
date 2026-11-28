@@ -345,10 +345,10 @@
     font-weight: var(--f-hw, 800); line-height: 1.05; letter-spacing: -.02em; --ncss-text-reveal-color: var(--f-ink); }
   .nv-statement__by { margin: var(--f-s-l) 0 0; color: var(--f-muted); font-family: var(--f-font-mono); font-size: .875rem; letter-spacing: .04em; }
 
-  /* Section background „Fließend“: soft drifting color fields in accent and secondary colour (technique and motion of
+  /* Section background „Fließend“: soft drifting color fields in the accent colour (a touch of the secondary) (technique and motion of
      components/aurora.css in NativeCSS, transform only, still with reduced motion) – text stays the page's colour */
-  .sec.bg-fluid { --nv-fl-1: color-mix(in oklch, var(--f-a) 34%, var(--f-bg)); --nv-fl-2: color-mix(in oklch, var(--f-b) 30%, var(--f-bg));
-    --nv-fl-3: color-mix(in oklch, var(--f-a) 18%, var(--f-b) 14%); position: relative; isolation: isolate; overflow: clip; background-color: var(--f-bg); }
+  .sec.bg-fluid { --nv-fl-1: color-mix(in oklch, var(--f-a) 32%, var(--f-bg)); --nv-fl-2: color-mix(in oklch, var(--f-a) 16%, var(--f-bg));
+    --nv-fl-3: color-mix(in srgb, var(--f-b) 10%, var(--f-bg)); position: relative; isolation: isolate; overflow: clip; background-color: var(--f-bg); }
   .sec.bg-fluid::before, .sec.bg-fluid::after { content: ""; position: absolute; z-index: -1; inset: -25%; opacity: .75; pointer-events: none;
     background-repeat: no-repeat; will-change: transform; }
   .sec.bg-fluid::before { background-image: radial-gradient(closest-side, var(--nv-fl-1), transparent), radial-gradient(closest-side, var(--nv-fl-2), transparent);

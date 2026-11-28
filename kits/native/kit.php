@@ -61,12 +61,12 @@ $values = static function (array $l, array $d, array $rest) use ($colorKeys): ar
 $design['fonts']['ibm-plex-mono'] = ['label' => 'IBM Plex Mono', 'stack' => '"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',
     'fontsource' => 'ibm-plex-mono', 'variable' => false, 'weights' => [400, 500]];
 $design['presets'] = [
-    // „Sand“: warm paper, aubergine and night blue, Lato with IBM Plex Mono – like the KLXM look, with a fluid touch
+    // „Sand“: white and warm sand, orange and night blue, Lato with IBM Plex Mono – with a fluid touch
     // (section background „Fließend“, wave dividers). Checked AA light and dark.
     'sand' => ['label' => $n('preset_sand'), 'description' => $n('preset_sand_desc'),
         'values' => $values(
-            ['#581D47', '#3F1433', '#FFFFFF', '#F0DCE8', '#262625', '#484847', '#5F5C58', '#EDE9E3', '#E4DFD7', '#D2CBC0', '#2A1424'],
-            ['#E2B4D4', '#F0CFE5', '#1A0F17', '#3A2333', '#F3EFE9', '#D8D3CB', '#A9A39A', '#171B23', '#1D222C', '#2E3442', '#0F1218'],
+            ['#C2410C', '#9A3412', '#FFFFFF', '#FFEDD5', '#1F1A17', '#3D3631', '#6B625B', '#FFFFFF', '#F7F1EA', '#EADFD3', '#1C1410'],
+            ['#FB923C', '#FDBA74', '#1A0E05', '#3B2414', '#F7F2EC', '#DDD5CC', '#A89E94', '#14110F', '#1E1915', '#3A3029', '#0E0B09'],
             ['secondary' => '#314164', 'on_secondary' => '#FFFFFF', 'secondary@dark' => '#A9BEF2', 'on_secondary@dark' => '#10182B',
                 'font_body' => 'lato', 'font_head' => 'lato', 'font_mono' => 'ibm-plex-mono', 'heading_weight' => 900, 'heading_tracking' => -2,
                 'radius' => 16, 'eyebrow' => 'plain', 'dividers' => 'wave'])],
