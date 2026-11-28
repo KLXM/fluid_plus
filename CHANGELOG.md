@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.12 – 2026-11-28
+
+- Abschnittstrennungen (Welle, Bogen, Schräge, Zickzack) greifen jetzt auch nach einem Abschnitt mit Hintergrund „Fließend“ (vorher harte Kante).
+
 ## 1.0.0-beta.11 – 2026-11-28
 
 - **Hintergrund „Fließend“ neu:** statt des blassen Verlaufs zwei Lagen Wellen am unteren Rand, die gegeneinander laufen und nach unten ausblenden; im Einstieg zusätzlich ein großer, glänzender Tropfen, der langsam seine Form ändert. Nur `transform`/Form-Animation, steht bei „Bewegung reduzieren“ still, im Hochkontrastmodus aus.
