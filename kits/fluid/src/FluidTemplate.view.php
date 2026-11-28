@@ -1,6 +1,6 @@
 <?php
 
-use Klxm\Fluid\Blog\Blog;
+use Klxm\FluidPlus\News\News;
 use Klxm\Fluid\Kit;
 use Klxm\FluidPlus\Kit\Fluid\FluidTemplate;
 use Klxm\Fluid\KitHead;
@@ -31,7 +31,7 @@ return static function (ArticleContent $content): void {
     $langs = Router::alternates($article);
     $design = $kit->design();
     // blog post: header (title, date, image) and „Älterer/Neuerer Beitrag“ from the template
-    $isPost = null !== Blog::blogOf($article);
+    $isPost = null !== News::areaOf($article);
     if ($isPost) {
         $kit->markUsed('@post');
     }

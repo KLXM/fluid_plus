@@ -9,3 +9,15 @@ fluid_plus_image_crop = Ausschnitt
 fluid_plus_image_crop_hint = Zuschnitt für dieses Format im Medienpool – gilt für alle Verwendungen
 fluid_plus_video_edit = Video bearbeiten
 fluid_plus_video_edit_hint = Video bearbeiten (Optimieren, Poster, Untertitel …) – öffnet den Medienpool in einem neuen Tab
+
+# news (meta fields NewsArea, NewsPost)
+fluid_plus_news_area = News-Bereich – Unterseiten sind Beiträge
+fluid_plus_news_area_note = Beiträge stehen nach Datum sortiert (neueste zuerst), im Backend und im Seitenbaum. Dazu Kopf (Datum, Autor, Bild), „Vorheriger/Nächster Beitrag“ und RSS-Feed unter …/feed.xml. Übersicht mit dem Element „Beiträge“.
+fluid_plus_news_date = Datum
+fluid_plus_news_date_note = Bestimmt die Reihenfolge – neueste zuerst. Teaserbild und Kurztext sind das Bild für soziale Netzwerke und die Beschreibung für Suchmaschinen.
+fluid_plus_news_author = Autor
+fluid_plus_news_tags = Schlagworte
+fluid_plus_news_tags_note = Mit Komma getrennt, z. B. Veranstaltung, Team. Besucher können in der Übersicht danach filtern.
+fluid_plus_news_panel_post = Beitrag
+fluid_plus_news_panel_area = News
+fluid_plus_news_all = Alle News-Bereiche

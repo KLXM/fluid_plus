@@ -11,7 +11,7 @@
  * design values, per-block CSS, design options – sits above.
  */
 
-use Klxm\Fluid\Blog\Blog;
+use Klxm\FluidPlus\News\News;
 use Klxm\Fluid\InlineStyle;
 use Klxm\Fluid\Kit;
 use Klxm\FluidPlus\Kit\Fluid\FluidTemplate;
@@ -39,7 +39,7 @@ return static function (ArticleContent $content): void {
     }
     $langs = Router::alternates($article);
     $design = $kit->design();
-    $isPost = null !== Blog::blogOf($article);
+    $isPost = null !== News::areaOf($article);
     if ($isPost) {
         $kit->markUsed('@post');
     }

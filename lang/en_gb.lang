@@ -9,3 +9,15 @@ fluid_plus_image_crop = Crop
 fluid_plus_image_crop_hint = Crop for this format in the media pool – applies to all uses
 fluid_plus_video_edit = Edit video
 fluid_plus_video_edit_hint = Edit video (optimise, poster, subtitles …) – opens the media pool in a new tab
+
+# news (meta fields NewsArea, NewsPost)
+fluid_plus_news_area = News area – subpages are posts
+fluid_plus_news_area_note = Posts are sorted by date (newest first), in the backend and in the page tree. Plus a header (date, author, image), “Previous/next post” and an RSS feed at …/feed.xml. Overview with the element “Posts”.
+fluid_plus_news_date = Date
+fluid_plus_news_date_note = Sets the order – newest first. Teaser image and short text are the image for social networks and the description for search engines.
+fluid_plus_news_author = Author
+fluid_plus_news_tags = Tags
+fluid_plus_news_tags_note = Separated by commas, e.g. event, team. Visitors can filter the overview by them.
+fluid_plus_news_panel_post = Post
+fluid_plus_news_panel_area = News
+fluid_plus_news_all = All news areas

@@ -6,7 +6,7 @@
  * @var Block $b  @var array $d
  */
 use Klxm\Fluid\Block;
-use Klxm\Fluid\Blog\Blog;
+use Klxm\FluidPlus\News\News;
 use Klxm\Fluid\Editing;
 use Klxm\Fluid\Live;
 use Redaxo\Core\Content\Article;
@@ -16,7 +16,7 @@ use Redaxo\Core\Language\Language;
 use Redaxo\Core\Translation\I18n;
 
 $blog = (int) ($d['blog'] ?? 0);
-if ([] === Blog::all()) {
+if ([] === News::all()) {
     if (is_editing()) {
         echo '<div class="wrap"><p class="empty-hint">' . I18n::msg('fluid_kit_empty_posts') . '</p></div>';
     }
@@ -28,7 +28,7 @@ $limit = max(1, min(60, (int) ($d['limit'] ?? 9) ?: 9));
 $pager = !empty($d['pager']);
 $page = $pager ? max(1, Request::get('seite', 'int', 1)) : 1;
 $tag = !empty($d['tags']) ? preg_replace('~[^a-z0-9-]~', '', Request::get('tag', 'string', '')) : '';
-$res = Blog::posts($blog, ['limit' => $limit, 'offset' => ($page - 1) * $limit, 'tag' => $tag, 'drafts' => is_editing() && !Editing::isGuest()]);
+$res = News::posts($blog, ['limit' => $limit, 'offset' => ($page - 1) * $limit, 'tag' => $tag, 'drafts' => is_editing() && !Editing::isGuest()]);
 $here = Url::article($b->articleId, Language::getCurrentId());
 $q = static fn (array $p) => $here . ([] !== ($p = array_filter($p)) ? '?' . http_build_query($p) : '') . '#' . $b->domId();
 $cols = ['s' => 4, 'm' => 3, 'l' => 2][$d['size'] ?? 'm'] ?? 3;
@@ -55,14 +55,14 @@ $reload = ($pager && $pages > 1) || !empty($d['tags']) ? Live::region($b) : '';
 ?>
 <div class="wrap dl dl--<?= e('list' === $layout ? 'list' : 'cards') ?> posts posts--<?= e($layout) ?>"<?= $reload ?>>
   <?= '' !== $pageH1 ? $pageH1 : fluid_head($b, 'dl-head', $top ? 'h1' : 'h2') ?>
-  <?php if (!empty($d['tags']) && ($all = Blog::tags($blog))): ?>
+  <?php if (!empty($d['tags']) && ($all = News::tags($blog))): ?>
   <ul class="post-tags post-tags--filter" role="list" aria-label="<?= e(lt('Nach Schlagwort filtern')) ?>">
     <li><a href="<?= e($q([])) ?>" data-live-nav<?= '' === $tag ? ' aria-current="true"' : '' ?>><?= e(lt('Alle')) ?></a></li>
     <?php foreach ($all as $slug => [$name, $n]): ?><li><a href="<?= e($q(['tag' => $slug])) ?>" data-live-nav<?= $slug === $tag ? ' aria-current="true"' : '' ?>><?= e($name) ?> <span class="post-tags__n"><?= $n ?></span></a></li><?php endforeach ?>
   </ul>
   <?php endif ?>
   <?php if (is_editing()): ?>
-  <p class="posts-new"><button type="button" class="btn btn--primary btn--sm" data-fluid-new-post="<?= (int) ($blog ?: array_key_first(Blog::all())) ?>">+ <?= e(I18n::rawMsg('fluid_kit_new_post')) ?></button></p>
+  <p class="posts-new"><button type="button" class="btn btn--primary btn--sm" data-fluid-new-post="<?= (int) ($blog ?: array_key_first(News::all())) ?>">+ <?= e(I18n::rawMsg('fluid_kit_new_post')) ?></button></p>
   <?php endif ?>
   <?php if (!$res['posts']): ?>
   <p class="dl-empty"><?= e(trim((string) ($d['empty_text'] ?? '')) ?: lt('Noch keine Beiträge.')) ?></p>

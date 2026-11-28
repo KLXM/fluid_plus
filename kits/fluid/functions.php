@@ -8,8 +8,8 @@
  */
 
 use Klxm\Fluid\Block;
-use Klxm\Fluid\Blog\Blog;
-use Klxm\Fluid\Blog\Post;
+use Klxm\FluidPlus\News\News;
+use Klxm\FluidPlus\News\Post;
 use Klxm\Fluid\Editing;
 use Klxm\Fluid\InlineStyle;
 use Klxm\Fluid\Kit;
@@ -901,7 +901,7 @@ function fluid_post_meta(Post $p, bool $author = true): string
  */
 function fluid_post_header(Article $a): string
 {
-    $blog = Blog::blogOf($a);
+    $blog = News::areaOf($a);
     $p = $blog ? Post::get($a->id, $a->languageId) : null;
     if (!$p) {
         return '';
@@ -909,7 +909,7 @@ function fluid_post_header(Article $a): string
     $over = Article::get($blog, $a->languageId);
     $tags = '';
     foreach ($p->tags as $t) {
-        $tags .= '<li><a href="' . e(($over?->getUrl() ?? '') . '?tag=' . rawurlencode(Blog::tagSlug($t))) . '">' . e($t) . '</a></li>';
+        $tags .= '<li><a href="' . e(($over?->getUrl() ?? '') . '?tag=' . rawurlencode(News::tagSlug($t))) . '">' . e($t) . '</a></li>';
     }
     $img = '' !== $p->image ? '<div class="post-head__img ratio-16-9">' . img($p->image, '(min-width: 1280px) 1200px, 100vw', ['eager' => true]) . '</div>' : '';
 
@@ -926,7 +926,7 @@ function fluid_post_header(Article $a): string
  */
 function fluid_post_footer(Article $a): string
 {
-    [$older, $newer] = Blog::neighbors($a);
+    [$older, $newer] = News::neighbors($a);
     if (!$older && !$newer) {
         return '';
     }

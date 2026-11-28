@@ -3,7 +3,7 @@
 namespace Klxm\FluidPlus\Kit\Fluid\Module;
 
 use Klxm\Fluid\Field\AsFluidBlock;
-use Klxm\Fluid\Field\Blog;
+use Klxm\FluidPlus\Field\News;
 use Klxm\Fluid\Field\Checkbox;
 use Klxm\Fluid\Field\Choice;
 use Klxm\Fluid\Field\Link;
@@ -46,7 +46,7 @@ final class Posts extends FluidBlock
     )]
     public string $intro = '';
 
-    #[Blog(
+    #[News(
         new Translatable('fluid_block_posts_blog'),
         width: 'half',
     )]

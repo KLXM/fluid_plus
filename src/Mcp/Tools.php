@@ -5,7 +5,7 @@ namespace Klxm\FluidPlus\Mcp;
 use Klxm\Fluid\Activity;
 use Klxm\Fluid\ApiError;
 use Klxm\Fluid\BlockData;
-use Klxm\Fluid\Blog\Blog;
+use Klxm\FluidPlus\News\News;
 use Klxm\Fluid\Data\FluidBlocks;
 use Klxm\Fluid\Data\YFormBridge;
 use Klxm\Fluid\Search\Search;
@@ -177,7 +177,7 @@ final class Tools
         }
         $blogs = [];
         if (!$this->access->isPublic() || $cfg['public_blog']) {
-            foreach (Blog::all() as $id => $name) {
+            foreach (News::all() as $id => $name) {
                 $blogs[] = ['id' => $id, 'name' => $name];
             }
         }
@@ -197,14 +197,14 @@ final class Tools
     /** @return array<string, mixed> */
     private function posts(int $blog, int $lang, int $limit): array
     {
-        if (!Blog::isBlog($blog)) {
+        if (!News::isArea($blog)) {
             throw new ApiError('No blog with this ID (see site_overview).');
         }
         $start = Article::get($blog, $lang);
         if (null === $start || !$this->access->canReadPage($start)) {
             throw new ApiError('Blog not found.');
         }
-        $res = Blog::posts($blog, ['limit' => max(1, min(100, $limit)), 'language' => $lang, 'drafts' => !$this->access->isPublic()]);
+        $res = News::posts($blog, ['limit' => max(1, min(100, $limit)), 'language' => $lang, 'drafts' => !$this->access->isPublic()]);
         $out = [];
         foreach ($res['posts'] as $p) {
             if (!$this->access->canReadPage($p->article)) {

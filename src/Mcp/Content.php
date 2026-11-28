@@ -7,7 +7,7 @@ use Klxm\Fluid\Api;
 use Klxm\Fluid\ApiError;
 use Klxm\Fluid\BlockModule;
 use Klxm\Fluid\BlockOps;
-use Klxm\Fluid\Blog\Blog;
+use Klxm\FluidPlus\News\News;
 use Klxm\Fluid\EditLock;
 use Klxm\Fluid\FluidAddon;
 use Klxm\Fluid\Form\FieldForm;
@@ -100,7 +100,7 @@ final class Content
             $out['draft_changes'] = Versions::isWorkVersion() && $this->hasDraft($a);
             $out['template'] = $a->templateKey;
         }
-        if (null !== $blog = Blog::blogOf($a)) {
+        if (null !== $blog = News::areaOf($a)) {
             $out['blog'] = $blog;
         }
 
@@ -435,9 +435,6 @@ final class Content
             $id = ArticleHandler::add(['category_id' => $parentId, 'priority' => 999, 'name' => $name, 'template' => $tpl])->id;
         }
         ArticleHandler::edit($id, $lang, ['name' => $name, 'template' => $tpl]);
-        if (null !== $parentId && !$menu && Blog::isBlog($parentId) && ($new = Article::get($id, $lang))) {
-            Blog::saveMeta($new, date('Y-m-d'), $this->access->user->name ?: $this->access->user->login, '');
-        }
         if ($template > 0 && PageTemplates::isTemplate($template)) {
             PageTemplates::copy($template, $id, $lang);
         }

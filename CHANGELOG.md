@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.7 – 2026-11-28
+
+- **News** (vorher Blog in fluid): Ein Bereich und seine Beiträge sind Meta-Felder des Cores (`NewsArea`, `NewsPost`: Datum, Autor, Schlagworte). Sie stehen im Backend beim Artikel und auf der Website in den Seiteneinstellungen.
+- **Sortierung nach Datum, neueste zuerst**, überall gleich: in der Struktur im Backend und im Seitenbaum (`ArticleListOrder`) sowie in Übersichten und Feed.
+- Neue Beiträge bekommen Datum und Autor automatisch (`ArticleAdded`, auch im Backend und über MCP). Die Daten aus fluid übernimmt das AddOn beim ersten Start. Feld `Klxm\FluidPlus\Field\News`, EP `FLUID_PLUS_NEWS_FEED`.
+- Braucht fluid 1.0.0-beta.33.
+
 ## 1.0.0-beta.6 – 2026-11-28
 
 - **Website-Suche** (`Klxm\FluidPlus\Search\Search`, Loupe, `fluid:search-index`) aus fluid übernommen; Index unter `data/addons/fluid_plus/search`, Neuaufbau bei `FLUID_CONTENT_CHANGED`.
