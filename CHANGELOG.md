@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.4 – 2026-11-28
+
+- Behoben: Die Backend-Seite „fluid plus → MCP“ brach ab (fehlende `pages/index.php`).
+
 ## 1.0.0-beta.3 – 2026-11-28
 
 - **Anbindung an das AddOn glossary** (`GlossaryBridge`): Schnellglossar im Editor, Element „Glossar“ als Übersichtsseite, Erklärung aus fluid-Blöcken, Tooltips mit CSS und JS des Kits, kein Markieren beim Bearbeiten, Begriffe in interaktiven Bildern.
