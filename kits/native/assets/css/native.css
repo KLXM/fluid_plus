@@ -53,6 +53,9 @@
   /* SVG logos without their own width: fixed height, width from the aspect ratio */
   .nv-brand__img { display: block; block-size: 2.1rem; inline-size: auto; max-inline-size: 14rem; object-fit: contain; }
   .nv-brand--footer .nv-brand__img { block-size: 2rem; }
+  /* design „Logo-Größe“ (e.g. a word mark in script needs more height) */
+  html.logo-large .nv-brand:not(.nv-brand--footer) .nv-brand__img { block-size: 2.75rem; max-inline-size: 16rem; }
+  html.logo-xl .nv-brand:not(.nv-brand--footer) .nv-brand__img { block-size: 3.4rem; max-inline-size: 18rem; }
   .nv-brand__logo.nv-brand__logo--dark { display: none; }
   @media (prefers-color-scheme: dark) {
     html.has-dark .nv-brand__logo--light { display: none; }

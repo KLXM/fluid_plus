@@ -27,7 +27,8 @@ $n = static fn (string $key): string => I18n::rawMsg('fluid_native_' . $key);
 $design = $parent['design'];
 // „Kopf & Fuß“ belongs to the page frame of fluid – this kit's frame comes from NativeCSS
 // „Dichte des Fußbereichs“ stays (group „Form & Raum“; CSS in native.css)
-$footerDensity = array_values(array_filter(array_merge(...array_map(static fn (array $g) => (array) ($g['tokens'] ?? []), $design['groups'])), static fn (array $t) => 'footer_density' === ($t['name'] ?? '')));
+// „Logo-Größe“ as well (moved from the group „Navigation“ of fluid)
+$footerDensity = array_values(array_filter(array_merge(...array_map(static fn (array $g) => (array) ($g['tokens'] ?? []), $design['groups'])), static fn (array $t) => in_array($t['name'] ?? '', ['footer_density', 'logo_size'], true)));
 $design['groups'] = array_values(array_filter($design['groups'], static fn (array $g) => 'navigation' !== ($g['id'] ?? '')));
 foreach ($design['groups'] as &$g) {
     if ('form' === ($g['id'] ?? '')) {
@@ -69,7 +70,7 @@ $design['presets'] = [
             ['#FB923C', '#FDBA74', '#1A0E05', '#3B2414', '#F7F2EC', '#DDD5CC', '#A89E94', '#14110F', '#1E1915', '#3A3029', '#0E0B09'],
             ['secondary' => '#314164', 'on_secondary' => '#FFFFFF', 'secondary@dark' => '#A9BEF2', 'on_secondary@dark' => '#10182B',
                 'font_body' => 'inter', 'font_head' => 'inter', 'font_mono' => 'ibm-plex-mono', 'heading_weight' => 800, 'heading_tracking' => -2,
-                'radius' => 16, 'eyebrow' => 'plain', 'dividers' => 'wave'])],
+                'radius' => 16, 'eyebrow' => 'plain', 'dividers' => 'wave', 'logo_size' => 'large'])],
     'native' => ['label' => 'NativeCSS', 'description' => $n('preset_native_desc'),
         'values' => $values($light, $dark, ['secondary' => '#314164', 'on_secondary' => '#FFFFFF', 'secondary@dark' => '#9DB0D8', 'on_secondary@dark' => '#0A1628',
             'font_body' => 'system', 'font_head' => 'system', 'heading_weight' => 700, 'heading_tracking' => -1, 'radius' => 12, 'eyebrow' => 'plain'])],
