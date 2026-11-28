@@ -386,8 +386,8 @@
   /* Quiet header: „Darstellung“ without a frame, call to action as a link with an arrow – the menu stays the loudest thing */
   .ncss-topbar-actions .nv-prefs .ncss-preferences-toggle { border-color: transparent; background: none; }
   .ncss-topbar-actions .nv-prefs .ncss-preferences-toggle:hover { background: var(--ncss-color-bg-subtle); }
-  .nv-head-cta { color: var(--f-a); font-weight: 650; border-color: transparent; background: none; }
-  .nv-head-cta::after { content: "→"; margin-inline-start: .35em; transition: translate .2s; }
+  .nv-head-cta { gap: .3em; color: var(--f-a); font-weight: 650; border-color: transparent; background: none; }
+  .nv-head-cta::after { content: "→"; transition: translate .2s; }
   .nv-head-cta:hover { background: var(--ncss-color-bg-subtle); color: var(--f-a-strong); }
   .nv-head-cta:hover::after { translate: .15em 0; }
 

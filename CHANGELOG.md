@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.14 – 2026-11-29
+
+- Kopfleiste: Pfeil des Handlungsaufrufs dicht am Text.
+
 ## 1.0.0-beta.13 – 2026-11-29
 
 - **Vorlage „Oranje“: Zweitfarbe Rennorange** (`#F2600C`, dunkle Schrift darauf; im Dunkelmodus Pfirsich `#FFB38A`) statt Marineblau – Verläufe und Flächen bleiben in der Orange-Familie.
