@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.5 – 2026-11-28
+
+- **Dialoge von image_editor und video_editor** (`Klxm\FluidPlus\Dialog\…`, `assets/dialogs/`): bisher in den beiden AddOns selbst, die jetzt autark sind.
+
 ## 1.0.0-beta.4 – 2026-11-28
 
 - Behoben: Die Backend-Seite „fluid plus → MCP“ brach ab (fehlende `pages/index.php`).

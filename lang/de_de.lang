@@ -1,1 +1,11 @@
 fluid_plus_title = fluid plus
+
+# dialogs of image_editor and video_editor
+fluid_plus_image_edit = Bearbeiten
+fluid_plus_image_edit_hint = Bild im Medienpool bearbeiten (Zuschneiden, Drehen …) – gilt für alle Verwendungen
+fluid_plus_image_adjust = Anpassen
+fluid_plus_image_adjust_hint = Farben und Fokuspunkt im Medienpool anpassen – gilt für alle Verwendungen
+fluid_plus_image_crop = Ausschnitt
+fluid_plus_image_crop_hint = Zuschnitt für dieses Format im Medienpool – gilt für alle Verwendungen
+fluid_plus_video_edit = Video bearbeiten
+fluid_plus_video_edit_hint = Video bearbeiten (Optimieren, Poster, Untertitel …) – öffnet den Medienpool in einem neuen Tab
