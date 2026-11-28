@@ -20,7 +20,8 @@
         "klxm/routes": "^1.0@dev",
         "klxm/tiptap": "^1.0@dev",
         "klxm/navigation_array": "^1.0@dev",
-        "klxm/meta_extras": "^1.0@dev"
+        "klxm/meta_extras": "^1.0@dev",
+        "klxm/glossary": "^1.0@dev"
     },
     "conflict": {
         "klxm/fluid": "<1.0.0-beta.26"

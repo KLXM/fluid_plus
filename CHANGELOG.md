@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.3 – 2026-11-28
+
+- **Anbindung an das AddOn glossary** (`GlossaryBridge`): Schnellglossar im Editor, Element „Glossar“ als Übersichtsseite, Erklärung aus fluid-Blöcken, Tooltips mit CSS und JS des Kits, kein Markieren beim Bearbeiten, Begriffe in interaktiven Bildern.
+
 ## 1.0.0-beta.2 – 2026-11-28
 
 - Diagramme (`Klxm\FluidPlus\Chart`, ECharts) und MCP-Server (`Klxm\FluidPlus\Mcp`, Backend-Seite für Zugangsschlüssel) aus fluid übernommen. Die Tabelle `rex_fluid_mcp_token` gehört jetzt fluid_plus, ihre Einträge bleiben.

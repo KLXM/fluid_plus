@@ -1,19 +1,19 @@
 <?php
 /**
- * Glossary (Klxm\Fluid\Glossary\Glossary): A–Z overview with search – on a term's address ({seite}/{slug}) its
+ * Glossary (addon glossary, Klxm\Glossary\Glossary): A–Z overview with search – on a term's address ({seite}/{slug}) its
  * detail page with short text and full explanation (blocks, editable in edit mode). List markup like the
  * data list (.dl-az), terms as a description list.
  * @var Block $b  @var array $d
  */
 use Klxm\Fluid\Block;
 use Klxm\Fluid\Editing;
-use Klxm\Fluid\Glossary\Glossary;
+use Klxm\Glossary\Glossary;
 use Klxm\Fluid\Kit;
 use Klxm\Routes\Router;
 use Redaxo\Core\Language\Language;
 use Redaxo\Core\Translation\I18n;
 
-if (!Glossary::available()) {
+if (!class_exists(Glossary::class) || !Glossary::available()) {
     if (is_editing()) {
         echo '<div class="wrap"><p class="empty-hint">' . e(I18n::rawMsg('fluid_kit_glossary_needs_yform')) . '</p></div>';
     }

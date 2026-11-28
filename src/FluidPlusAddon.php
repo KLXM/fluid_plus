@@ -40,6 +40,12 @@ final class FluidPlusAddon extends Addon
     }
 
     #[Override]
+    public function boot(): void
+    {
+        Glossary\GlossaryBridge::boot();   // addon glossary (optional): quick glossary, element, fluid blocks, tooltips of the kit
+    }
+
+    #[Override]
     public function getOwnedSchema(): OwnedSchema
     {
         return new OwnedSchema(tables: [Mcp\Tokens::TABLE]);
