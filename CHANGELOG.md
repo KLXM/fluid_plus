@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.18 – 2026-11-29
+
+- **Zehn Vorlagen statt 24**, die sich in Farbe, Schrift und Rahmen klar unterscheiden und zusammen jede Kopf-Variante zeigen: Oranje, NativeCSS, Kanzlei, Handwerk, Agentur, Restaurant, Kultur (jetzt mit Seitenleiste), Gesundheit, Verband, Brutal. Gespeicherte Designs von Websites bleiben unverändert.
+
 ## 1.0.0-beta.17 – 2026-11-29
 
 - **Infoleiste und Fuß-Varianten wieder da** (Design → Kopf & Fuß), im Seitenrahmen von NativeCSS: Infoleiste über dem Kopf (Telefon, E-Mail, Social Media, kurzer Text; Fläche, Akzent, Zweitfarbe oder dunkel), Fußbereich Spalten, Einfach, Zentriert oder Statement (großer Satz mit Handlungsaufruf), Hintergrund des Fußbereichs und Linie darüber (Linie, Schatten, Prägung, Farbband).

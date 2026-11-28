@@ -99,13 +99,15 @@ $design['presets'] = [
     'native' => ['label' => 'NativeCSS', 'description' => $n('preset_native_desc'),
         'values' => $values($light, $dark, ['secondary' => '#314164', 'on_secondary' => '#FFFFFF', 'secondary@dark' => '#9DB0D8', 'on_secondary@dark' => '#0A1628',
             'font_body' => 'system', 'font_head' => 'system', 'heading_weight' => 700, 'heading_tracking' => -1, 'radius' => 12, 'eyebrow' => 'plain'])],
-    'native-graphite' => ['label' => $n('preset_graphite'), 'description' => $n('preset_graphite_desc'),
-        'values' => $values(
-            ['#4A4A49', '#2F2F2E', '#FFFFFF', '#E7ECF3', '#111111', '#1F1F1F', '#55595F', '#FFFFFF', '#F2F4F7', '#DDE2E8', '#1B2233'],
-            ['#C9C9C8', '#E2E2E1', '#111111', '#2E3440', '#F2F3F5', '#D6D8DC', '#A7ABB2', '#121417', '#1B1E23', '#2C3038', '#20283A'],
-            ['secondary' => '#314164', 'on_secondary' => '#FFFFFF', 'secondary@dark' => '#9DB0D8', 'on_secondary@dark' => '#0A1628',
-                'font_body' => 'inter', 'font_head' => 'inter', 'heading_weight' => 650, 'heading_tracking' => -2, 'radius' => 8, 'eyebrow' => 'plain'])],
 ] + $design['presets'];
+// Ten presets that differ clearly (colour, font, frame) and together show every header variant – the others of the former kit
+// fluid are left out (stored website designs stay as they are)
+$keepPresets = ['oranje', 'native', 'kanzlei', 'handwerk', 'agentur', 'restaurant', 'kultur', 'gesundheit', 'verband', 'brutal'];
+$design['presets'] = array_replace(array_flip($keepPresets), array_intersect_key($design['presets'], array_flip($keepPresets)));
+// „Kultur“ had the narrow rail of fluid – now the sidebar of NativeCSS
+if (isset($design['presets']['kultur']['values'])) {
+    $design['presets']['kultur']['values']['header'] = 'sidebar';
+}
 
 $t = static fn (string $key): string => I18n::rawMsg('fluid_rich_' . $key);
 
