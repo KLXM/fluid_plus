@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.10 – 2026-11-28
+
+- Behoben: „Älterer/Neuerer Beitrag“ am Ende eines Beitrags rutschte nach einem farbigen Abschnitt in dessen Trennwelle (Kacheln oben beschnitten). Der Abstand rechnet jetzt die Höhe der Abschnittstrennung ein.
+
 ## 1.0.0-beta.9 – 2026-11-28
 
 - **Reiter, Slider, Galerie, Code und Downloads bauen auf NativeCSS auf.** Reiter mit `<ncss-tabs>`, Slider mit `<ncss-slideshow>` (Überblenden, endlos, nur Pfeile oder nur Punkte, automatisch mit Pause-Knopf), Galerie mit `.ncss-grid`, `.ncss-masonry` und `.ncss-justified` und der Lightbox von NativeCSS, Code mit dem Code-Block von NativeCSS (Kopierknopf, Hervorhebung mit Prism für HTML, CSS, JavaScript und Terminal), Downloads mit der Dateiliste von NativeCSS. Die alten Dateien des Kits fluid (`b-media.css`, `media.css`, `media.js`, `b-tabs.css`, `tabs.js`, `b-code.css`, `code.js`, `b-downloads.css`) und `fluid_lightbox()` sind entfernt.
