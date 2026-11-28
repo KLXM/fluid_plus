@@ -10,10 +10,21 @@ use Redaxo\Core\Translation\I18n;
  *   image       image on top
  *   overlay     text on the image
  *   horizontal  landscape as soon as the card is wide enough (.ncss-card--horizontal in .ncss-card-container)
+ *   stack       „Gestapelt“: cards slide over each other while scrolling (cards-story.php, .ncss-stack-section)
+ *   scroll      „Querlauf“: the row moves sideways while scrolling (cards-story.php, .ncss-scroll-horizontal)
  * „reel“ (swipeable strip) comes from the kit fluid.
  * @var Block $b  @var array $d
  */
 $v = $b->variant() ?: 'image';
+// „Gestapelt“ and „Querlauf“ (scroll storytelling, own view) – while editing as a plain grid, so every card is reachable
+if (in_array($v, ['stack', 'scroll'], true)) {
+    if (!is_editing()) {
+        require __DIR__ . '/cards-story.php';
+
+        return;
+    }
+    $v = 'image';
+}
 if (!in_array($v, ['image', 'overlay', 'horizontal'], true)) {
     require Kit::get('fluid')->view('cards');
 

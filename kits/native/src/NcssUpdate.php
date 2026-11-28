@@ -63,6 +63,8 @@ final class NcssUpdate
         'components/pricing.css',        // Packages „Karten“
         'components/leaders.css',        // Packages „Preisliste (Speisekarte)“
         'components/dropdown.css',       // Language switch in the header from three languages on (@dropdown)
+        'components/scroll-horizontal.css', // Cards „Querlauf“ (@scroll)
+        'components/text-reveal.css',    // Quote „Aufdecken“ (@reveal)
     ];
 
     /** NativeCSS components fluid doesn't use (yet) – not in the manifest, the files are still available */
@@ -71,7 +73,7 @@ final class NcssUpdate
         'components/video-text.css', 'components/video-float.css', 'components/video-card.css', 'components/theme-toggle.css',
         'components/lightbox.css', 'components/subnav.css', 'components/spotlight.css', 'components/expand-panels.css',
         'components/command-palette.css', 'components/hovercard.css', 'components/notification.css', 'components/aurora.css',
-        'components/backdrop.css', 'components/curtain.css', 'components/scroll-horizontal.css', 'components/text-reveal.css',
+        'components/backdrop.css', 'components/curtain.css',
         'components/reveal-pin.css',
         // in the manifest since 1.1.0, no block in fluid (yet)
         'components/tabs.css', 'components/tooltip.css', 'components/pagination.css', 'components/alert.css', 'components/avatar.css',

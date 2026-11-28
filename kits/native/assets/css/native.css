@@ -317,4 +317,47 @@
 
   /* Fade-in effect off when „Dezente Animationen“ is switched off in the design (preview in the style editor) */
   html:not(.has-motion) .ncss-reveal { animation: none; clip-path: none; opacity: 1; translate: none; scale: none; }
+
+  /* ---------------------------------------------------------------- Storytelling (cards-story.php, quote „Aufdecken“) */
+  /* Story card: image and text side by side from 40rem, page colours (also in coloured sections) */
+  .nv-story-card { display: grid; gap: var(--f-s-m); align-content: center; container-type: inline-size;
+    background: var(--f-surface); color: var(--f0-text, var(--f-text)); border: 1px solid var(--f-line); border-radius: var(--f-radius); }
+  .nv-story-card__media { overflow: hidden; border-radius: calc(var(--f-radius) * .75); }
+  .nv-story-card__media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .nv-story-card__title { margin: 0; color: var(--f0-ink, var(--f-ink)); font-family: var(--f-font-head); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); font-weight: var(--f-hw, 800); line-height: 1.08; letter-spacing: -.015em; }
+  .nv-hscroll .nv-story-card__title { font-size: clamp(1.25rem, 1rem + .8vw, 1.6rem); }
+  .nv-story-card__text { margin: var(--f-s-xs) 0 0; color: var(--f0-text, var(--f-text)); }
+  .nv-story-card__more { margin: var(--f-s-m) 0 0; }
+  /* „Gestapelt“: card size within the pinned stage, image beside the text on wide cards */
+  .nv-stack { --ncss-stack-card-width: min(92vw, 64rem); --ncss-stack-card-height: min(70lvh, 34rem); --ncss-stack-fan: 1.25rem; }
+  .nv-stack .ncss-stack-card { align-items: stretch; padding: var(--f-s-l); }
+  @container (min-width: 40rem) { .nv-stack .nv-story-card { grid-template-columns: 1.1fr 1fr; align-items: center; }
+    .nv-stack .nv-story-card__media { block-size: 100%; } }
+  /* „Querlauf“: cards of a fixed width in the moving row */
+  .nv-hscroll .ncss-scroll-horizontal-track > * { inline-size: min(80vw, 26rem); }
+  .nv-hscroll .nv-story-card { block-size: 100%; padding: var(--f-s-m); align-content: start; }
+  .nv-hscroll .nv-story-card__media { aspect-ratio: 3 / 2; }
+
+  /* Quote „Aufdecken“: one large statement, revealed word by word (components/text-reveal.css) */
+  .nv-statement { text-align: center; }
+  .nv-statement__quote { margin: 0 auto; padding: 0; border: 0; max-inline-size: 22ch; }
+  .nv-statement__text { margin: 0; color: var(--f-ink); font-family: var(--f-font-head); font-size: clamp(2rem, 1.2rem + 4vw, 4.5rem);
+    font-weight: var(--f-hw, 800); line-height: 1.05; letter-spacing: -.02em; --ncss-text-reveal-color: var(--f-ink); }
+  .nv-statement__by { margin: var(--f-s-l) 0 0; color: var(--f-muted); font-family: var(--f-font-mono); font-size: .875rem; letter-spacing: .04em; }
+
+  /* Section background „Fließend“: soft drifting color fields in accent and secondary colour (technique and motion of
+     components/aurora.css in NativeCSS, transform only, still with reduced motion) – text stays the page's colour */
+  .sec.bg-fluid { --nv-fl-1: color-mix(in oklch, var(--f-a) 34%, var(--f-bg)); --nv-fl-2: color-mix(in oklch, var(--f-b) 30%, var(--f-bg));
+    --nv-fl-3: color-mix(in oklch, var(--f-a) 18%, var(--f-b) 14%); position: relative; isolation: isolate; overflow: clip; background-color: var(--f-bg); }
+  .sec.bg-fluid::before, .sec.bg-fluid::after { content: ""; position: absolute; z-index: -1; inset: -25%; opacity: .75; pointer-events: none;
+    background-repeat: no-repeat; will-change: transform; }
+  .sec.bg-fluid::before { background-image: radial-gradient(closest-side, var(--nv-fl-1), transparent), radial-gradient(closest-side, var(--nv-fl-2), transparent);
+    background-size: 60% 70%, 55% 65%; background-position: 10% 20%, 90% 80%; animation: nv-fluid-a 16s ease-in-out infinite alternate; }
+  .sec.bg-fluid::after { background-image: radial-gradient(closest-side, var(--nv-fl-3), transparent), radial-gradient(closest-side, var(--nv-fl-1), transparent);
+    background-size: 50% 60%, 40% 45%; background-position: 85% 15%, 20% 85%; animation: nv-fluid-b 21s ease-in-out infinite alternate; }
+  @keyframes nv-fluid-a { 0% { transform: translate(-8%, -4%) rotate(0deg) scale(1); } 50% { transform: translate(10%, 6%) rotate(12deg) scale(1.15); } 100% { transform: translate(-4%, 10%) rotate(-8deg) scale(.95); } }
+  @keyframes nv-fluid-b { 0% { transform: translate(8%, 6%) rotate(0deg) scale(1.1); } 50% { transform: translate(-12%, -6%) rotate(-14deg) scale(.9); } 100% { transform: translate(4%, -10%) rotate(10deg) scale(1.2); } }
+  @media (prefers-reduced-motion: reduce) { .sec.bg-fluid::before, .sec.bg-fluid::after { animation: none; will-change: auto; } }
+  html:not(.has-motion) .sec.bg-fluid::before, html:not(.has-motion) .sec.bg-fluid::after { animation: none; }
+  @media (forced-colors: active) { .sec.bg-fluid::before, .sec.bg-fluid::after { display: none; } }
 }

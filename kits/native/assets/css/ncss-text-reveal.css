@@ -1,0 +1,2 @@
+/* NativeCSS components/text-reveal.css – only on pages that need it (kit.php → assets). Layers as in NativeCSS's ncss.css. */
+@import url("../ncss/components/text-reveal.css") layer(components);

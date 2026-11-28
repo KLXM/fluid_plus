@@ -7,10 +7,29 @@ use Redaxo\Core\Translation\I18n;
 /**
  * Quote / testimonials in the kit „NativeCSS“: „Groß“ as a featured testimonial (.ncss-testimonial--featured), „Raster“ as
  * a grid of equal-height cards with an aligned person row (.ncss-testimonial-grid) – figure/blockquote/figcaption, the
- * name as text (not <cite>). „Wischbares Band“ and „Laufband“ come from the kit fluid.
+ * name as text (not <cite>). „Aufdecken“: one statement revealed word by word while scrolling. „Wischbares Band“ and
+ * „Laufband“ come from the kit fluid.
  * @var Block $b  @var array $d
  */
 $v = $b->variant() ?: 'single';
+// „Aufdecken“: one statement, word by word while scrolling (components/text-reveal.css + js/text-reveal.js); while editing plain
+if ('reveal' === $v) {
+    $it = array_values(array_filter((array) ($d['items'] ?? []), static fn ($i) => '' !== trim((string) ($i['text'] ?? '')) || is_editing()))[0] ?? null;
+    if (null === $it) {
+        return;
+    }
+    $edit = is_editing();
+    if (!$edit) {
+        Kit::active()->markUsed('quote', '@reveal');
+    }
+    $by = trim(implode(', ', array_filter([trim((string) ($it['name'] ?? '')), trim((string) ($it['role'] ?? ''))])));
+    echo '<div class="wrap nv-statement">' . fluid_head($b, 'sec-head--center')
+        . '<blockquote class="nv-statement__quote"><p class="nv-statement__text' . ($edit ? '' : ' ncss-text-reveal') . '"' . ($edit ? $b->edit('items.0.text') : ' data-ncss-text-reveal') . '>'
+        . nl2br(e((string) ($it['text'] ?? '')), false) . '</p></blockquote>'
+        . ('' !== $by ? '<p class="nv-statement__by">' . e($by) . '</p>' : '') . '</div>';
+
+    return;
+}
 if (!in_array($v, ['single', 'grid'], true)) {
     require Kit::get('fluid')->view('quote');
 

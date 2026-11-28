@@ -1,0 +1,2 @@
+/* NativeCSS components/scroll-horizontal.css – only on pages that need it (kit.php → assets). Layers as in NativeCSS's ncss.css. */
+@import url("../ncss/components/scroll-horizontal.css") layer(components);

@@ -57,7 +57,19 @@ $values = static function (array $l, array $d, array $rest) use ($colorKeys): ar
 
     return $v + $rest;
 };
+// IBM Plex Mono for labels, figures and code (self-hosted in fluid, assets/fonts/ibm-plex-mono) – preset „Sand“
+$design['fonts']['ibm-plex-mono'] = ['label' => 'IBM Plex Mono', 'stack' => '"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',
+    'fontsource' => 'ibm-plex-mono', 'variable' => false, 'weights' => [400, 500]];
 $design['presets'] = [
+    // „Sand“: warm paper, aubergine and night blue, Lato with IBM Plex Mono – like the KLXM look, with a fluid touch
+    // (section background „Fließend“, wave dividers). Checked AA light and dark.
+    'sand' => ['label' => $n('preset_sand'), 'description' => $n('preset_sand_desc'),
+        'values' => $values(
+            ['#581D47', '#3F1433', '#FFFFFF', '#F0DCE8', '#262625', '#484847', '#5F5C58', '#EDE9E3', '#E4DFD7', '#D2CBC0', '#2A1424'],
+            ['#E2B4D4', '#F0CFE5', '#1A0F17', '#3A2333', '#F3EFE9', '#D8D3CB', '#A9A39A', '#171B23', '#1D222C', '#2E3442', '#0F1218'],
+            ['secondary' => '#314164', 'on_secondary' => '#FFFFFF', 'secondary@dark' => '#A9BEF2', 'on_secondary@dark' => '#10182B',
+                'font_body' => 'lato', 'font_head' => 'lato', 'font_mono' => 'ibm-plex-mono', 'heading_weight' => 900, 'heading_tracking' => -2,
+                'radius' => 16, 'eyebrow' => 'plain', 'dividers' => 'wave'])],
     'native' => ['label' => 'NativeCSS', 'description' => $n('preset_native_desc'),
         'values' => $values($light, $dark, ['secondary' => '#314164', 'on_secondary' => '#FFFFFF', 'secondary@dark' => '#9DB0D8', 'on_secondary@dark' => '#0A1628',
             'font_body' => 'system', 'font_head' => 'system', 'heading_weight' => 700, 'heading_tracking' => -1, 'radius' => 12, 'eyebrow' => 'plain'])],
@@ -73,6 +85,8 @@ $t = static fn (string $key): string => I18n::rawMsg('fluid_rich_' . $key);
 
 return [
     'label' => 'NativeCSS',
+    // „Fließend“: soft drifting color fields behind the section (aurora of NativeCSS, see native.css) – light background
+    'backgrounds' => ['fluid' => $n('bg_fluid')],
     // Text formats: those of fluid plus the lists and buttons of NativeCSS (components/lists.css, helpers/forms.css)
     'text' => [
         'headings' => ['ncss-text-gradient-brand' => $t('ncss_gradient')],
@@ -100,6 +114,15 @@ return [
     ],
     // Additional display only in this kit (missing from the select in kit fluid; saved blocks show „Abwechselnd“ there)
     'blocks' => [
+        // Scroll storytelling (views/cards-story.php, views/quote.php)
+        'cards' => [
+            'variants' => ['stack' => $n('cards_stack'), 'scroll' => $n('cards_scroll')],
+            'variant_help' => ['stack' => $n('cards_stack_help'), 'scroll' => $n('cards_scroll_help')],
+        ],
+        'quote' => [
+            'variants' => ['reveal' => $n('quote_reveal')],
+            'variant_help' => ['reveal' => $n('quote_reveal_help')],
+        ],
         'media_text' => [
             'variants' => ['morph' => $n('media_text_morph')],
             'variant_help' => ['morph' => $n('media_text_morph_help')],
@@ -115,6 +138,11 @@ return [
         'css/hx-compare.css' => ['hero:compare'], 'js/compare.js' => ['hero:compare'], 'js/scrolly.js' => [],
         'css/ncss-reveal.css' => ['@reveal'], 'ncss/js/reveal.js' => ['@reveal'],
         'css/ncss-morph.css' => ['media_text:@morph', 'video:@morph'],
+        // Storytelling: cards „Gestapelt“ (scroll-stack.css is in the base; JS for browsers without scroll timelines),
+        // cards „Querlauf“, quote „Aufdecken“
+        'ncss/js/scroll-stack-fallback.js' => ['cards:@stack'],
+        'css/ncss-scroll-horizontal.css' => ['cards:@scroll'], 'ncss/js/scroll-horizontal.js' => ['cards:@scroll'],
+        'css/ncss-text-reveal.css' => ['quote:@reveal'], 'ncss/js/text-reveal.js' => ['quote:@reveal'],
         // Round 2: tables, filter, timeline, testimonials, pricing table, price list, language switch from 3 languages –
         // not the kit fluid's own files for this (css/tables.css, css/filter.css)
         'css/tables.css' => [], 'css/filter.css' => [],
