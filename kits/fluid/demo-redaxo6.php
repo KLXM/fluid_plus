@@ -2062,6 +2062,87 @@ vollständig: Module, Templates, Schema'],
             ],
         ],
 
+        // ------------------------------------------------------------------ Post: columns
+        [
+            'slug' => 'spalten-geloest', 'title' => 'Spalten? Gelöst. REDAXO pur.', 'parent' => 'neuigkeiten',
+            'post' => ['date' => '2026-10-20', 'author' => 'KLXM Crossmedia', 'tags' => 'Layout, Spalten, Module', 'image' => 'fluid-spalten-website.jpg', 'excerpt' => 'Mehrspaltige Layouts in REDAXO – ohne Wrapper-Modul, ohne Sonder-Elemente. Die Inhalte der Spalten sind echte Slices, im Backend wie auf der Website.'],
+            'blocks' => [
+                ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Zwei Spalten in REDAXO – das hieß bisher meistens Klammern bauen: ein Modul „Spalte öffnen“, die Inhalte, ein Modul „Spalte schließen“. Oder ein Riesen-Modul mit eigenen Feldern für jede Spalte. fluid löst das anders. Und zwar mit REDAXO selbst.</p><h2>Die Idee</h2><p>Ein Element <strong>Layout (Spalten)</strong> legt die Aufteilung fest: ½ + ½, ⅔ + ⅓, drei oder vier Spalten, dazu Ausrichtung und Abstand. Die Inhalte sind einfach die Slices direkt danach – jeder bekommt nur eine <strong>Spaltennummer</strong>. Kein Wrapper, kein Ende-Modul, keine verschachtelten Daten. Die Reihenfolge ist die Reihenfolge des Cores.</p><h2>Was in eine Spalte darf</h2><p>Jedes Element mit <code>nestable: true</code> – Text, Bild, Diagramm, Zitat, Kennzahlen oder Ihre eigenen. Und weil fluid-Elemente REDAXO-Module sind, ist auch das kein Sonderfall: Es sind Module mit einer Klasse, Feldern als Attributen und <code>output()</code>.</p>']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Auf der Website', 'title' => 'Spalten sehen, Spalten ziehen.', 'text' => '<p>Im Bearbeiten-Modus zeigt jede Spalte ihren Rahmen. Die Leiste nennt den Weg – „Layout › Spalte 2/2 · Diagramm“. Die Breite der Spalten zieht man direkt mit dem Greifer zwischen ihnen.</p>', 'list' => '„+ Block in diese Spalte“ in jeder Spalte
+Greifer für die Breite
+Verschieben, kopieren, online stellen – je Element', 'image' => 'fluid-spalten-website.jpg', 'ratio' => '16:9', 'split' => 'media']],
+                ['type' => 'media_text', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'left', 'eyebrow' => 'Im Backend', 'title' => 'Dieselben Spalten. Dieselben Slices.', 'text' => '<p>Im Backend stehen die Inhalte im Layout nebeneinander – jeder mit den Knöpfen des Cores: editieren, löschen, online, verschieben. „+ Block in Spalte 1“ fügt direkt in die richtige Spalte ein.</p>', 'list' => 'Kein eigenes Backend, keine Sondermaske
+Rechte wie bei jedem Modul
+Versionen und Arbeitsversion des Cores', 'image' => 'fluid-spalten-backend.jpg', 'ratio' => '16:9', 'split' => 'media']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Darunter', 'title' => 'REDAXO pur.', 'text' => '<p>Ein Klick auf „Baum“ zeigt, was wirklich gespeichert ist: das Layout, darunter ganz normale Slices – „Spalte 1/2 im Layout ½ + ½“. Eine flache Liste, wie REDAXO sie immer kannte.</p>', 'list' => '', 'image' => 'fluid-spalten-baum.jpg', 'ratio' => '16:9', 'split' => 'media']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Ohne fluid plus? So geht’s.</h2><p>In den Kits von fluid plus ist alles fertig: das Element „Layout (Spalten)“, das CSS und Spalten-fähige Elemente. Mit fluid allein – ohne Kit, mit Ihren eigenen Templates – reichen drei Dateien: ein Layout-Element, ein Element, das in Spalten darf, und ein paar Zeilen CSS für das Raster.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => 'Für Entwickler', 'title' => 'Drei Dateien, fertig.', 'intro' => 'Getestet mit fluid ohne fluid plus: Layout-Element mit BareKit, ein eigenes Element mit nestable und das Raster als CSS.', 'note' => 'Nach dem Anlegen: composer dump-autoload und php bin/console cache:clear. Das CSS gehört in das Stylesheet Ihres Templates.', 'items' => [['file' => 'src/Module/Spalten.php', 'lang' => 'php', 'code' => '<?php
+
+namespace Project\\Module;
+
+use Klxm\\Fluid\\BareKit;
+use Klxm\\Fluid\\Kit;
+use Klxm\\Fluid\\LayoutBlock;
+use Redaxo\\Core\\Content\\AsModule;
+
+// Das Layout-Element: Felder (Aufteilung, Ausrichtung, Abstand …) und
+// Ausgabe bringt LayoutBlock mit – nur das Kit fehlt.
+#[AsModule(\'fluid.spalten\', \'Spalten\')]
+final class Spalten extends LayoutBlock
+{
+    public static function kit(): Kit
+    {
+        return BareKit::instance();   // ohne Kit: Ihre Templates
+    }
+}'], ['file' => 'src/Module/Kachel.php', 'lang' => 'php', 'code' => '<?php
+
+namespace Project\\Module;
+
+use Klxm\\Fluid\\BareKit;
+use Klxm\\Fluid\\BlockModule;
+use Klxm\\Fluid\\Field\\AsFluidBlock;
+use Klxm\\Fluid\\Kit;
+use Redaxo\\Core\\Content\\AsModule;
+use Redaxo\\Core\\Form\\Field\\Text;
+use Redaxo\\Core\\Form\\Field\\Textarea;
+
+use function Redaxo\\Core\\View\\escape;
+
+#[AsModule(\'fluid.kachel\', \'Kachel\')]
+#[AsFluidBlock(icon: \'square\', nestable: true)]   // darf in eine Spalte
+final class Kachel extends BlockModule
+{
+    #[Text(\'Überschrift\', required: true)]
+    public string $title = \'\';
+
+    #[Textarea(\'Text\', rows: 3)]
+    public string $text = \'\';
+
+    public static function kit(): Kit
+    {
+        return BareKit::instance();
+    }
+
+    public function output(): string
+    {
+        return \'<div class="kachel"><h3\' . $this->edit(\'title\') . \'>\' . escape($this->title) . \'</h3>\'
+            . \'<p\' . $this->edit(\'text\', \'lines\') . \'>\' . nl2br(escape($this->text), false) . \'</p></div>\';
+    }
+}'], ['file' => 'public/css/spalten.css', 'lang' => 'css', 'code' => '/* Spalten ohne Kit – das Raster, das Layout::render() ausgibt */
+.lay-grid { display: flex; flex-wrap: wrap; gap: 2rem; }
+.lay-col { flex: 1 1 0; min-inline-size: min(100%, 18rem); display: grid; gap: 1.5rem; align-content: start; }
+.lay-col--w2 { flex-grow: 2; }
+.lay-col--w3 { flex-grow: 3; }
+.lay-v-center { align-items: center; }
+.lay-v-bottom { align-items: flex-end; }
+.lay-gap-small { gap: 1rem; }
+.lay-gap-large { gap: 3.5rem; }
+.lay-rev { flex-wrap: wrap-reverse; }']]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p>Das war’s. Das Layout-Element bringt Felder, Ausgabe und Bearbeitung mit – auf der Website und im Backend. Mehr Beispiele mit Hintergründen, Karten und vier Spalten zeigt die Seite <a href="/abschnitte-spalten">Abschnitte & Spalten</a>.</p>']],
+                $cta,
+            ],
+        ],
+
         [
             'slug' => 'fluid-ist-da', 'title' => 'fluid für REDAXO 6', 'parent' => 'neuigkeiten',
             'post' => ['date' => '2026-10-12', 'author' => 'Friends Of REDAXO', 'tags' => 'REDAXO 6, Release', 'excerpt' => 'Bearbeiten direkt auf der Website – mit Blöcken als echten Slices, Arbeitsversion und Rechten wie im Backend.'],
