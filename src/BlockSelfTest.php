@@ -124,7 +124,7 @@ final class BlockSelfTest
     private function toc(): void
     {
         if (!function_exists('fluid_toc')) {
-            Kit::get(Kit::DEFAULT)?->definition();   // loads functions.php of the kit fluid
+            Kit::get(Kit::DEFAULT)?->definition();   // loads functions.php of the standard kit
         }
         if (!function_exists('fluid_toc')) {
             $this->fails[] = 'Table of contents: fluid_toc() missing';
@@ -155,7 +155,7 @@ final class BlockSelfTest
         $map = (array) (Kit::get(Kit::DEFAULT)?->definition()['assets'] ?? []);
         $this->check(['@videotoggle'] === ($map['css/video-toggle.css'] ?? null) && ['@videotoggle'] === ($map['js/hero-video.js'] ?? null), 'Video toggle: kit.php → assets');
         foreach (['pause', 'play'] as $n) {
-            $this->check(str_contains((string) file_get_contents(dirname(__DIR__) . '/assets/kits/fluid/icons/core.svg'), 'id="i-' . $n . '"'), 'Video toggle: icon "' . $n . '" in the icon set');
+            $this->check(str_contains((string) file_get_contents(dirname(__DIR__) . '/kits/native/assets/icons/core.svg'), 'id="i-' . $n . '"'), 'Video toggle: icon "' . $n . '" in the icon set');
         }
     }
 

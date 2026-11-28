@@ -42,6 +42,7 @@ final class FluidPlusAddon extends Addon
     #[Override]
     public function boot(): void
     {
+        KitTakeOver::run();   // kit „fluid“ went up in NativeCSS: kit choice and design values move over
         Search\Search::boot();   // website search (Loupe): index, element „Suche“
         // fluid reports content changes (editor, MCP, publishing, core handlers): rebuild the search index on the next search
         \Redaxo\Core\ExtensionPoint\Extension::register('FLUID_CONTENT_CHANGED', static fn () => Search\Search::markDirty());

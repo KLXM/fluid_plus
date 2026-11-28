@@ -1,6 +1,11 @@
 <?php
 
 use Redaxo\Core\Translation\I18n;
+use Klxm\Fluid\Kit;
+
+// The former kit „fluid“ has gone up in NativeCSS: its definition (base.php – blocks, text formats, style editor,
+// asset mapping) is the base; NativeCSS lays its own over it (Kit::merge as for an inheriting kit).
+$parent = (static fn (): array => require __DIR__ . '/base.php')();
 
 /*
  * Kit „NativeCSS“ – inherits from kit fluid ($parent). Own page frame (template.view.php) and own views for
@@ -84,7 +89,7 @@ $design['presets'] = [
 
 $t = static fn (string $key): string => I18n::rawMsg('fluid_rich_' . $key);
 
-return [
+return Kit::merge($parent, [
     'label' => 'NativeCSS',
     // „Fließend“: soft drifting color fields behind the section (aurora of NativeCSS, see native.css) – light background
     'backgrounds' => ['fluid' => $n('bg_fluid')],
@@ -172,4 +177,4 @@ return [
         'css/b-cta.css' => ['cta:split', 'cta:big'],
         'css/b-faq.css' => [],
     ],
-];
+]);

@@ -16,8 +16,8 @@ use function Redaxo\Core\View\escape;
 
 /**
  * Kit „NativeCSS“: page frame and blocks based on NativeCSS (https://github.com/skerbis/nativecss, MIT) –
- * cascade layers, container queries, light-dark(), native elements (dialog, details). Inherits from the kit fluid: blocks
- * without their own view come from there and look like NativeCSS via the token bridge (assets/css/native.css).
+ * cascade layers, container queries, light-dark(), native elements (dialog, details). The standard kit: the former kit
+ * „fluid“ has gone up in it (base.php, views/base/, css/site.css) – its element styles follow NativeCSS via the token bridge.
  */
 #[AsFluidKit('native', 'NativeCSS')]
 final class NativeKit extends Kit
@@ -32,7 +32,8 @@ final class NativeKit extends Kit
         $prefs = (bool) Settings::get('visitor_prefs', false);
         $prefsCss = $prefs ? ['css/ncss-preferences.css', ...((bool) Settings::get('visitor_prefs_fonts', true) ? ['css/ncss-preferences-fonts.css'] : [])] : [];
         $css = [$this->assetUrl('css/ncss-base.css'), ...array_map($this->assetUrl(...), $prefsCss), ...$this->designCss(), ...$this->blockCss(Editing::active()), ...$this->kitCss()];
-        $fluidCss = Kit::get(Kit::DEFAULT)?->assetUrl('css/site.css') ?? '';
+        // base styles of the elements (formerly kit „fluid“), imported as layer „fluid“ below NativeCSS's components
+        $fluidCss = $this->assetUrl('css/site.css');
 
         $h = self::titleTags($article);
         if ($prefs) {

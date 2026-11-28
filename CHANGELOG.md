@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta.8 – 2026-11-28
+
+- **Das Kit „fluid“ ist in NativeCSS aufgegangen.** Ein Kit: NativeCSS (Schlüssel `native`). Elemente, Ansichten (`views/`, frühere Varianten in `views/base/`), Grund-CSS (`css/site.css` als Layer „fluid“), Style-Editor (`design.php`), Funktionen, Symbole und Demo-Inhalte liegen in `kits/native/`. Websites mit „fluid“ nutzen beim ersten Start NativeCSS und behalten ihre Design-Werte. **Bricht:** Namensraum `Klxm\FluidPlus\Kit\Fluid` → `Klxm\FluidPlus\Kit\Native` (z. B. `FluidBlock`); der Template-Schlüssel `fluid` bleibt.
+- NativeCSS: Karten „Gestapelt“ und „Querlauf“, Zitat „Aufdecken“, Hintergrund „Fließend“, Vorlage „Oranje“, Logo-Größe, eigene Bearbeitungsansicht für Scrollytelling, Navigation mit nur einem offenen Untermenü (skerbis/nativecss#14), kein falscher Ladefehler im Videoplayer auf iOS.
+- News (Beiträge mit Datum, Autor, Schlagworten; Sortierung nach Datum) – siehe beta.7.
+
 ## 1.0.0-beta.7 – 2026-11-28
 
 - **News** (vorher Blog in fluid): Ein Bereich und seine Beiträge sind Meta-Felder des Cores (`NewsArea`, `NewsPost`: Datum, Autor, Schlagworte). Sie stehen im Backend beim Artikel und auf der Website in den Seiteneinstellungen.

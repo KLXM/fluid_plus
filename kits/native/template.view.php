@@ -14,7 +14,7 @@
 use Klxm\FluidPlus\News\News;
 use Klxm\Fluid\InlineStyle;
 use Klxm\Fluid\Kit;
-use Klxm\FluidPlus\Kit\Fluid\FluidTemplate;
+use Klxm\FluidPlus\Kit\Native\FluidTemplate;
 use Klxm\FluidPlus\Kit\Native\NativeKit;
 use Klxm\Fluid\KitHead;
 use Klxm\Fluid\Settings;

@@ -15,7 +15,7 @@ use Redaxo\Core\Translation\I18n;
  */
 $v = $b->variant() ?: 'cards';
 if ('table' === $v) {
-    require Kit::get('fluid')->view('pricing');
+    require __DIR__ . '/base/pricing.php';
 
     return;
 }

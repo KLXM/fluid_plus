@@ -11,7 +11,7 @@ use Klxm\Fluid\Kit;
  */
 $motion = false !== (bool) (Kit::active()->design()->get('motion') ?? true);
 if ('marquee' !== $b->variant() || is_editing() || !$motion) {
-    require Kit::get('fluid')->view('logos');
+    require __DIR__ . '/base/logos.php';
 
     return;
 }

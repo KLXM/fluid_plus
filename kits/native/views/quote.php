@@ -31,7 +31,7 @@ if ('reveal' === $v) {
     return;
 }
 if (!in_array($v, ['single', 'grid'], true)) {
-    require Kit::get('fluid')->view('quote');
+    require __DIR__ . '/base/quote.php';
 
     return;
 }

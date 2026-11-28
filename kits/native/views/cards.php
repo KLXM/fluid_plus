@@ -26,7 +26,7 @@ if (in_array($v, ['stack', 'scroll'], true)) {
     $v = 'image';
 }
 if (!in_array($v, ['image', 'overlay', 'horizontal'], true)) {
-    require Kit::get('fluid')->view('cards');
+    require __DIR__ . '/base/cards.php';
 
     return;
 }

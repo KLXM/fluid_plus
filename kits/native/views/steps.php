@@ -14,7 +14,7 @@ use Redaxo\Core\Translation\I18n;
  * @var Block $b  @var array $d
  */
 if ('timeline' !== $b->variant()) {
-    require Kit::get('fluid')->view('steps');
+    require __DIR__ . '/base/steps.php';
 
     return;
 }

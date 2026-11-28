@@ -12,7 +12,7 @@ use Klxm\Fluid\Kit;
  */
 $v = in_array($b->variant(), ['band', 'box', 'split', 'big'], true) ? $b->variant() : 'band';
 if (!in_array($v, ['band', 'box'], true)) {
-    require Kit::get('fluid')->view('cta');
+    require __DIR__ . '/base/cta.php';
 
     return;
 }

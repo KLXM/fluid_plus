@@ -30,7 +30,7 @@ if ('morph' === $v) {
     $v = 'right';
 }
 if (!in_array($v, ['auto', 'right', 'left'], true)) {
-    require Kit::get('fluid')->view('media_text');
+    require __DIR__ . '/base/media_text.php';
 
     return;
 }

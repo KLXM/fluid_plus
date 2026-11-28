@@ -25,7 +25,7 @@
         "loupe/loupe": "^1.1"
     },
     "conflict": {
-        "klxm/fluid": "<1.0.0-beta.33"
+        "klxm/fluid": "<1.0.0-beta.34"
     },
     "suggest": {
         "yakamara/yform": "Forms, data lists, inbox and records on the website",
@@ -38,7 +38,6 @@
     "autoload": {
         "psr-4": {
             "Klxm\\FluidPlus\\": "src/",
-            "Klxm\\FluidPlus\\Kit\\Fluid\\": "kits/fluid/src/",
             "Klxm\\FluidPlus\\Kit\\Native\\": "kits/native/src/"
         }
     },

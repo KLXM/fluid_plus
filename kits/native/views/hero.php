@@ -15,7 +15,7 @@ use Klxm\Fluid\Kit;
  */
 $v = $b->variant() ?: 'split';
 if (!in_array($v, ['split', 'centered', 'compact', 'type', 'fullbleed'], true)) {
-    require Kit::get('fluid')->view('hero');
+    require __DIR__ . '/base/hero.php';
 
     return;
 }
