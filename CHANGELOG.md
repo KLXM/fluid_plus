@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.25 – 2026-11-29
+
+- NativeCSS 1.5.2 übernommen: der iOS-Fix für Video und Audio mit Untertiteln ist jetzt offiziell in NativeCSS (bisher lokal), dazu die Korrektur für Listen in rechtsbündigen Einträgen der abwechselnden Zeitleiste (1.5.1).
+
 ## 1.0.0-beta.24 – 2026-11-29
 
 - **Video mit Untertiteln auf dem iPhone:** Die eigentliche Ursache war ein Fehler in iOS 18: Ein Video mit mehreren Untertitelspuren (`<track>`) lässt sich dort nicht abspielen. Der Player von NativeCSS lädt die Untertitel jetzt selbst und hängt sie per Skript ein – Untertitel-Menü, Standardsprache und Vollbild funktionieren wie bisher. Vorab übernommen aus NativeCSS (PR skerbis/nativecss#17).
