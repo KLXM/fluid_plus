@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.27 – 2026-11-29
+
+- Beitrag „fluid ohne fluid plus“: Normale Module haben jetzt die Leiste von fluid (Bearbeiten, verschieben, löschen, „+“) – Text und Screenshot in Schritt 4 entsprechend, Stand fluid 1.0.0-beta.43.
+- Verlangt fluid ≥ 1.0.0-beta.43.
+
 ## 1.0.0-beta.26 – 2026-11-29
 
 - **Demo:** neuer Beitrag „fluid ohne fluid plus: Schritt für Schritt zur eigenen kleinen Website“ (deutsch und englisch) – Installation, Template, Seiten, Modul, Element, Link, Spalten, Seitenkopf und eigenes Design im Design-Editor, mit Screenshots aus einer Installation nur mit fluid.
