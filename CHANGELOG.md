@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.29 – 2026-11-30
+
+- Demo: Seite „Native Module“, News „Neu: normale Module …“ und Schritt 4 der Anleitung „fluid ohne fluid plus“ beschreiben den neuen Stand: Module haben auf der Website alles, was sie im Backend können – bearbeiten, verschieben, online/offline, kopieren, ausschneiden, duplizieren, löschen und einfügen, auch Module mit eigenem `input()`. Die Leiste zeigt das Kennzeichen „Modul“. Neue Screenshots (deutsch und englisch).
+- Verlangt fluid ≥ 1.0.0-beta.45.
+
 ## 1.0.0-beta.28 – 2026-11-30
 
 - Demo: News „Neu: normale Module bearbeiten, verschieben und löschen – direkt auf der Seite“ (deutsch und englisch) zu fluid 1.0.0-beta.43, mit Verweis auf die Anleitung „fluid ohne fluid plus“.
