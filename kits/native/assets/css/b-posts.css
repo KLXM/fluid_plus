@@ -20,6 +20,9 @@
 /* Post page */
 .post-head { padding-block: clamp(2rem, 6cqi, 4rem) clamp(1rem, 3cqi, 2rem); }
 .post-head .wrap { max-width: 52rem; }
+/* post from a news table: inside the element's section – no second top spacing */
+.post-detail .post-head { padding-block-start: 0; }
+.post-detail .post-head__tags-edit { margin: .5rem 0; font-size: .9rem; }
 .post-head__back { margin: 0 0 1rem; font-size: .9rem; }
 .post-head__back a { color: inherit; }
 .post-head__title { margin: 0 0 .5rem; }
