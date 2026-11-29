@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.30 – 2026-11-30
+
+- Demo: Beiträge nennen das neue Kennzeichen für Module – ein gelbes „M“ statt „Modul“.
+- Verlangt fluid ≥ 1.0.0-beta.46.
+
 ## 1.0.0-beta.29 – 2026-11-30
 
 - Demo: Seite „Native Module“, News „Neu: normale Module …“ und Schritt 4 der Anleitung „fluid ohne fluid plus“ beschreiben den neuen Stand: Module haben auf der Website alles, was sie im Backend können – bearbeiten, verschieben, online/offline, kopieren, ausschneiden, duplizieren, löschen und einfügen, auch Module mit eigenem `input()`. Die Leiste zeigt das Kennzeichen „Modul“. Neue Screenshots (deutsch und englisch).
