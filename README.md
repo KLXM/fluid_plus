@@ -23,11 +23,11 @@ This also installs fluid, routes, tiptap, navigation_array and meta_extras.
 
 | Part | State |
 |---|---|
-| Kit „fluid“ (elements, views, template, design) | moved from fluid (1.0.0-beta.1) |
-| Kit „NativeCSS“ | moved from fluid (1.0.0-beta.1) |
+| Kit „NativeCSS“ with all elements (the former kit “fluid” has gone up in it) | available (one kit since 1.0.0-beta.8) |
 | News as pages (news area) **or as records** (YForm table „News“), both in the element „Posts“ | available (records since 1.0.0-beta.19) |
 | Search | available |
-| YForm functions, glossary, charts, hotspots, routes connection, MCP tools | follow step by step |
+| Charts, MCP server (Backend → AddOns → fluid plus → MCP), connection to the addon glossary | available (1.0.0-beta.2 and .3) |
+| YForm functions, hotspots, routes connection | elements available, the technology still lives in fluid and moves step by step |
 
 The kit is NativeCSS, namespace `Klxm\FluidPlus\Kit\Native` (the former kit “fluid” has gone up in it).
 Own elements extend `Klxm\FluidPlus\Kit\Native\FluidBlock`.

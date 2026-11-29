@@ -29,7 +29,7 @@ use const PHP_URL_HOST;
  * MCP server (Model Context Protocol) via "Streamable HTTP" – stateless, JSON responses (like KLXM Studio).
  *
  * Endpoint: POST {website}/fluid-mcp (without pretty URLs: /index.php?fluid_mcp=1)
- * Authentication: `Authorization: Bearer fluid_…` (Backend → AddOns → fluid → MCP). Without a key only if the admin has
+ * Authentication: `Authorization: Bearer fluid_…` (Backend → AddOns → fluid plus → MCP). Without a key only if the admin has
  * enabled public access – then exclusively published, released content and read-only.
  */
 final class Server
@@ -173,12 +173,13 @@ final class Server
         return [
             'protocolVersion' => in_array($req, self::VERSIONS, true) ? $req : self::VERSIONS[1],
             'capabilities' => ['tools' => ['listChanged' => false], 'resources' => ['listChanged' => false, 'subscribe' => false], 'prompts' => ['listChanged' => false], 'logging' => new stdClass()],
-            'serverInfo' => ['name' => 'fluid', 'title' => 'fluid for REDAXO', 'version' => FluidAddon::instance()->getVersion(), 'websiteUrl' => Url::absoluteBase()],
+            'serverInfo' => ['name' => 'fluid', 'title' => 'fluid for REDAXO', 'version' => \Klxm\FluidPlus\FluidPlusAddon::instance()->getVersion(), 'websiteUrl' => Url::absoluteBase()],
             'instructions' => 'Website built with REDAXO and fluid (' . Url::absoluteBase() . ").\n"
                 . "- Start with site_overview.\n"
                 . ($public
                     ? "- Public access: published content only, read only.\n"
                     : "- Pages consist of blocks (list_block_types). Changes go into the DRAFT; they only go live via publish_page (if allowed) or a human on the website. Ask first.\n"
+                      . "- News exist as pages (blogs in site_overview, list_posts; create_page in a blog = new post) and as records (data tables, list_entries). save_entry saves a record directly – its field status (draft/online) decides visibility.\n"
                       . "- Rich text as HTML without images; images only via media fields (file name from the media pool).\n"
                       . "- Do not invent facts.\n")
                 . ('' !== $extra ? '- ' . $extra . "\n" : '')

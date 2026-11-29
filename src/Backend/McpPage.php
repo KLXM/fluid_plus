@@ -23,7 +23,7 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 
 /**
- * Backend → AddOns → fluid → MCP: enable the server, define public access, manage access keys.
+ * Backend → AddOns → fluid plus → MCP: enable the server, define public access, manage access keys.
  * Everything is off by default; the admin decides what is public.
  *
  * @internal

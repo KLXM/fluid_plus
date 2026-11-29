@@ -1,0 +1,22 @@
+# Schnelle Prüfungen ohne REDAXO bei jedem Push und Pull Request.
+name: Prüfungen
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Ohne YForm ladbar, Views
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+      - run: php tools/check-optional.php
+      - run: php tools/check-views.php

@@ -61,7 +61,7 @@ final class Tools
             $t[$name] = ['name' => $name, 'title' => $title, 'description' => $desc, 'inputSchema' => $input, 'annotations' => $ann + ['title' => $title], 'run' => $run];
         };
 
-        $add('site_overview', 'Website overview', 'Name, address, languages, blogs, data tables and what this access may do. Start here.',
+        $add('site_overview', 'Website overview', 'Name, address, languages, blogs (news areas), data tables and what this access may do. Start here.',
             $schema([]), $ro, false, true, fn () => $this->overview());
 
         $add('list_pages', 'Page tree', 'All pages as a tree (menu items with subpages)' . ($public ? ', published only.' : ' – including offline pages.'),
@@ -90,7 +90,7 @@ final class Tools
                 return $res;
             });
 
-        $add('list_posts', 'Blog posts', 'Posts of a blog (newest first) with date, author, tags. Blogs are listed in site_overview.',
+        $add('list_posts', 'Blog posts', 'Posts of a blog (news as pages, newest first) with date, author, tags. Blogs are listed in site_overview. News as records: list_entries.',
             $schema(['blog' => $int('ID of the blog'), 'lang' => $lang, 'limit' => $int('Number (default 20)')], ['blog']),
             $ro, false, (bool) $cfg['public_blog'], fn (array $a) => $this->posts((int) ($a['blog'] ?? 0), $c->language($a['lang'] ?? null), (int) ($a['limit'] ?? 20)));
 
@@ -105,7 +105,7 @@ final class Tools
             $add('get_entry', 'Read entry', 'One entry of an enabled YForm table.',
                 $schema(['table' => $tableProp, 'id' => $int('ID of the entry')], ['table', 'id']),
                 $ro, false, true, fn (array $a) => $this->entry((string) ($a['table'] ?? ''), (int) ($a['id'] ?? 0)));
-            $add('save_entry', 'Create or change entry', 'Creates an entry (without id) or changes it (with id). values = field name → value; YForm validates the input.',
+            $add('save_entry', 'Create or change entry', 'Creates an entry (without id) or changes it (with id) – saved directly (no separate draft version; a field status decides visibility). values = field name → value; YForm validates the input.',
                 $schema(['table' => $tableProp, 'id' => $int('ID to change, empty = new'), 'values' => $obj('Field name → value')], ['table', 'values']),
                 $rw, true, false, fn (array $a) => $this->saveEntry((string) ($a['table'] ?? ''), (int) ($a['id'] ?? 0), is_array($a['values'] ?? null) ? $a['values'] : []));
         }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.22 – 2026-11-29
+
+- **Anweisungen für KI-Assistenten:** `AGENTS.md` (Regeln für Menschen und KI), `CLAUDE.md` und Skills für Entwickler unter `.claude/skills/`: `nativecss-element` (eigenes Element im Kit NativeCSS), `news-tabelle` (eigene News-Tabelle), `fluid-mcp` (MCP-Zugang einrichten).
+- MCP-Server: Die Anweisungen für KI-Werkzeuge nennen News als Seiten und als Datensätze; `save_entry` speichert direkt (Sichtbarkeit über das Feld Status). `serverInfo` meldet die Version von fluid_plus.
+- README: Inhaltstabelle auf aktuellem Stand (Diagramme, MCP, Glossar vorhanden; Kit „fluid“ in NativeCSS aufgegangen).
+- CI: Prüfungen `check-optional` und `check-views` bei jedem Push.
+
 ## 1.0.0-beta.21 – 2026-11-29
 
 - Link-Felder der Elemente (Knöpfe, Karten, „Mehr“): Ein eingetippter Pfad (`/news`) führt in jeder Sprache zur passenden Fassung der Seite.
