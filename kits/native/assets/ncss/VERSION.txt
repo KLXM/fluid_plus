@@ -1,3 +1,3 @@
 NativeCSS 1.5.0 (2026-11-28) – https://github.com/skerbis/nativecss
 Übernommen mit fluid:kit:ncss-update am 2026-11-29 aus skerbis/nativecss, Tag v1.5.0
-Lokal geändert: js/video-player.js (iOS: playable-Check statt networkState === 3) – noch nicht upstream; beim nächsten Update erhalten.
+Lokal geändert (iOS-Fix, upstream als PR skerbis/nativecss#17, beim nächsten Update erhalten): js/video-player.js, js/media-core.js, components/video-player.css

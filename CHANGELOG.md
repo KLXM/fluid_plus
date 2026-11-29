@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.23 – 2026-11-29
+
+- **Videoplayer auf dem iPhone:** Der Trailer ließ sich auf dem iPhone nicht abspielen („Dieses Video konnte nicht geladen werden“, Vollbild ging nicht). Der Player von NativeCSS hängt das Video in seine Bühne um; iOS brach dabei die Quellauswahl ab. Jetzt startet er sie danach neu. Scheitert eine Quelle trotzdem, übernimmt die normale Steuerung des Browsers statt einer Fehlermeldung. Vorab übernommen aus NativeCSS (PR skerbis/nativecss#17).
+
 ## 1.0.0-beta.22 – 2026-11-29
 
 - **Anweisungen für KI-Assistenten:** `AGENTS.md` (Regeln für Menschen und KI), `CLAUDE.md` und Skills für Entwickler unter `.claude/skills/`: `nativecss-element` (eigenes Element im Kit NativeCSS), `news-tabelle` (eigene News-Tabelle), `fluid-mcp` (MCP-Zugang einrichten).
