@@ -1570,7 +1570,7 @@ php bin/console migrate']]]],
                     'intro' => 'Dasselbe Element wie unter News – nur kommen die Beiträge hier aus einer YForm-Tabelle statt aus Seiten. Entwurf, geplant und Versionen liefert fluid für jede Tabelle.',
                     'blog' => 'table:rex_fluid_news', 'limit' => 6, 'pager' => true, 'tags' => true, 'size' => 'm', 'more' => '', 'empty_text' => '']],
                 ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'standard', 'eyebrow' => 'Im Vergleich', 'title' => 'Seiten oder Datensätze?', 'intro' => '', 'measure' => 'normal',
-                    'text' => '<ul><li><strong>Seiten</strong> (<a href="/neuigkeiten">News</a>): Arbeitsversion bis „Veröffentlichen“, Sprachen des Cores, Spalten, Rechte je Kategorie.</li><li><strong>Datensätze</strong> (diese Seite): bleiben aus der Struktur heraus, echte Spalten für Datum und Schlagworte, Import und API, Status mit Planung, Versionen bei jedem Speichern.</li></ul><p>Beides zeigt das Element „Beiträge“ – die Quelle wählt die Redaktion in der Seitenleiste.</p>']],
+                    'text' => '<ul><li><strong>Seiten</strong> (<a href="/news">News</a>): Arbeitsversion bis „Veröffentlichen“, Sprachen des Cores, Spalten, Rechte je Kategorie.</li><li><strong>Datensätze</strong> (diese Seite): bleiben aus der Struktur heraus, echte Spalten für Datum und Schlagworte, Import und API, Status mit Planung, Versionen bei jedem Speichern.</li></ul><p>Beides zeigt das Element „Beiträge“ – die Quelle wählt die Redaktion in der Seitenleiste.</p>']],
             ],
         ],
 
