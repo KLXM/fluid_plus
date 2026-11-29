@@ -2017,6 +2017,18 @@ vollständig: Module, Templates, Schema'],
             ],
         ],
 
+        // ------------------------------------------------------------------ Post: ordinary modules like elements (fluid beta.43)
+        [
+            'slug' => 'module-wie-elemente', 'title' => 'Neu: normale Module bearbeiten, verschieben und löschen – direkt auf der Seite', 'parent' => 'neuigkeiten',
+            'post' => ['date' => '2026-11-30', 'author' => 'KLXM Crossmedia', 'image' => 'fluid-module-leiste.jpg', 'tags' => 'fluid, Module, Neu', 'excerpt' => 'Gewöhnliche REDAXO-Module bekommen auf der Website die Leiste der fluid-Elemente – ohne eine Zeile Code zu ändern.'],
+            'blocks' => [
+                ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Normale REDAXO-Module fühlen sich auf der Website jetzt an wie fluid-Elemente: bearbeiten, verschieben, löschen und danach einfügen – direkt auf der Seite, ohne Umweg ins Backend.</p><p>fluid pflegt schon lange auch Module, die es nicht kennt: Ihre Felder erscheinen in der Seitenleiste. Verschieben und Löschen ging bisher aber nur im Backend. Mit fluid 1.0.0-beta.43 bekommen normale Module dieselbe Leiste wie die Elemente.</p>']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Die Leiste am Modul', 'text' => '<ul><li><strong>Bearbeiten</strong> öffnet das Formular des Moduls in der Seitenleiste.</li><li><strong>↑ ↓</strong> verschiebt das Modul.</li><li><strong>✕</strong> löscht es – im Entwurf, live erst nach dem Veröffentlichen.</li><li>Das runde <strong>+</strong> fügt danach ein weiteres Modul oder Element ein.</li></ul><p>Online/offline und Kopieren bleiben Elementen vorbehalten.</p>', 'image' => 'ohne-plus-modul-leiste.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Für wen das wichtig ist</h2><p>Für alle, die fluid ohne fluid plus einsetzen: mit eigenen Modulen und Templates, im eigenen Design. Eine bestehende REDAXO-Website lässt sich so auf der Seite pflegen, ohne ein Modul umzuschreiben. Wer mehr möchte – Text direkt auf der Seite tippen, Spalten, Abschnitte –, macht aus einem Modul mit wenigen Zeilen ein fluid-Element.</p><h2>Außerdem für fluid ohne fluid plus</h2><ul><li>„Erste Schritte“ bietet Beispielseiten nur an, wenn ein Kit sie mitbringt, und die leere Startseite nutzt das Template des Projekts.</li><li>Ein Element, das nach einem Modul eingefügt wird, landet dort – nicht mehr ganz oben.</li><li>Bei Spalten verdeckt die Leiste nicht mehr „+ Block in diese Spalte“.</li><li>„Design“ erscheint nur, wenn es etwas zu gestalten gibt; ein kleines eigenes Kit macht die Farben des eigenen Templates im Design-Editor änderbar.</li><li>Der Selbsttest läuft auch ohne fluid plus.</li></ul><p>Wie das alles zusammenspielt, zeigt die Anleitung <a href="/news/fluid-ohne-fluid-plus-schritt-fuer-schritt-zur-eigenen-kleinen-website">fluid ohne fluid plus: Schritt für Schritt zur eigenen kleinen Website</a>.</p>']],
+                $cta,
+            ],
+        ],
+
         // ------------------------------------------------------------------ Post: fluid without fluid plus (step by step)
         [
             'slug' => 'fluid-ohne-plus', 'title' => 'fluid ohne fluid plus: Schritt für Schritt zur eigenen kleinen Website', 'parent' => 'neuigkeiten',

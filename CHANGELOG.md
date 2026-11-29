@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.28 – 2026-11-30
+
+- Demo: News „Neu: normale Module bearbeiten, verschieben und löschen – direkt auf der Seite“ (deutsch und englisch) zu fluid 1.0.0-beta.43, mit Verweis auf die Anleitung „fluid ohne fluid plus“.
+
 ## 1.0.0-beta.27 – 2026-11-29
 
 - Beitrag „fluid ohne fluid plus“: Normale Module haben jetzt die Leiste von fluid (Bearbeiten, verschieben, löschen, „+“) – Text und Screenshot in Schritt 4 entsprechend, Stand fluid 1.0.0-beta.43.
