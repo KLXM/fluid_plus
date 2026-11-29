@@ -9,7 +9,7 @@ use Redaxo\Core\Translation\Translatable;
 use Redaxo\Core\View\Renderable;
 
 /**
- * Choice of a news area (category with „News-Bereich“); empty = all areas. A core Choice – in other forms it
+ * Choice of a news area (category with „News-Bereich“) or a news table (records, value table:{name}); empty = all areas. A core Choice – in other forms it
  * behaves exactly like one.
  */
 #[Attribute(Attribute::TARGET_PROPERTY)]
@@ -28,7 +28,7 @@ class News extends CoreChoice implements FluidField
         /** @var list<string>|null */
         public readonly ?array $variants = null,
     ) {
-        parent::__construct($label, static fn (): array => \Klxm\FluidPlus\News\News::all(), placeholder: new Translatable('fluid_plus_news_all'), note: $note, required: $required, key: $key);
+        parent::__construct($label, static fn (): array => \Klxm\FluidPlus\News\News::all() + (class_exists(\Klxm\FluidPlus\News\Records\RecordNews::class) ? \Klxm\FluidPlus\News\Records\RecordNews::sources() : []), placeholder: new Translatable('fluid_plus_news_all'), note: $note, required: $required, key: $key);
     }
 
     public function fluid(): array

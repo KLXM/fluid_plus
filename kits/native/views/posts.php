@@ -7,6 +7,7 @@
  */
 use Klxm\Fluid\Block;
 use Klxm\FluidPlus\News\News;
+use Klxm\FluidPlus\News\Records\RecordNews;
 use Klxm\Fluid\Editing;
 use Klxm\Fluid\Live;
 use Redaxo\Core\Content\Article;
@@ -15,6 +16,13 @@ use Redaxo\Core\Http\Request;
 use Redaxo\Core\Language\Language;
 use Redaxo\Core\Translation\I18n;
 
+$layout = in_array($b->variant(), ['cards', 'list', 'featured'], true) ? $b->variant() : 'cards';
+// source „News (Tabelle)“: posts as records (views/posts-table.php)
+if (class_exists(RecordNews::class) && null !== ($t = RecordNews::table((string) ($d['blog'] ?? '')))) {
+    require __DIR__ . '/posts-table.php';
+
+    return;
+}
 $blog = (int) ($d['blog'] ?? 0);
 if ([] === News::all()) {
     if (is_editing()) {
@@ -23,7 +31,6 @@ if ([] === News::all()) {
 
     return;
 }
-$layout = in_array($b->variant(), ['cards', 'list', 'featured'], true) ? $b->variant() : 'cards';
 $limit = max(1, min(60, (int) ($d['limit'] ?? 9) ?: 9));
 $pager = !empty($d['pager']);
 $page = $pager ? max(1, Request::get('seite', 'int', 1)) : 1;

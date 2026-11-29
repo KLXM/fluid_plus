@@ -70,6 +70,22 @@ $yform = [
         ['title' => 'Medien: Video-Vorschaubilder und Untertitel', 'date' => '2026-09-18', 'teaser' => 'Standbild per ffmpeg über den Media Manager, Untertitel aus dem Medienpool.', 'image' => 'fluid-design.jpg', 'text' => 'Beispielmeldung.', 'link' => '', 'online' => true],
         ['title' => 'Entwurf: noch nicht freigegeben', 'date' => '2026-10-12', 'teaser' => 'Offline – erscheint nicht.', 'image' => null, 'text' => '', 'link' => '', 'online' => false],
     ]],
+    // news as records (fluid plus, table kind „News“, rex_fluid_news) – page „News als Datensätze“: element „Beiträge“, source = table
+    'rex_fluid_news' => ['rows' => [
+        ['title' => 'News als Datensätze', 'date' => '2026-11-29 10:00', 'author' => 'KLXM Crossmedia', 'tags' => 'fluid plus, YForm', 'image' => 'fluid-yform-maske.jpg',
+            'teaser' => 'Beiträge müssen keine Seiten sein: Eine YForm-Tabelle der Art „News“ trägt Titel, Datum, Schlagworte und Blöcke – und bleibt trotzdem auf der Website bearbeitbar.',
+            'content' => [['module' => 'fluid.richtext', 'data' => ['variant' => 'standard', 'text' => '<h2>Zwei Wege, ein Element</h2><p>Das Element „Beiträge“ zeigt entweder die Seiten eines News-Bereichs oder die Einträge einer News-Tabelle. Beide Wege laufen nebeneinander.</p><h2>Wann welcher Weg?</h2><p>Seiten haben Arbeitsversion, Sprachen und Spalten. Datensätze bleiben aus der Struktur heraus, lassen sich filtern, importieren und über eine API pflegen.</p>'], 'tunes' => []]], 'status' => 'online'],
+        ['title' => 'Status, geplant, Versionen – für jede Tabelle', 'date' => '2026-11-28 15:00', 'author' => 'KLXM Crossmedia', 'tags' => 'fluid, YForm', 'image' => 'fluid-bearbeiten-datensatz.jpg',
+            'teaser' => 'Das Feld „Status“ aus fluid macht jede YForm-Tabelle redaktionsfähig: Entwurf, Online, geplant ab einem Datum – und jede Änderung bleibt als Version erhalten.',
+            'content' => [['module' => 'fluid.richtext', 'data' => ['variant' => 'standard', 'text' => '<p>Mit <code>FluidStatus::new(&quot;status&quot;)-&gt;scheduledBy(&quot;date&quot;)</code> sehen Besucher nur veröffentlichte Einträge. Die Redaktion sieht Entwürfe markiert, schaltet sie auf der Website frei und holt frühere Stände zurück.</p>'], 'tunes' => []]], 'status' => 'online'],
+        ['title' => 'Neuer Eintrag direkt auf der Website', 'date' => '2026-11-27 09:30', 'author' => 'KLXM Crossmedia', 'tags' => 'fluid', 'image' => 'fluid-design.jpg',
+            'teaser' => 'Im Bearbeiten-Modus legt „+ Neuer Beitrag“ einen Datensatz an und öffnet ihn: Titel, Kurztext, Datum und Bild direkt auf der Seite, der Inhalt als Blöcke.',
+            'content' => [['module' => 'fluid.richtext', 'data' => ['variant' => 'standard', 'text' => '<p>Ins Backend muss dafür niemand. Die Rechte kommen aus YForm: Wer die Tabelle bearbeiten darf, darf auch ihre Einträge auf der Website ändern.</p>'], 'tunes' => []]], 'status' => 'online'],
+        ['title' => 'Geplant: erscheint erst im Dezember', 'date' => '2026-12-15 08:00', 'author' => 'KLXM Crossmedia', 'tags' => 'fluid plus', 'image' => null,
+            'teaser' => 'Online, aber mit späterem Datum: Besucher sehen diesen Beitrag erst ab dem 15. Dezember.', 'content' => [], 'status' => 'online'],
+        ['title' => 'Entwurf: noch nicht freigegeben', 'date' => '2026-11-26 12:00', 'author' => 'KLXM Crossmedia', 'tags' => '', 'image' => null,
+            'teaser' => 'Entwurf – nur die Redaktion sieht ihn, markiert.', 'content' => [], 'status' => 'draft'],
+    ]],
 ];
 
 // code examples of the pages under „REDAXO 6“ (checked against redaxo/core 6.x and YForm 6.x)
@@ -1543,6 +1559,18 @@ php bin/console migrate']]]],
                 ['type' => 'datalist', 'data' => ['variant' => 'list', 'eyebrow' => '', 'title' => '', 'intro' => '',
                     'table' => 'rex_yf_news', 'title_field' => 'rex_yf_news.title', 'image_field' => 'rex_yf_news.image', 'text_field' => 'rex_yf_news.teaser', 'meta_field' => 'rex_yf_news.date',
                     'filter_field' => 'rex_yf_news.online', 'filter_value' => '1', 'sort_field' => 'rex_yf_news.date', 'sort_dir' => 'desc', 'limit' => 3, 'pager' => true, 'size' => 'm', 'detail' => true, 'empty_text' => '']],
+            ],
+        ],
+
+        // ------------------------------------------------------------------ News as records: element „Beiträge“ with the news table as source (fluid plus)
+        [
+            'slug' => 'news-tabelle', 'title' => 'News als Datensätze', 'menu' => true, 'requires' => 'yform', 'parent' => 'daten',
+            'blocks' => [
+                ['type' => 'posts', 'data' => ['variant' => 'featured', 'eyebrow' => 'fluid plus + YForm', 'title' => '',
+                    'intro' => 'Dasselbe Element wie unter News – nur kommen die Beiträge hier aus einer YForm-Tabelle statt aus Seiten. Entwurf, geplant und Versionen liefert fluid für jede Tabelle.',
+                    'blog' => 'table:rex_fluid_news', 'limit' => 6, 'pager' => true, 'tags' => true, 'size' => 'm', 'more' => '', 'empty_text' => '']],
+                ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'standard', 'eyebrow' => 'Im Vergleich', 'title' => 'Seiten oder Datensätze?', 'intro' => '', 'measure' => 'normal',
+                    'text' => '<ul><li><strong>Seiten</strong> (<a href="/neuigkeiten">News</a>): Arbeitsversion bis „Veröffentlichen“, Sprachen des Cores, Spalten, Rechte je Kategorie.</li><li><strong>Datensätze</strong> (diese Seite): bleiben aus der Struktur heraus, echte Spalten für Datum und Schlagworte, Import und API, Status mit Planung, Versionen bei jedem Speichern.</li></ul><p>Beides zeigt das Element „Beiträge“ – die Quelle wählt die Redaktion in der Seitenleiste.</p>']],
             ],
         ],
 

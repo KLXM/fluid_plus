@@ -27,3 +27,15 @@ fluid_plus_design_header_scroll = Beim Scrollen
 fluid_plus_design_header_scroll_stay = Sichtbar bleiben
 fluid_plus_design_header_scroll_hide = Beim Runterscrollen ausblenden, beim Hochscrollen zeigen
 fluid_plus_design_header_scroll_help = Gilt, wenn der Kopfbereich beim Scrollen sichtbar bleibt. Nicht bei der Seitenleiste.
+
+# News als Datensätze (News\Records: Tabellen der Art „News“, Quelle des Elements „Beiträge“)
+fluid_plus_news_rec_table = News
+fluid_plus_news_rec_title = Titel
+fluid_plus_news_rec_date = Datum
+fluid_plus_news_rec_date_notice = Bestimmt die Reihenfolge. Ein späteres Datum plant den Beitrag: Er erscheint erst dann.
+fluid_plus_news_rec_author = Autor
+fluid_plus_news_rec_tags = Schlagworte
+fluid_plus_news_rec_tags_notice = Mit Komma trennen, z. B. „Team, Termine“.
+fluid_plus_news_rec_teaser = Kurztext
+fluid_plus_news_rec_image = Bild
+fluid_plus_news_rec_content = Inhalt

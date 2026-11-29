@@ -27,3 +27,15 @@ fluid_plus_design_header_scroll = When scrolling
 fluid_plus_design_header_scroll_stay = Stay visible
 fluid_plus_design_header_scroll_hide = Hide when scrolling down, show when scrolling up
 fluid_plus_design_header_scroll_help = Applies when the header stays visible while scrolling. Not with the sidebar.
+
+# News as records (News\Records: tables of the kind „News“, source of the element „Posts“)
+fluid_plus_news_rec_table = News
+fluid_plus_news_rec_title = Title
+fluid_plus_news_rec_date = Date
+fluid_plus_news_rec_date_notice = Sets the order. A later date schedules the post: it appears only then.
+fluid_plus_news_rec_author = Author
+fluid_plus_news_rec_tags = Tags
+fluid_plus_news_rec_tags_notice = Separate with commas, e.g. “Team, Events”.
+fluid_plus_news_rec_teaser = Short text
+fluid_plus_news_rec_image = Image
+fluid_plus_news_rec_content = Content

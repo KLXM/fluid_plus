@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-beta.19 – 2026-11-29
+
+- **News als Datensätze** – parallel zu News als Seiten: Tabellen der Art „News“ (`News\Records\NewsTable`, mitgeliefert `rex_fluid_news`, weitere Blogs = weitere Tabellen im Projekt) mit Titel, Datum, Autor, Schlagworten, Kurztext, Bild, Inhalt aus Blöcken, Status und Sprache. Das Element „Beiträge“ wählt als Quelle einen News-Bereich (Seiten) oder eine News-Tabelle.
+  - Liste wie bisher (Karten, Liste, Aufmacher; Blättern, Schlagworte), Detailansicht auf derselben Seite unter `/seite/titel-ID` mit Kopf, Schlagworten, Bild, Blöcken und „Älterer/Neuerer Beitrag“, RSS unter `/seite/feed.xml`, schema.org `Blog`/`BlogPosting`, Sitemap.
+  - Bearbeiten auf der Website mit den allgemeinen Bausteinen von fluid 1.0.0-beta.35: „+ Neuer Beitrag“ legt einen Datensatz an, Titel, Datum, Autor, Schlagworte, Kurztext und Bild direkt auf der Seite, Inhalt als Blöcke, Leiste mit Status (Entwurf, Online, geplant) und Versionen.
+  - Demo (`fluid:demo --set=redaxo6 --page=news-tabelle`, dann `--yform`): Seite „News als Datensätze“ unter Daten mit Beispielbeiträgen.
+- Verlangt fluid ≥ 1.0.0-beta.35.
+
 ## 1.0.0-beta.18 – 2026-11-29
 
 - **Zehn Vorlagen statt 24**, die sich in Farbe, Schrift und Rahmen klar unterscheiden und zusammen jede Kopf-Variante zeigen: Oranje, NativeCSS, Kanzlei, Handwerk, Agentur, Restaurant, Kultur (jetzt mit Seitenleiste), Gesundheit, Verband, Brutal. Gespeicherte Designs von Websites bleiben unverändert.
