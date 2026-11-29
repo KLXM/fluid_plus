@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta.21 – 2026-11-29
+
+- Link-Felder der Elemente (Knöpfe, Karten, „Mehr“): Ein eingetippter Pfad (`/news`) führt in jeder Sprache zur passenden Fassung der Seite.
+- Demo: News auf der Startseite („Neu bei fluid.“), Beitrag „Neu: eigener Stil je Bereich, News als Datensätze und mehr“, Titelbilder für alle Beiträge, Karte „Stil je Bereich“ auf „plus“.
+- Verlangt klxm/routes ≥ 1.0.0-beta.8.
+
 ## 1.0.0-beta.20 – 2026-11-29
 
 - Seitenrahmen von NativeCSS: **Logo je Seite oder Bereich** (Design → „Gilt für“, fluid 1.0.0-beta.36). Ohne eigenes Logo bleibt das der Website.
