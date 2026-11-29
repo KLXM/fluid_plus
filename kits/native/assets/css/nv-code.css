@@ -1,6 +1,6 @@
 /* Code (views/code.php): file name above the code block of NativeCSS (components/code-block.css). */
-.nv-code-files{display:grid;gap:var(--ncss-space-md)}
-.nv-code{margin:0}
+.nv-code-files{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ncss-space-md)}
+.nv-code{margin:0;min-width:0}
 .nv-code__head{display:flex;align-items:baseline;gap:var(--ncss-space-xs);margin-block-end:var(--ncss-space-2xs);font-size:var(--ncss-font-size-sm)}
 .nv-code__file{font-family:var(--ncss-font-family-mono);font-weight:600;color:var(--ncss-color-text)}
 .nv-code__lang{color:var(--ncss-color-text-muted)}

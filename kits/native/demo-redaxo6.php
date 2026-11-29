@@ -2017,6 +2017,316 @@ vollständig: Module, Templates, Schema'],
             ],
         ],
 
+        // ------------------------------------------------------------------ Post: fluid without fluid plus (step by step)
+        [
+            'slug' => 'fluid-ohne-plus', 'title' => 'fluid ohne fluid plus: Schritt für Schritt zur eigenen kleinen Website', 'parent' => 'neuigkeiten',
+            'post' => ['date' => '2026-11-29', 'author' => 'KLXM Crossmedia', 'image' => 'fluid-ohne-plus.jpg', 'tags' => 'fluid, Anleitung, Module', 'excerpt' => 'Template, Modul, Element, Spalten: wie du mit fluid allein und eigenem Design eine kleine Website baust und sie direkt auf der Seite pflegst.'],
+            'blocks' => [
+                ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">fluid läuft auch ohne fluid plus. Dann bearbeitest du die Module und Templates deines eigenen Projekts direkt auf der Website – ohne Kit, ohne fertige Elemente, in deinem eigenen Design. Diese Anleitung baut Schritt für Schritt eine kleine Website: die „Gärtnerei Musterstadt“ mit Startseite, Angebot und Kontakt.</p><p>Jeden Schritt haben wir in einer frischen Installation nur mit fluid nachgebaut; die Screenshots stammen von dort. Die fertigen Dateien liegen im AddOn fluid unter <code>examples/ohne-kit/</code>.</p><h2>Die Schritte</h2><ol><li>REDAXO 6 und fluid installieren</li><li>Ein Template anlegen</li><li>Seiten anlegen</li><li>Ein einfaches Modul</li><li>Anreichern: vom Modul zum fluid-Element</li><li>Ein Element mit Link</li><li>Spalten</li><li>Den Seitenkopf fluid überlassen</li><li>Das eigene Design im Design-Editor</li></ol><p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Anleitung entspricht fluid 1.0.0-beta.42 vom November 2026 – Namen und Details können sich noch ändern.</p>']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>1. REDAXO 6 und fluid installieren</h2><p>Am schnellsten geht es mit dem Installationsskript von fluid: <code>--core</code> nimmt nur fluid, ohne fluid plus. In einem bestehenden REDAXO-6-Projekt genügt Composer. fluid bringt routes (Adressen), tiptap (Text-Editor), navigation_array und meta_extras mit.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [['file' => 'Neues Projekt', 'lang' => 'bash', 'code' => 'curl -fsSLO https://raw.githubusercontent.com/KLXM/fluid/main/install-dev.sh
+bash install-dev.sh meine-seite --core'], ['file' => 'Bestehendes Projekt', 'lang' => 'bash', 'code' => 'composer require klxm/fluid:^1.0@beta
+php bin/console migrate']]]],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Erste Schritte', 'text' => '<p>Solange es keine Seiten gibt, zeigt fluid angemeldeten Admins „Willkommen bei fluid“. <strong>Leere Startseite anlegen</strong> legt die Startseite mit dem Standard-Template des Projekts an und öffnet den Bearbeiten-Modus. Besucher sehen bis dahin „Diese Website wird gerade eingerichtet“.</p>', 'image' => 'ohne-plus-erste-schritte.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>2. Ein Template anlegen</h2><p>Ein Template ist in REDAXO 6 eine Klasse mit <code>#[AsTemplate]</code>; das Markup steht in einer View-Datei daneben. Das Projekt bringt <code>src/Template/DefaultTemplate.php</code> schon mit – wir ändern nur die View und legen ein Stylesheet an. fluid braucht kein eigenes Template: Die Leiste zum Bearbeiten hängt sich an jede Seite. Das Menü zeigt alle Hauptkategorien, die online sind.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [['file' => 'src/Template/DefaultTemplate.php', 'lang' => 'php', 'code' => '<?php
+
+namespace Project\\Template;
+
+use Override;
+use Redaxo\\Core\\Content\\ArticleContent;
+use Redaxo\\Core\\Content\\AsTemplate;
+use Redaxo\\Core\\Content\\Template;
+use Redaxo\\Core\\View\\HasView;
+
+#[AsTemplate(\'default\', \'Default\')]
+final class DefaultTemplate extends Template
+{
+    use HasView;
+
+    #[Override]
+    public function render(ArticleContent $content): string
+    {
+        // The markup lives in the co-located DefaultTemplate.view.php.
+        return $this->renderView($content);
+    }
+}'], ['file' => 'src/Template/DefaultTemplate.view.php', 'lang' => 'php', 'code' => '<?php
+
+use Redaxo\\Core\\Content\\ArticleContent;
+use Redaxo\\Core\\Content\\Category;
+
+use function Redaxo\\Core\\View\\escape;
+
+return static function (ArticleContent $content): void { ?>
+    <!DOCTYPE html>
+    <html lang="de">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title><?= escape($content->article->name) ?> – Gärtnerei Musterstadt</title>
+        <link rel="stylesheet" href="/css/site.css">
+    </head>
+    <body>
+        <header class="site-head">
+            <a class="site-name" href="/">Gärtnerei Musterstadt</a>
+            <nav>
+                <?php foreach (Category::getRootCategories(true) as $category): ?>
+                    <a href="<?= escape($category->getUrl()) ?>"><?= escape($category->name) ?></a>
+                <?php endforeach ?>
+            </nav>
+        </header>
+        <main id="main">
+            <?= $content->renderContent() ?>
+        </main>
+        <footer class="site-foot">Gärtnerei Musterstadt · Gartenweg 1 · 12345 Musterstadt</footer>
+    </body>
+    </html>
+<?php };'], ['file' => 'public/css/site.css', 'lang' => 'css', 'code' => '/* Gärtnerei Musterstadt – the whole design of the small website */
+:root { --ink: #1f2a1f; --text: #3d4a3d; --paper: #f4f1ea; --surface: #fff; --accent: #2f6b3b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--text); font: 17px/1.65 system-ui, sans-serif; }
+a { color: var(--accent); }
+h1, h2, h3 { color: var(--ink); line-height: 1.2; }
+
+.site-head, main, .site-foot { max-width: 60rem; margin: 0 auto; padding: 1rem 1.25rem; }
+.site-head { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: baseline; }
+.site-name { margin-right: auto; color: var(--ink); font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+.site-head nav { display: flex; gap: 1.25rem; }
+.site-head nav a { text-decoration: none; }
+.site-foot { color: #6b746b; font-size: .9rem; }
+
+/* module „Text“ */
+.text { background: var(--surface); padding: 1.5rem 1.75rem; border-radius: var(--radius, 14px); margin-block: 1.25rem; }
+
+/* element „Text & Bild“ */
+.text-bild { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; margin-block: 2rem; }
+.text-bild > * { flex: 1 1 18rem; }
+.text-bild img { width: 100%; height: auto; border-radius: var(--radius, 14px); }
+.text-bild--rechts { flex-direction: row-reverse; }
+
+/* element „Aufruf“ */
+.aufruf { background: var(--accent); color: #fff; padding: 2rem; border-radius: var(--radius, 14px); margin-block: 2rem; text-align: center; }
+.aufruf h2 { color: #fff; margin-top: 0; }
+.aufruf a { display: inline-block; padding: .6rem 1.4rem; border-radius: 999px; background: #fff; color: var(--accent); font-weight: 650; text-decoration: none; }']]]],
+                ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => '3. Seiten anlegen', 'text' => '<p>Seiten legst du wie gewohnt in der Struktur an – oder auf der Website über <strong>⋯ → Seiten</strong>. Neue Kategorien sind offline; ein Klick auf „offline“ schaltet sie online. Dann stehen sie im Menü, die Adressen wie <code>/angebot</code> kommen von routes.</p>', 'image' => 'ohne-plus-struktur.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>4. Ein einfaches Modul</h2><p>Module sind in REDAXO 6 Klassen: Felder als Eigenschaften mit den Feld-Attributen des Cores, die Ausgabe in <code>output()</code>. fluid kennt dieses Modul nicht – und kann es trotzdem auf der Website pflegen.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [['file' => 'src/Module/TextModule.php', 'lang' => 'php', 'code' => '<?php
+
+namespace Project\\Module;
+
+use Redaxo\\Core\\Content\\AsModule;
+use Redaxo\\Core\\Content\\Module;
+use Redaxo\\Core\\Form\\Field\\Text;
+use Redaxo\\Core\\Form\\Field\\Textarea;
+
+use function Redaxo\\Core\\View\\escape;
+
+#[AsModule(\'text\', \'Text\')]
+final class TextModule extends Module
+{
+    #[Text(\'Überschrift\')]
+    public string $headline = \'\';
+
+    #[Textarea(\'Text\', rows: 6)]
+    public string $text = \'\';
+
+    public function output(): string
+    {
+        $html = \'\' !== $this->headline ? \'<h2>\' . escape($this->headline) . \'</h2>\' : \'\';
+        foreach (preg_split(\'~\\n\\s*\\n~\', trim($this->text)) ?: [] as $paragraph) {
+            $html .= \'<p>\' . nl2br(escape(trim($paragraph))) . \'</p>\';
+        }
+
+        return \'<section class="text">\' . $html . \'</section>\';
+    }
+}']]]],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Einfügen', 'text' => '<p>Im Bearbeiten-Modus öffnet <strong>Ersten Block einfügen</strong> die Auswahl. Unter „REDAXO-Module“ stehen die Module des Projekts.</p>', 'image' => 'ohne-plus-auswahl-modul.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Ausfüllen', 'text' => '<p>Die Felder des Moduls erscheinen in der Seitenleiste – dasselbe Formular wie im Backend. <strong>Übernehmen</strong> legt das Modul im Entwurf an, <strong>Veröffentlichen</strong> bringt es live.</p>', 'image' => 'ohne-plus-modul-seitenleiste.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Auf der Seite', 'text' => '<p>Normale Module bearbeitest du über „✎ … bearbeiten“. Solange eine Seite nur normale Module hat, fügt <strong>Element oder Modul einfügen</strong> weitere darunter ein. Verschieben und Löschen auf der Website bieten erst fluid-Elemente – bei normalen Modulen geht das im Backend.</p>', 'image' => 'ohne-plus-modul-auf-der-seite.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>5. Anreichern: vom Modul zum fluid-Element</h2><p>Ein fluid-Element ist ein Modul mit anderer Basisklasse. Drei Änderungen:</p><ol><li><strong>Klasse:</strong> erbt von <code>Klxm\\Fluid\\BlockModule</code> statt <code>Module</code>, der Schlüssel beginnt mit <code>fluid.</code>, dazu <code>#[AsFluidBlock]</code> für die Auswahl.</li><li><strong>Kit:</strong> <code>kit()</code> gibt <code>Kit::active()</code> zurück – ohne fluid plus und ohne eigenes Kit ist das <code>BareKit</code>: kein Kit, die Ausgabe schreibst du selbst.</li><li><strong>Bearbeiten auf der Seite:</strong> In <code>output()</code> macht <code>$this-&gt;edit(\'feld\')</code> ein Feld direkt auf der Seite bearbeitbar, mit <code>\'rich\'</code> als formatierten Text.</li></ol><p>Die Felder bleiben die des Cores. fluid hat gleichnamige mit Zusätzen (z. B. <code>width: \'half\'</code>) und eigene wie <code>RichText</code> (formatierter Text mit TipTap) und <code>Link</code>.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [['file' => 'src/Module/TextBild.php', 'lang' => 'php', 'code' => '<?php
+
+namespace Project\\Module;
+
+use Klxm\\Fluid\\BlockModule;
+use Klxm\\Fluid\\Field\\AsFluidBlock;
+use Klxm\\Fluid\\Field\\Choice;
+use Klxm\\Fluid\\Field\\MediaPicker;
+use Klxm\\Fluid\\Field\\RichText;
+use Klxm\\Fluid\\Field\\Text;
+use Klxm\\Fluid\\Kit;
+use Klxm\\Fluid\\RichText as Html;
+use Redaxo\\Core\\Content\\AsModule;
+use Redaxo\\Core\\MediaPool\\Media;
+
+use function Redaxo\\Core\\View\\escape;
+
+#[AsModule(\'fluid.text_bild\', \'Text & Bild\')]
+#[AsFluidBlock(icon: \'image\', nestable: true)]
+final class TextBild extends BlockModule
+{
+    #[Text(\'Überschrift\', required: true)]
+    public string $title = \'\';
+
+    #[RichText(\'Text\')]
+    public string $text = \'\';
+
+    #[MediaPicker(\'Bild\', types: [\'jpg\', \'jpeg\', \'png\', \'webp\'])]
+    public ?Media $image = null;
+
+    #[Choice(\'Bild steht\', choices: [\'links\' => \'links\', \'rechts\' => \'rechts\'], width: \'half\')]
+    public string $side = \'links\';
+
+    // the active kit – without fluid plus and without an own kit: none (BareKit), the output stays ours
+    public static function kit(): Kit
+    {
+        return Kit::active();
+    }
+
+    public function output(): string
+    {
+        $img = null !== $this->image
+            ? \'<img src="\' . escape($this->image->getUrl()) . \'" alt="\' . escape($this->image->title) . \'">\'
+            : \'\';
+
+        return \'<section class="text-bild text-bild--\' . escape($this->side) . \'">\'
+            . \'<div>\' . $img . \'</div>\'
+            . \'<div><h2\' . $this->edit(\'title\') . \'>\' . escape($this->title) . \'</h2>\'
+            . \'<div\' . $this->edit(\'text\', \'rich\') . \'>\' . Html::html($this->text) . \'</div></div>\'
+            . \'</section>\';
+    }
+}']]]],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Elemente in der Auswahl', 'text' => '<p>Das Element erscheint in der Auswahl neben dem Modul. Elemente bekommen die Leiste von fluid: verschieben, online/offline, kopieren, löschen – und in der Seitenleiste den Reiter „Abschnitt“.</p>', 'image' => 'ohne-plus-element-seitenleiste.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Direkt auf der Seite', 'text' => '<p>Dank <code>edit()</code> tippst du Überschrift und Text direkt auf der Seite. <strong>Speichern</strong> legt den Entwurf ab, die Besucher sehen ihn erst nach dem Veröffentlichen.</p>', 'image' => 'ohne-plus-direkt-auf-der-seite.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>6. Ein Element mit Link</h2><p>Das Feld <code>Link</code> wählt eine Seite, ein Medium oder eine Adresse; gespeichert wird z. B. <code>redaxo://3</code>. <code>RichText::linkUrl()</code> macht daraus die Adresse der Seite – auch nachdem sie umbenannt wurde.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [['file' => 'src/Module/Aufruf.php', 'lang' => 'php', 'code' => '<?php
+
+namespace Project\\Module;
+
+use Klxm\\Fluid\\BlockModule;
+use Klxm\\Fluid\\Field\\AsFluidBlock;
+use Klxm\\Fluid\\Field\\Link;
+use Klxm\\Fluid\\Field\\Text;
+use Klxm\\Fluid\\Kit;
+use Klxm\\Fluid\\RichText;
+use Redaxo\\Core\\Content\\AsModule;
+
+use function Redaxo\\Core\\View\\escape;
+
+#[AsModule(\'fluid.aufruf\', \'Aufruf\')]
+#[AsFluidBlock(icon: \'megaphone\', nestable: true)]
+final class Aufruf extends BlockModule
+{
+    #[Text(\'Überschrift\', required: true)]
+    public string $title = \'\';
+
+    #[Text(\'Beschriftung des Knopfs\')]
+    public string $label = \'Mehr erfahren\';
+
+    #[Link(\'Ziel\')]
+    public string $link = \'\';
+
+    // the active kit – without fluid plus and without an own kit: none (BareKit), the output stays ours
+    public static function kit(): Kit
+    {
+        return Kit::active();
+    }
+
+    public function output(): string
+    {
+        $url = \'\' !== $this->link ? RichText::linkUrl($this->link) ?? $this->link : \'\';
+
+        return \'<section class="aufruf"><h2\' . $this->edit(\'title\') . \'>\' . escape($this->title) . \'</h2>\'
+            . (\'\' !== $url ? \'<a href="\' . escape($url) . \'"\' . $this->edit(\'label\') . \'>\' . escape($this->label) . \'</a>\' : \'\')
+            . \'</section>\';
+    }
+}']]]],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Link wählen', 'text' => '<p>In der Seitenleiste öffnet der Link-Knopf die Auswahl der Seiten; ebenso gehen Medien, E-Mail und eine freie Adresse.</p>', 'image' => 'ohne-plus-aufruf-seitenleiste.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>7. Spalten</h2><p>Für Spalten bringt fluid <code>LayoutBlock</code> mit – eine kleine Klasse genügt. Das Raster schreibt fluid (<code>.lay-grid</code>, <code>.lay-col</code>); ohne Kit kommt das CSS von dir. In die Spalten passen Elemente mit <code>nestable: true</code>.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [['file' => 'src/Module/Spalten.php', 'lang' => 'php', 'code' => '<?php
+
+namespace Project\\Module;
+
+use Klxm\\Fluid\\Kit;
+use Klxm\\Fluid\\LayoutBlock;
+use Redaxo\\Core\\Content\\AsModule;
+
+#[AsModule(\'fluid.spalten\', \'Spalten\')]
+final class Spalten extends LayoutBlock
+{
+    // the active kit – without fluid plus and without an own kit: none (BareKit), the output stays ours
+    public static function kit(): Kit
+    {
+        return Kit::active();
+    }
+}'], ['file' => 'public/css/site.css (Ergänzung)', 'lang' => 'css', 'code' => '/* columns of the layout element (fluid writes .lay-grid / .lay-col; without a kit the design is ours) */
+.lay-grid { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-block: 1.5rem; }
+.lay-grid > .lay-col { flex: var(--lay-w, 1) 1 16rem; min-width: 0; }
+.lay-col--w1 { --lay-w: 1; } .lay-col--w2 { --lay-w: 2; } .lay-col--w3 { --lay-w: 3; } .lay-col--w4 { --lay-w: 4; }
+.lay-col--w5 { --lay-w: 5; } .lay-col--w6 { --lay-w: 6; } .lay-col--w7 { --lay-w: 7; } .lay-col--w8 { --lay-w: 8; }
+.lay-col--w9 { --lay-w: 9; } .lay-col--w10 { --lay-w: 10; }']]]],
+                ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Raster und Spalten', 'text' => '<p><strong>Layout (Spalten)</strong> einfügen, ein Raster wählen, dann <strong>+ Block in diese Spalte</strong>. Die Breite ziehst du am Griff zwischen den Spalten.</p>', 'image' => 'ohne-plus-spalten-leer.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Gefüllt', 'text' => '<p>Zwei Elemente „Text &amp; Bild“ nebeneinander. Auf schmalen Bildschirmen stehen die Spalten untereinander.</p>', 'image' => 'ohne-plus-spalten-bearbeiten.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>8. Den Seitenkopf fluid überlassen</h2><p>Zwei Zeilen im Template, und fluid schreibt den Seitenkopf: Titel, Canonical, hreflang, Open Graph und strukturierte Daten (JSON-LD) – gepflegt in den Seiteneinstellungen auf der Website. Ein eigenes <code>&lt;title&gt;</code> entfällt; das eigene Stylesheet steht davor. Den Namen der Website änderst du auf der Website unter <strong>⋯ → Website</strong>.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [['file' => 'src/Template/DefaultTemplate.view.php (Kopf)', 'lang' => 'php', 'code' => 'use Klxm\\Fluid\\KitHead;
+
+// …
+    <html lang="de" <?= KitHead::htmlAttributes() ?>>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+        <?= KitHead::render() ?>
+    </head>']]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>9. Das eigene Design im Design-Editor</h2><p>Ohne Kit gibt es nichts zu gestalten – der Knopf „Design“ fehlt dann. Damit der Design-Editor die Farben und Formen deines Templates ändert, genügt ein Kit ohne Ansichten: eine Klasse mit <code>#[AsFluidKit]</code> und daneben eine <code>kit.php</code>. Jeder Wert darin wird eine CSS-Variable, die <code>site.css</code> schon nutzt (<code>--accent</code>, <code>--radius</code> …). Das Kit ist automatisch aktiv – es ist das einzige. Weil <code>site.css</code> vor <code>KitHead::render()</code> steht, gewinnen die Werte des Design-Editors.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [['file' => 'src/Kit/GaertnereiKit.php', 'lang' => 'php', 'code' => '<?php
+
+namespace Project\\Kit;
+
+use Klxm\\Fluid\\AsFluidKit;
+use Klxm\\Fluid\\Kit;
+
+/** Own kit without views: only the design values for the style editor (kit.php next to this class) */
+#[AsFluidKit(\'gaertnerei\', \'Gärtnerei\')]
+final class GaertnereiKit extends Kit {}'], ['file' => 'src/Kit/kit.php', 'lang' => 'php', 'code' => '<?php
+
+// What the style editor may change – each value becomes a CSS variable that public/css/site.css uses.
+return [
+    \'design\' => [
+        \'groups\' => [
+            [\'id\' => \'farben\', \'label\' => \'Farben\', \'tokens\' => [
+                [\'name\' => \'accent\', \'label\' => \'Akzent\', \'type\' => \'color\', \'var\' => \'--accent\', \'default\' => \'#2f6b3b\',
+                    \'contrast\' => [\'with\' => \'surface\', \'min\' => 4.5]],
+                [\'name\' => \'ink\', \'label\' => \'Überschriften\', \'type\' => \'color\', \'var\' => \'--ink\', \'default\' => \'#1f2a1f\'],
+                [\'name\' => \'text\', \'label\' => \'Text\', \'type\' => \'color\', \'var\' => \'--text\', \'default\' => \'#3d4a3d\',
+                    \'contrast\' => [\'with\' => \'paper\', \'min\' => 4.5]],
+                [\'name\' => \'paper\', \'label\' => \'Hintergrund\', \'type\' => \'color\', \'var\' => \'--paper\', \'default\' => \'#f4f1ea\'],
+                [\'name\' => \'surface\', \'label\' => \'Flächen\', \'type\' => \'color\', \'var\' => \'--surface\', \'default\' => \'#ffffff\'],
+            ]],
+            [\'id\' => \'form\', \'label\' => \'Form\', \'tokens\' => [
+                [\'name\' => \'radius\', \'label\' => \'Ecken\', \'type\' => \'range\', \'var\' => \'--radius\', \'unit\' => \'px\', \'min\' => 0, \'max\' => 32, \'step\' => 2, \'default\' => 14],
+            ]],
+        ],
+    ],
+];']]]],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Farben und Ecken', 'text' => '<p><strong>Design</strong> zeigt genau die Werte aus <code>kit.php</code>, mit Kontrastprüfung. Änderungen wirken sofort auf der Seite; <strong>Speichern</strong> schreibt sie als CSS-Datei, die <code>KitHead</code> einbindet.</p>', 'image' => 'ohne-plus-design.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Für Besucher', 'text' => '<p>Akzent in Terrakotta, eckige Flächen – ohne eine Zeile CSS zu ändern. „Gilt für“ erlaubt auch einen eigenen Stil für eine Seite oder einen Bereich.</p>', 'image' => 'ohne-plus-design-ergebnis.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p><strong>Design-Bereich abschalten:</strong> Soll niemand das Design auf der Website ändern, entfällt der Knopf über den Erweiterungspunkt <code>FLUID_EDITOR_CONFIG</code>. Ohne Design-Werte (kein Kit) fehlt er ohnehin; die Gestaltung von Abschnitten steuern die Optionen der Rolle.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [['file' => 'src/Project.php', 'lang' => 'php', 'code' => 'use Redaxo\\Core\\ExtensionPoint\\Extension;
+use Redaxo\\Core\\ExtensionPoint\\ExtensionPoint;
+
+// …
+    public function boot(): void
+    {
+        // fluid: no „Design“ in the editing bar
+        Extension::register(\'FLUID_EDITOR_CONFIG\', static fn (ExtensionPoint $ep): array => [\'design\' => null] + (array) $ep->subject);
+    }']]]],
+                ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Das Ergebnis', 'text' => '<p>Startseite mit Modul, Element und Aufruf, Angebot mit Spalten, ein Menü und schöne Adressen – alles im eigenen Design und auf der Website bearbeitbar, mit Entwurf, Versionen und Rechten von REDAXO.</p>', 'image' => 'ohne-plus-startseite.jpg', 'ratio' => '4:3', 'split' => 'even']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Und fluid plus?</h2><p>Wer fertige Elemente, Design-Vorlagen, Formulare, Datenlisten, News oder die Suche möchte, nimmt <a href="https://github.com/KLXM/fluid_plus">fluid plus</a> dazu. Die eigenen Module und Elemente laufen weiter; ein Element zeigt sich dann im Kit, sobald es <code>kit()</code> auf <code>Kit::active()</code> umstellt. Ohne fluid plus fehlt nichts, was diese kleine Website braucht.</p>']],
+                $cta,
+            ],
+        ],
+
         // ------------------------------------------------------------------ Post: new features end of November 2026
         [
             'slug' => 'neu-stil-je-bereich', 'title' => 'Neu: eigener Stil je Bereich, News als Datensätze und mehr', 'parent' => 'neuigkeiten',

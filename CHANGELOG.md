@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta.26 – 2026-11-29
+
+- **Demo:** neuer Beitrag „fluid ohne fluid plus: Schritt für Schritt zur eigenen kleinen Website“ (deutsch und englisch) – Installation, Template, Seiten, Modul, Element, Link, Spalten, Seitenkopf und eigenes Design im Design-Editor, mit Screenshots aus einer Installation nur mit fluid.
+- **Element „Code“:** Lange Zeilen machen die Seite nicht mehr breiter als das Fenster – sie scrollen im Code-Block.
+- Verlangt fluid ≥ 1.0.0-beta.42 (der Beitrag beschreibt dessen Verhalten).
+
 ## 1.0.0-beta.25 – 2026-11-29
 
 - NativeCSS 1.5.2 übernommen: der iOS-Fix für Video und Audio mit Untertiteln ist jetzt offiziell in NativeCSS (bisher lokal), dazu die Korrektur für Listen in rechtsbündigen Einträgen der abwechselnden Zeitleiste (1.5.1).
