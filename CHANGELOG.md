@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.20 – 2026-11-29
+
+- Seitenrahmen von NativeCSS: **Logo je Seite oder Bereich** (Design → „Gilt für“, fluid 1.0.0-beta.36). Ohne eigenes Logo bleibt das der Website.
+- Verlangt fluid ≥ 1.0.0-beta.36.
+
 ## 1.0.0-beta.19 – 2026-11-29
 
 - **News als Datensätze** – parallel zu News als Seiten: Tabellen der Art „News“ (`News\Records\NewsTable`, mitgeliefert `rex_fluid_news`, weitere Blogs = weitere Tabellen im Projekt) mit Titel, Datum, Autor, Schlagworten, Kurztext, Bild, Inhalt aus Blöcken, Status und Sprache. Das Element „Beiträge“ wählt als Quelle einen News-Bereich (Seiten) oder eine News-Tabelle.

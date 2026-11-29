@@ -59,8 +59,9 @@ return static function (ArticleContent $content): void {
         return $h . '</ul></details></li>';
     };
     // logo (light/dark) or wordmark – website settings (like core fragment „brand“ in KLXM Studio)
-    $logo = (string) setting('logo', '');
-    $logoDark = (string) setting('logo_dark', '');
+    $areaLogo = \Klxm\Fluid\Area::logo();
+    $logo = $areaLogo ?? (string) setting('logo', '');
+    $logoDark = null !== $areaLogo ? (string) \Klxm\Fluid\Area::logo(true) : (string) setting('logo_dark', '');
     $brand = static function (string $class = '') use ($isHome, $home, $name, $logo, $logoDark): string {
         $light = '' !== $logo ? img($logo, '240px', ['eager' => true, 'alt' => '', 'class' => 'brand__img']) : '';
         $dark = '' !== $light && '' !== $logoDark ? img($logoDark, '240px', ['eager' => true, 'alt' => '', 'class' => 'brand__img']) : '';

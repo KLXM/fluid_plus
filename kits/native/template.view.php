@@ -12,6 +12,7 @@
  */
 
 use Klxm\FluidPlus\News\News;
+use Klxm\Fluid\Area;
 use Klxm\Fluid\InlineStyle;
 use Klxm\Fluid\Kit;
 use Klxm\FluidPlus\Kit\Native\FluidTemplate;
@@ -55,8 +56,10 @@ return static function (ArticleContent $content): void {
         $kit->markUsed('@dropdown');
     }
 
-    $logo = (string) setting('logo', '');
-    $logoDark = (string) setting('logo_dark', '');
+    // own logo of the page or its section (style editor → „Gilt für“), otherwise the website's
+    $areaLogo = Area::logo(false, $article);
+    $logo = $areaLogo ?? (string) setting('logo', '');
+    $logoDark = null !== $areaLogo ? (string) Area::logo(true, $article) : (string) setting('logo_dark', '');
     $brand = static function (string $class) use ($isHome, $home, $name, $logo, $logoDark): string {
         $light = '' !== $logo ? img($logo, '240px', ['eager' => true, 'alt' => '', 'class' => 'nv-brand__img']) : '';
         $dark = '' !== $light && '' !== $logoDark ? img($logoDark, '240px', ['eager' => true, 'alt' => '', 'class' => 'nv-brand__img']) : '';
