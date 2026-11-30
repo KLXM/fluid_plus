@@ -1151,11 +1151,11 @@ Extensible: dialogs, panels, API',
     'Alles drin' => 'All in',
     'Komplett' => 'Complete',
     'Das Startpaket für ganze Websites.' => 'The starter package for whole websites.',
-    'Kits mit 31 Elementen
+    'Kit NativeCSS mit 31 Elementen
 News, Suche, Glossar, Diagramme
 Formulare und Daten mit YForm
 Websites, Domains und SEO
-MCP-Werkzeuge für KI-Assistenten' => 'Kits with 31 elements
+MCP-Werkzeuge für KI-Assistenten' => 'Kit NativeCSS with 31 elements
 News, search, glossary, charts
 Forms and data with YForm
 Websites, domains and SEO
@@ -1397,4 +1397,19 @@ Bulma unchanged, light and dark
 One kit per domain in one REDAXO',
     'Bulma-Kit ansehen' => 'See the Bulma kit',
     'Code auf GitHub' => 'Code on GitHub',
+    'Dein Framework, dein Kit.' => 'Your framework, your kit.',
+    '<p>fluid schreibt kein CSS-Framework vor. Das Bulma-Kit zeigt es: ein komplettes Kit mit Template, zwölf Elementen und eigener Design-Leiste, gebaut mit Bulma und fluid allein.</p><p>Es ist unser Beispiel für Einsteiger: kurze, kommentierte Klassen, nummeriert zum Nachlesen. Wer ein REDAXO-Modul schreiben kann, kann auch das.</p>' => '<p>fluid does not dictate a CSS framework. The Bulma kit shows it: a complete kit with template, twelve elements and its own design panel, built with Bulma and fluid alone.</p><p>It is our example for beginners: short, commented classes, numbered for reading along. If you can write a REDAXO module, you can do this too.</p>',
+    'Läuft mit fluid allein
+Elemente wie normale Module
+Anleitung in acht Schritten' => 'Runs with fluid alone
+Elements like ordinary modules
+Guide in eight steps',
+    'Mach mit: Schreib ein Kit.' => 'Join in: write a kit.',
+    '<p>fluid plus kommt mit einem Kit: <strong>NativeCSS</strong> mit 31 Elementen. Aber warum sollte es bei einem bleiben?</p><p>Beteilige dich und schreib weitere Kits: mit Tailwind, Bootstrap, UIkit oder deinem eigenen CSS, für Vereine, Praxen oder den Laden um die Ecke. Wie es geht, zeigt das Bulma-Kit Schritt für Schritt.</p>' => '<p>fluid plus comes with one kit: <strong>NativeCSS</strong> with 31 elements. But why stop at one?</p><p>Join in and write more kits: with Tailwind, Bootstrap, UIkit or your own CSS, for clubs, practices or the shop around the corner. The Bulma kit shows how, step by step.</p>',
+    'NativeCSS inklusive, 31 Elemente
+Jedes CSS-Framework ist möglich
+Kits sind eigene Composer-Pakete' => 'NativeCSS included, 31 elements
+Any CSS framework is possible
+Kits are Composer packages of their own',
+    'So entsteht ein Kit' => 'How to build a kit',
 ];
