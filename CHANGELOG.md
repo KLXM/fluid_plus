@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.33 – 2026-11-30
+
+- Bilder in „Scrollytelling“ und gestapelten Karten laden anderthalb Bildschirmhöhen vorher, statt erst beim Erscheinen.
+- NativeCSS 1.5.3.
+
 ## 1.0.0-beta.32 – 2026-11-30
 
 - **yrewrite statt routes:** Adressen und SEO-Felder kommen von yrewrite (Pflicht, verlangt fluid ≥ 1.0.0-beta.50). RSS-Feeds stehen unter `{Seite}?feed=rss`.
