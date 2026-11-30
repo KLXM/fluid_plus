@@ -2,10 +2,10 @@
 
 namespace Klxm\FluidPlus\Chart;
 
+use Klxm\Fluid\Address;
 use Klxm\FluidPlus\Chart\Attribute\AsFluidChartEngine;
 use Klxm\FluidPlus\Chart\Attribute\AsFluidChartSource;
 use Klxm\FluidPlus\FluidPlusAddon;
-use Klxm\Routes\Router;
 use Redaxo\Core\ClassDiscovery;
 use Redaxo\Core\Language\Language;
 use Redaxo\Core\Translation\I18n;
@@ -368,6 +368,6 @@ final class Chart
             return $url;
         }
 
-        return Router::base() . '/' . (string) preg_replace('~^(\.\.?/)+~', '', $url);
+        return Address::base() . '/' . (string) preg_replace('~^(\.\.?/)+~', '', $url);
     }
 }

@@ -8,13 +8,20 @@ use Klxm\FluidPlus\FluidPlusAddon;
 use Klxm\Fluid\LayoutBlock;
 use Klxm\Fluid\PageSettings;
 use Klxm\Fluid\PageTemplates;
-use Klxm\Routes\ExtensionPoint\RoutesRebuilt;
-use Klxm\Routes\Routes;
 use Loupe\Loupe\Configuration;
 use Loupe\Loupe\Loupe;
 use Loupe\Loupe\LoupeFactory;
 use Loupe\Loupe\SearchParameters;
 use Redaxo\Core\Content\Article;
+use Redaxo\Core\Content\ExtensionPoint\ArticleAdded;
+use Redaxo\Core\Content\ExtensionPoint\ArticleDeleted;
+use Redaxo\Core\Content\ExtensionPoint\ArticleMoved;
+use Redaxo\Core\Content\ExtensionPoint\ArticleStatusChanged;
+use Redaxo\Core\Content\ExtensionPoint\ArticleUpdated;
+use Redaxo\Core\Content\ExtensionPoint\CategoryDeleted;
+use Redaxo\Core\Content\ExtensionPoint\CategoryMoved;
+use Redaxo\Core\Content\ExtensionPoint\CategoryStatusChanged;
+use Redaxo\Core\Content\ExtensionPoint\CategoryUpdated;
 use Redaxo\Core\Content\ArticleRevision;
 use Redaxo\Core\Database\Sql;
 use Redaxo\Core\ExtensionPoint\Extension;
@@ -56,10 +63,13 @@ final class Search
     private const string DIRTY = 'search_dirty';
     private const array HL = ["\u{E000}", "\u{E001}"];
 
-    /** Addresses recalculated (structure changed) → rebuild the search index on the next search */
+    /** Structure changed → rebuild the search index on the next search */
     public static function boot(): void
     {
-        Extension::register(RoutesRebuilt::class, static fn () => self::markDirty());
+        foreach ([ArticleAdded::class, ArticleUpdated::class, ArticleDeleted::class, ArticleMoved::class, ArticleStatusChanged::class,
+            CategoryUpdated::class, CategoryDeleted::class, CategoryMoved::class, CategoryStatusChanged::class] as $ep) {
+            Extension::register($ep, static fn () => self::markDirty());
+        }
     }
 
     private static function loupe(int $languageId): Loupe
@@ -106,16 +116,17 @@ final class Search
     private static function documents(int $languageId): array
     {
         $noindex = [];
-        foreach (Sql::factory()->getArray('SELECT article_id FROM ' . PageSettings::TABLE . ' WHERE noindex = 1 AND language_id = ?', [$languageId]) as $r) {
-            $noindex[(int) $r['article_id']] = true;
+        foreach (Sql::factory()->getArray('SELECT id FROM rex_article WHERE yrewrite_index IN (-1, 2)') as $r) {
+            $noindex[(int) $r['id']] = true;
         }
         $docs = [];
         if (!(Language::get($languageId)?->isOnline() ?? false)) {
             return [];
         }
-        foreach (Routes::all() as $id => $byLang) {
+        foreach (Sql::factory()->getArray('SELECT article_id FROM rex_article_translation WHERE language_id = ? AND status = 1', [$languageId]) as $r) {
+            $id = (int) $r['article_id'];
             $a = Article::get($id, $languageId);
-            if (!isset($byLang[$languageId]) || !$a || !self::visible($a, $noindex)) {
+            if (!$a || !self::visible($a, $noindex)) {
                 continue;
             }
             $headings = [];

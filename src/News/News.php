@@ -2,15 +2,15 @@
 
 namespace Klxm\FluidPlus\News;
 
+use Klxm\Fluid\Address;
+use Klxm\Fluid\Http\Endpoints;
+use Klxm\Fluid\ExtensionPoint\PageMetaResolved;
+use Klxm\Fluid\Seo\PageMeta;
+use Redaxo\Core\ExtensionPoint\ExtensionLevel;
+use Redaxo\Core\Http\Request;
 use Klxm\Fluid\Editing;
 use Klxm\Fluid\PageSettings;
 use Klxm\Fluid\Settings;
-use Klxm\Routes\ExtensionPoint\PageMetaResolved;
-use Klxm\Routes\RouteMatch;
-use Klxm\Routes\Router;
-use Klxm\Routes\Routes;
-use Klxm\Routes\Seo\HeadTag;
-use Klxm\Routes\Seo\PageMeta;
 use DateTimeImmutable;
 use Redaxo\Core\Content\Article;
 use Redaxo\Core\Content\ArticleHandler;
@@ -69,21 +69,21 @@ final class News
         });
         // page tree of fluid: posts of an area collapsed („12 Beiträge ▸“)
         Extension::register('FLUID_TREE_ENTRIES', static fn (ExtensionPoint $ep): bool => (bool) $ep->subject || self::isArea((int) $ep->getParam('category')));
-        Router::resolver(static function (string $full, int $lang): ?RouteMatch {
-            if (preg_match('~^(.+)/feed\.xml$~', $full, $m) && null !== ($bid = Routes::find($m[1], $lang)) && self::isArea($bid)) {
-                Language::setCurrentId($lang);
-                Router::respond(self::feed($bid), 'application/rss+xml; charset=utf-8');
-            }
-
-            return null;
-        });
+        if (Core::isFrontend()) {
+            Extension::register('PACKAGES_INCLUDED', static function (): void {
+                $article = 'rss' === Request::get('feed', 'string', '') ? Article::getCurrent() : null;
+                if (null !== $article && $article->isOnline() && $article->isStartArticle() && self::isArea($article->id)) {
+                    Endpoints::respond(self::feed($article->id), 'application/rss+xml; charset=utf-8');
+                }
+            }, ExtensionLevel::Late);
+        }
         // feed link in the page head of the overview and the posts
         Extension::register(PageMetaResolved::class, static function (PageMetaResolved $ep): PageMeta {
             $article = $ep->article;
             $area = self::isArea($article->id) && $article->isStartArticle() ? $article->id : self::areaOf($article);
             if ($area && ($b = Article::get($area, $article->languageId))) {
                 $feed = self::feedUrl($area, $article->languageId);
-                $ep->subject->add(HeadTag::link('alternate', $feed, ['type' => 'application/rss+xml', 'title' => $b->name]));
+                $ep->subject->tags['feed'] = '<link rel="alternate" type="application/rss+xml" title="' . escape($b->name) . '" href="' . escape($feed) . '">';
             }
 
             return $ep->subject;
@@ -102,9 +102,9 @@ final class News
                     'datePublished' => $p->date->format('Y-m-d'), 'dateModified' => $article->updateDate ? date('c', $article->updateDate) : null,
                     'author' => '' !== $p->author ? ['@type' => 'Person', 'name' => $p->author] : ['@id' => $org],
                     'publisher' => ['@id' => $org], 'description' => '' !== $p->excerpt ? $p->excerpt : null,
-                    'image' => '' !== $p->image ? Router::absolute(MediaManager::getUrl('rex_media_large', $p->image)) : null,
+                    'image' => '' !== $p->image ? Address::absolute(MediaManager::getUrl('rex_media_large', $p->image)) : null,
                     'keywords' => $p->tags ? implode(', ', $p->tags) : null, 'inLanguage' => (string) $ep->getParam('lang'),
-                    'mainEntityOfPage' => ['@id' => $url . '#webpage'], 'isPartOf' => ['@id' => Router::canonical($area, $article->languageId) . '#news'],
+                    'mainEntityOfPage' => ['@id' => $url . '#webpage'], 'isPartOf' => ['@id' => Address::canonical($area, $article->languageId) . '#news'],
                 ]);
             }
 
@@ -112,10 +112,12 @@ final class News
         });
     }
 
-    /** Address of the RSS feed of a news area: {area}/feed.xml (without the extension of the URL format) */
+    /** Address of the RSS feed of a news area: {area}?feed=rss */
     public static function feedUrl(int $areaId, int $languageId): string
     {
-        return rtrim(Router::config()->format->strip(Router::canonical($areaId, $languageId)), '/') . '/feed.xml';
+        $url = Address::canonical($areaId, $languageId);
+
+        return $url . (str_contains($url, '?') ? '&' : '?') . 'feed=rss';
     }
 
     /** Categories that are news areas: [ID => name] */
@@ -189,7 +191,7 @@ final class News
 
     public static function tagSlug(string $tag): string
     {
-        return Routes::slugify($tag);
+        return Address::slugify($tag);
     }
 
     /**
@@ -272,12 +274,12 @@ final class News
         $site = Settings::name();
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
             . '<title>' . escape(($area->name ?? 'News') . ' – ' . $site) . '</title>'
-            . '<link>' . escape(Router::canonical($areaId, $lang)) . '</link>'
+            . '<link>' . escape(Address::canonical($areaId, $lang)) . '</link>'
             . '<description>' . escape((string) (PageSettings::get($areaId, $lang)['description'] ?: $site)) . '</description>'
             . '<language>' . escape(Language::get($lang)->code ?? 'de') . '</language>'
             . '<atom:link href="' . escape(self::feedUrl($areaId, $lang)) . '" rel="self" type="application/rss+xml"/>';
         foreach (self::posts($areaId, ['limit' => 30])['posts'] as $p) {
-            $url = Router::canonical($p->article->id, $lang);
+            $url = Address::canonical($p->article->id, $lang);
             $xml .= '<item><title>' . escape($p->article->name) . '</title><link>' . escape($url) . '</link><guid isPermaLink="true">' . escape($url) . '</guid>'
                 . '<pubDate>' . $p->date->format(DATE_RSS) . '</pubDate>'
                 . ('' !== $p->excerpt ? '<description>' . escape($p->excerpt) . '</description>' : '')

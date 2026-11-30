@@ -2,6 +2,12 @@
 
 namespace Klxm\FluidPlus\News\Records;
 
+use Klxm\Fluid\Address;
+use Klxm\Fluid\Http\Endpoints;
+use Klxm\Fluid\ExtensionPoint\PageMetaResolved;
+use Klxm\Fluid\Seo\PageMeta;
+use Redaxo\Core\Core;
+use Redaxo\Core\ExtensionPoint\ExtensionLevel;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Klxm\Fluid\BlockModule;
@@ -9,12 +15,6 @@ use Klxm\Fluid\Data\Detail;
 use Klxm\Fluid\Data\YFormBridge;
 use Klxm\Fluid\Settings;
 use Klxm\FluidPlus\News\News;
-use Klxm\Routes\ExtensionPoint\PageMetaResolved;
-use Klxm\Routes\RouteMatch;
-use Klxm\Routes\Router;
-use Klxm\Routes\Routes;
-use Klxm\Routes\Seo\HeadTag;
-use Klxm\Routes\Seo\PageMeta;
 use Redaxo\Core\Content\Article;
 use Redaxo\Core\Content\ArticleRevision;
 use Redaxo\Core\Database\Sql;
@@ -45,7 +45,7 @@ if (!class_exists(Table::class)) {
  * News as records – the second way next to news as pages (News): tables of the kind NewsTable, shown by the element
  * „Beiträge“ with the source „table:{name}“. Built on fluid's general record parts: field „Status“ (draft, online,
  * scheduled), versions, editing on the website (title, fields, blocks), detail view /{seite}/{titel}-{id} (Data\Detail
- * via FLUID_DETAIL_CONFIG). fluid plus adds RSS at /{seite}/feed.xml and schema.org Blog/BlogPosting.
+ * via FLUID_DETAIL_CONFIG). fluid plus adds RSS at {seite}?feed=rss and schema.org Blog/BlogPosting.
  *
  *     $res = RecordNews::posts($table, ['limit' => 3]);       // ['total' => …, 'posts' => list<RecordPost>]
  *     echo BlockData::render($post->record->get('content'));  // content in own templates
@@ -71,19 +71,19 @@ final class RecordNews
 
             return ['table' => $n, 'title_field' => $n . '.title', 'text_field' => $n . '.teaser', 'image_field' => $n . '.image'];
         });
-        // RSS: /{seite}/feed.xml of a page whose element „Beiträge“ shows a table
-        Router::resolver(static function (string $full, int $lang): ?RouteMatch {
-            if (preg_match('~^(.+)/feed\.xml$~', $full, $m) && null !== ($pid = Routes::find($m[1], $lang)) && null !== ($t = self::tableOfPage($pid, $lang))) {
-                Language::setCurrentId($lang);
-                Router::respond(self::feed($t, $pid, $lang), 'application/rss+xml; charset=utf-8');
-            }
-
-            return null;
-        });
+        // RSS: ?feed=rss of a page whose element „Beiträge“ shows a table
+        if (Core::isFrontend()) {
+            Extension::register('PACKAGES_INCLUDED', static function (): void {
+                $article = 'rss' === Request::get('feed', 'string', '') ? Article::getCurrent() : null;
+                if (null !== $article && $article->isOnline() && null !== ($t = self::tableOfPage($article->id, $article->languageId))) {
+                    Endpoints::respond(self::feed($t, $article->id, $article->languageId), 'application/rss+xml; charset=utf-8');
+                }
+            }, ExtensionLevel::Late);
+        }
         Extension::register(PageMetaResolved::class, static function (PageMetaResolved $ep): PageMeta {
             $a = $ep->article;
             if (null !== self::tableOfPage($a->id, $a->languageId)) {
-                $ep->subject->add(HeadTag::link('alternate', self::feedUrl($a->id, $a->languageId), ['type' => 'application/rss+xml', 'title' => $a->name]));
+                $ep->subject->tags['feed'] = '<link rel="alternate" type="application/rss+xml" title="' . escape($a->name) . '" href="' . escape(self::feedUrl($a->id, $a->languageId)) . '">';
             }
 
             return $ep->subject;
@@ -184,7 +184,7 @@ final class RecordNews
 
         return new RecordPost($t, $r, (int) $r->id, $title, $date, trim((string) $r->get('author')), News::splitTags((string) $r->get('tags')),
             (string) $r->get('image'), trim((string) $r->get('teaser')), 'online' === $state, $state,
-            null !== $page ? Detail::url(Router::url($page, $lang), $title, (int) $r->id, ['table' => $t->definition->name, '_article' => $page, '_language' => $lang]) : '');
+            null !== $page ? Detail::url(Address::url($page, $lang), $title, (int) $r->id, ['table' => $t->definition->name, '_article' => $page, '_language' => $lang]) : '');
     }
 
     /** Older and newer visible post: [older, newer] */
@@ -265,7 +265,9 @@ final class RecordNews
 
     public static function feedUrl(int $articleId, int $languageId): string
     {
-        return rtrim(Router::config()->format->strip(Router::canonical($articleId, $languageId)), '/') . '/feed.xml';
+        $url = Address::canonical($articleId, $languageId);
+
+        return $url . (str_contains($url, '?') ? '&' : '?') . 'feed=rss';
     }
 
     // ------------------------------------------------------------------ Feed, schema.org
@@ -277,12 +279,12 @@ final class RecordNews
         $site = Settings::name();
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
             . '<title>' . escape(($page->name ?? $t->label()) . ' – ' . $site) . '</title>'
-            . '<link>' . escape(Router::canonical($articleId, $languageId)) . '</link>'
+            . '<link>' . escape(Address::canonical($articleId, $languageId)) . '</link>'
             . '<description>' . escape($site) . '</description>'
             . '<language>' . escape(Language::get($languageId)->code ?? 'de') . '</language>'
             . '<atom:link href="' . escape(self::feedUrl($articleId, $languageId)) . '" rel="self" type="application/rss+xml"/>';
         foreach (self::posts($t, ['limit' => self::FEED_ITEMS, 'language' => $languageId])['posts'] as $p) {
-            $url = Router::absolute($p->url);
+            $url = Address::absolute($p->url);
             $xml .= '<item><title>' . escape($p->title) . '</title><link>' . escape($url) . '</link><guid isPermaLink="true">' . escape($url) . '</guid>'
                 . '<pubDate>' . $p->date->format(DATE_RSS) . '</pubDate>'
                 . ('' !== $p->excerpt ? '<description>' . escape($p->excerpt) . '</description>' : '')
@@ -299,7 +301,7 @@ final class RecordNews
      */
     private static function jsonLd(array $data, NewsTable $t, Article $a, string $url, string $org, string $lang): array
     {
-        $page = Router::canonical($a->id, $a->languageId);
+        $page = Address::canonical($a->id, $a->languageId);
         $p = self::current($t, $a->languageId);
         if (null === $p || !$p->visible) {
             $data['@graph'][] = ['@type' => 'Blog', '@id' => $page . '#news', 'url' => $page, 'name' => $a->name, 'mainEntityOfPage' => ['@id' => $page . '#webpage'], 'publisher' => ['@id' => $org]];
@@ -311,7 +313,7 @@ final class RecordNews
             'datePublished' => $p->date->format('c'),
             'author' => '' !== $p->author ? ['@type' => 'Person', 'name' => $p->author] : ['@id' => $org],
             'publisher' => ['@id' => $org], 'description' => '' !== $p->excerpt ? $p->excerpt : null,
-            'image' => '' !== $p->image ? Router::absolute(MediaManager::getUrl('rex_media_large', $p->image)) : null,
+            'image' => '' !== $p->image ? Address::absolute(MediaManager::getUrl('rex_media_large', $p->image)) : null,
             'keywords' => $p->tags ? implode(', ', $p->tags) : null, 'inLanguage' => '' !== $lang ? $lang : null,
             'mainEntityOfPage' => ['@id' => $url . '#webpage'], 'isPartOf' => ['@id' => $page . '#news'],
         ]);

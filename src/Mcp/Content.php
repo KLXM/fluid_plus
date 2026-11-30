@@ -2,6 +2,7 @@
 
 namespace Klxm\FluidPlus\Mcp;
 
+use Klxm\Fluid\Address;
 use Klxm\Fluid\Activity;
 use Klxm\Fluid\Api;
 use Klxm\Fluid\ApiError;
@@ -19,7 +20,6 @@ use Klxm\Fluid\Perm;
 use Klxm\Fluid\RichText;
 use Klxm\Fluid\Structure;
 use Klxm\Fluid\Versions;
-use Klxm\Routes\Routes;
 use Redaxo\Core\Content\Article;
 use Redaxo\Core\Content\ArticleCache;
 use Redaxo\Core\Content\ArticleHandler;
@@ -82,7 +82,7 @@ final class Content
         $id = match (true) {
             is_int($ref), is_string($ref) && ctype_digit($ref) => (int) $ref,
             in_array($ref, [null, '', 'home', '/'], true) => Article::getSiteStartArticleId(),
-            default => Routes::find(trim((string) parse_url((string) $ref, PHP_URL_PATH), '/'), $lang),
+            default => Address::find((string) parse_url((string) $ref, PHP_URL_PATH))[0] ?? null,
         };
         $a = null !== $id ? Article::get((int) $id, $lang) : null;
         if (null === $a || !$this->access->canReadPage($a)) {

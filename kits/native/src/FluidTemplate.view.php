@@ -1,11 +1,12 @@
 <?php
 
+use Klxm\Fluid\Address;
+use Yakamara\YRewrite\YRewrite;
 use Klxm\FluidPlus\News\News;
 use Klxm\Fluid\Kit;
 use Klxm\FluidPlus\Kit\Native\FluidTemplate;
 use Klxm\Fluid\KitHead;
 use Klxm\Fluid\Settings;
-use Klxm\Routes\Router;
 use Redaxo\Core\Content\Article;
 use Redaxo\Core\Content\ArticleContent;
 use Redaxo\Core\Language\Language;
@@ -17,8 +18,8 @@ return static function (ArticleContent $content): void {
     $article = $content->article;
     $name = Settings::name();
     $isHome = $article->id === Article::getSiteStartArticleId();
-    // start page of the current website (klxm/routes: websites and domains)
-    $homeId = Router::home(Router::site());
+    // start page of the current domain (yrewrite)
+    $homeId = YRewrite::getCurrentDomain()?->getStartId() ?: Article::getSiteStartArticleId();
     $home = Article::get($homeId)?->getUrl() ?? '/';
     $isHome = $article->id === $homeId;
     $menu = FluidTemplate::menu();
@@ -28,7 +29,7 @@ return static function (ArticleContent $content): void {
         $menu = array_values(array_filter($menu, static fn (array $m) => rtrim((string) parse_url((string) $m['href'], PHP_URL_PATH), '/') !== $searchHref || !empty($m['children'])));
     }
     // language switch: languages in which this page is online
-    $langs = Router::alternates($article);
+    $langs = Address::languages($article);
     $design = $kit->design();
     // blog post: header (title, date, image) and „Älterer/Neuerer Beitrag“ from the template
     $isPost = null !== News::areaOf($article);

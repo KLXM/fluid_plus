@@ -5,11 +5,11 @@
  * data list (.dl-az), terms as a description list.
  * @var Block $b  @var array $d
  */
+use Klxm\Fluid\Address;
 use Klxm\Fluid\Block;
 use Klxm\Fluid\Editing;
 use Klxm\Glossary\Glossary;
 use Klxm\Fluid\Kit;
-use Klxm\Routes\Router;
 use Redaxo\Core\Language\Language;
 use Redaxo\Core\Translation\I18n;
 
@@ -21,7 +21,7 @@ if (!class_exists(Glossary::class) || !Glossary::available()) {
     return;
 }
 Kit::active()->markUsed('@glossary');
-$here = Router::url($b->articleId, Language::getCurrentId());
+$here = Address::url($b->articleId, Language::getCurrentId());
 $term = Glossary::current();
 if (null !== $term):
     $long = $term['long'] || is_editing() ? Glossary::store()->longHtml((int) $term['id'], $b->articleId) : '';

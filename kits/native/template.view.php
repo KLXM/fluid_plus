@@ -11,6 +11,8 @@
  * design values, per-block CSS, design options – sits above.
  */
 
+use Klxm\Fluid\Address;
+use Yakamara\YRewrite\YRewrite;
 use Klxm\FluidPlus\News\News;
 use Klxm\Fluid\Area;
 use Klxm\Fluid\InlineStyle;
@@ -19,7 +21,6 @@ use Klxm\FluidPlus\Kit\Native\FluidTemplate;
 use Klxm\FluidPlus\Kit\Native\NativeKit;
 use Klxm\Fluid\KitHead;
 use Klxm\Fluid\Settings;
-use Klxm\Routes\Router;
 use Redaxo\Core\Content\Article;
 use Redaxo\Core\Content\ArticleContent;
 use Redaxo\Core\Language\Language;
@@ -30,7 +31,7 @@ return static function (ArticleContent $content): void {
     $main = $content->renderContent();
     $article = $content->article;
     $name = Settings::name();
-    $homeId = Router::home(Router::site());
+    $homeId = YRewrite::getCurrentDomain()?->getStartId() ?: Article::getSiteStartArticleId();
     $home = Article::get($homeId)?->getUrl() ?? '/';
     $isHome = $article->id === $homeId;
     $menu = FluidTemplate::menu();
@@ -38,7 +39,7 @@ return static function (ArticleContent $content): void {
         $searchHref = rtrim((string) parse_url(link_href($searchHref), PHP_URL_PATH), '/');
         $menu = array_values(array_filter($menu, static fn (array $m) => rtrim((string) parse_url((string) $m['href'], PHP_URL_PATH), '/') !== $searchHref || !empty($m['children'])));
     }
-    $langs = Router::alternates($article);
+    $langs = Address::languages($article);
     $design = $kit->design();
     $isPost = null !== News::areaOf($article);
     if ($isPost) {

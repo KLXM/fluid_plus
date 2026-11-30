@@ -1,6 +1,6 @@
 {
     "name": "klxm/fluid_plus",
-    "description": "fluid plus for REDAXO 6: kits with elements and design, blog, forms and data lists, search, glossary, charts and the connection to routes – the complete fluid",
+    "description": "fluid plus for REDAXO 6: kits with elements and design, blog, forms and data lists, search, glossary, charts on top of yrewrite – the complete fluid",
     "homepage": "https://github.com/KLXM/fluid_plus",
     "type": "redaxo-addon",
     "license": "MIT",
@@ -17,7 +17,7 @@
         "php": "^8.5",
         "redaxo/core": "^6.0@dev",
         "klxm/fluid": "^1.0@dev",
-        "klxm/routes": "^1.0@dev",
+        "yakamara/yrewrite": "^3.0@dev",
         "klxm/tiptap": "^1.0@dev",
         "klxm/nav": "^1.0@dev",
         "klxm/meta_extras": "^1.0@dev",
@@ -26,7 +26,7 @@
     },
     "conflict": {
         "klxm/fluid": "<1.0.0-beta.49",
-        "klxm/routes": "<1.0.0-beta.11"
+        "klxm/routes": "<1.1"
     },
     "suggest": {
         "yakamara/yform": "Forms, data lists, inbox and records on the website",
