@@ -17,7 +17,8 @@ composer require klxm/fluid_plus
 php bin/console migrate
 ```
 
-This also installs fluid, yrewrite, tiptap, nav and meta_extras.
+fluid plus is the full package: this also installs fluid, yrewrite, YForm, tiptap, nav, meta_extras, glossary,
+image_editor, video_editor and routes.
 
 ## Contents
 

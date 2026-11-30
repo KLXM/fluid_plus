@@ -22,17 +22,15 @@
         "klxm/nav": "^1.0@dev",
         "klxm/meta_extras": "^1.0@dev",
         "klxm/glossary": "^1.0@dev",
-        "loupe/loupe": "^1.1"
+        "klxm/image_editor": "^1.0@dev",
+        "klxm/routes": "^1.0@dev",
+        "klxm/video_editor": "^1.0@dev",
+        "loupe/loupe": "^1.1",
+        "yakamara/yform": "^6.0@dev"
     },
     "conflict": {
         "klxm/fluid": "<1.0.0-beta.50",
         "klxm/routes": "<1.0.0-beta.13"
-    },
-    "suggest": {
-        "klxm/routes": "GEO, shortlinks, redirects and SEO advice on top of yrewrite, in the editor too",
-        "yakamara/yform": "Forms, data lists, inbox and records on the website",
-        "klxm/image_editor": "Edit images on the website",
-        "klxm/video_editor": "Web versions, posters and subtitles for videos"
     },
     "require-dev": {
         "phpunit/phpunit": "^12.5 || ^13.1"
