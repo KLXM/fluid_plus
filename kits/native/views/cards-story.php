@@ -47,7 +47,7 @@ $card = static function (array $it, int $i, string $class, string $sizes) use ($
 <div class="ncss-stack-section nv-stack <?= e(InlineStyle::class('--ncss-stack-count:' . count($items))) ?>">
   <div class="ncss-stack-stage">
     <?php foreach ($items as $i => $it): ?>
-    <?= $card($it, $i, 'ncss-stack-card nv-story-card ' . InlineStyle::class('--ncss-stack-index:' . $i), '(min-width: 1080px) 520px, 90vw') ?>
+    <?= $card($it, $i, 'ncss-stack-card nv-story-card ' . InlineStyle::class('--ncss-stack-index:' . $i), '(min-width: 1080px) 440px, 90vw') ?>
     <?php endforeach ?>
   </div>
 </div>
