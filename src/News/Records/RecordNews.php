@@ -184,7 +184,7 @@ final class RecordNews
 
         return new RecordPost($t, $r, (int) $r->id, $title, $date, trim((string) $r->get('author')), News::splitTags((string) $r->get('tags')),
             (string) $r->get('image'), trim((string) $r->get('teaser')), 'online' === $state, $state,
-            null !== $page ? Detail::url(Router::url($page, $lang), $title, (int) $r->id) : '');
+            null !== $page ? Detail::url(Router::url($page, $lang), $title, (int) $r->id, ['table' => $t->definition->name, '_article' => $page, '_language' => $lang]) : '');
     }
 
     /** Older and newer visible post: [older, newer] */

@@ -45,8 +45,8 @@ $detailOn = !empty($d['detail']);
 $edit = is_editing() ? static fn (?int $id = null) => YFormBridge::editUrl($t, $id) : static fn (?int $id = null) => null;
 $editBtn = static fn (?string $url, string $label) => $url ? '<a class="fdl-edit" href="' . e($url) . '" target="_blank" rel="noopener">' . e($label) . '</a>' : '';
 $title = static fn ($row) => $titleF ? YFormBridge::text($row, $titleF) : '#' . $row->id;
-// detail view with clean URL /page/title-ID (Data\Detail, Router)
-$href = static fn ($row) => Detail::url($here, $title($row), $row->id);
+// address of the detail view: ?eintrag=ID or the profile of the table (RecordUrl\RecordUrls)
+$href = static fn ($row) => Detail::url($here, $title($row), $row->id, $d + ['_article' => $b->articleId, '_language' => Language::getCurrentId()]);
 $pic = static fn ($row, string $sizes, string $ratio) => '' !== ($file = YFormBridge::file($row, $imageF)) ? img($file, $sizes, ['ratio' => $ratio]) : '';
 
 // ------------------------------------------------------------------ Detailansicht
