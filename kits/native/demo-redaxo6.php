@@ -264,8 +264,86 @@ $code = [
     'nmodule' => (string) file_get_contents(\Redaxo\Core\Addon\Addon::require('fluid')->getPath('examples/module/HinweisModule.php')),
     // the same hint as a block: the file that is also in the project
     'hblock' => (string) file_get_contents(\Redaxo\Core\Addon\Addon::require('fluid')->getPath('examples/block/Hinweis.php')),
-    // addresses (routing): the file that is also in the project (examples/routing)
-    'rnews' => (string) file_get_contents(\Redaxo\Core\Addon\Addon::require('fluid')->getPath('examples/routing/NewsRoutes.php')),
+    'rprofile' => <<<'CODE'
+        use Klxm\Fluid\RecordUrl\RecordUrlConfig;
+        use Klxm\Fluid\RecordUrl\RecordUrlPattern;
+        use Klxm\Fluid\RecordUrl\RecordUrls;
+
+        // src/Project.php – in configure()
+        RecordUrls::$config = new RecordUrlConfig(tables: [
+            'rex_yf_project' => 'project-id',                                        // URL-Profil
+            'rex_yf_news' => new RecordUrlPattern('{page}/news/{field:url}', 'news-id'),   // Trigger im Pfad
+            'rex_yf_project@12' => 'reference-id',                                   // nur auf Seite 12
+        ]);
+        CODE,
+    'rclass' => <<<'CODE'
+        use Klxm\Fluid\RecordUrl\AsFluidRecordUrl;
+        use Klxm\Fluid\RecordUrl\RecordRef;
+        use Klxm\Fluid\RecordUrl\RecordUrl;
+        use Redaxo\Core\Content\Article;
+
+        #[AsFluidRecordUrl('rex_yf_event')]
+        final class EventUrl implements RecordUrl
+        {
+            /** Adresse des Datensatzes; null = Standard */
+            public function url(RecordRef $record): ?string
+            {
+                return '/termine/' . $record->field('slug');
+            }
+
+            /** Datensatz, den der Rewriter für diese Anfrage gefunden hat */
+            public function current(Article $article): ?int
+            {
+                return MyRewriter::recordId();
+            }
+        }
+        CODE,
+    'rschema' => <<<'CODE'
+        use Klxm\Fluid\RecordUrl\AsFluidUrlSchema;
+        use Klxm\Fluid\RecordUrl\RecordUrl;
+        use Klxm\Fluid\RecordUrl\RecordUrlPattern;
+        use Klxm\Fluid\RecordUrl\RecordUrlSchema;
+        use Redaxo\Core\Form\Field\Text;
+
+        // steht danach im Backend unter fluid → Adressen zur Wahl, mit diesen Feldern
+        #[AsFluidUrlSchema('shop.product', 'Shop-Artikel')]
+        final class ProductSchema implements RecordUrlSchema
+        {
+            #[Text('Trigger', required: true)]
+            public string $trigger = 'produkt';
+
+            public function recordUrl(): RecordUrl
+            {
+                return new RecordUrlPattern('{page}/' . $this->trigger . '/{slug}-{id}', 'product-id');
+            }
+        }
+        CODE,
+    'rendpoint' => <<<'CODE'
+        use Klxm\Fluid\ExtensionPoint\PageMetaResolved;
+        use Klxm\Fluid\Http\AsFluidEndpoint;
+        use Klxm\Fluid\Http\Endpoints;
+        use Klxm\Fluid\Seo\PageMeta;
+        use Redaxo\Core\ExtensionPoint\AsExtension;
+
+        final class Calendar
+        {
+            // Dienst mit eigener Adresse, antwortet vor den Seiten
+            #[AsFluidEndpoint('/termine.ics')]
+            public static function ics(): void
+            {
+                Endpoints::respond(self::build(), 'text/calendar; charset=utf-8');
+            }
+
+            // eigener Tag im Seitenkopf; auch YREWRITE_SEO_TAGS wirkt hier
+            #[AsExtension]
+            public static function head(PageMetaResolved $ep): PageMeta
+            {
+                $ep->subject->tags['calendar'] = '<link rel="alternate" type="text/calendar" href="/termine.ics">';
+
+                return $ep->subject;
+            }
+        }
+        CODE,
     'udeploy' => <<<'CODE'
         # Sicherung der Datenbank – Verbindungsdaten liefert die Konsole
         mariadb-dump --single-transaction $(php bin/console db:connection-options | tr '\n' ' ') | gzip > backup.sql.gz
@@ -275,64 +353,6 @@ $code = [
         php bin/console cache:clear
         php bin/console migrate            # Tabellen von Core, AddOns und Projekt angleichen
         php bin/console migrate:cleanup    # Daten entfernter AddOns löschen (nach dem Umschalten)
-        CODE,
-    'rconfig' => <<<'CODE'
-        use Klxm\Routes\Router;
-        use Klxm\Routes\RoutingConfig;
-        use Klxm\Routes\Seo\Head;
-        use Klxm\Routes\Seo\HeadConfig;
-        use Klxm\Routes\Seo\HeadTag;
-        use Klxm\Routes\UrlFormat;
-
-        public function configure(): void
-        {
-            // Endung der Adressen: none() · slash() · html() · mixed() · suffix('.htm')
-            // jede andere Schreibweise leitet per 301 auf diese um; im Code gesetzt, zeigt „Website → Adressen“ sie nur an
-            Router::$config = new RoutingConfig(format: UrlFormat::mixed());
-
-            // eigene Tags auf jeder Seite (gleicher Schlüssel ersetzt eine Angabe des Routings)
-            Head::$config = new HeadConfig(tags: [
-                HeadTag::meta('theme-color', '#1f7a4d'),
-                HeadTag::link('preconnect', 'https://cdn.example.org'),
-            ]);
-        }
-        CODE,
-    'rshow' => <<<'CODE'
-        // Adresse eines Eintrags (aktuelle Sprache bzw. eine andere)
-        $url = Router::urlFor('news', $id);
-        $en = Router::urlFor('news', $id, 2);
-
-        // nach dem Speichern eines Datensatzes: Adressen neu berechnen
-        // (geänderte Adressen bekommen automatisch eine 301-Weiterleitung)
-        Routes::rebuildSource('news');
-        CODE,
-    'rrebuild' => <<<'CODE'
-        php bin/console routing:rebuild                  # Seiten und alle Quellen
-        php bin/console routing:rebuild --source=news    # nur eine Quelle
-        CODE,
-    'rcode' => <<<'CODE'
-        #[AsRoutesSource('events', label: 'Termine')]
-        final class EventRoutes extends RouteSource
-        {
-            /** alle Einträge – je Sprache einer */
-            public function entries(): iterable
-            {
-                foreach (Event::upcoming() as $e) {
-                    yield new RouteEntry('events', (string) $e->id, $e->languageId, articleId: 7,
-                        slug: $e->date->format('Y') . '/' . $e->title,      // /termine/2026/sommerfest
-                        params: ['event' => $e->id], modified: $e->updated);
-                }
-            }
-
-            /** Angaben für den Seitenkopf: Titel, Text, Bild, schema.org */
-            public function meta(RouteEntry $entry): ?PageMeta
-            {
-                $e = Event::get((int) $entry->id);
-
-                return new PageMeta(title: $e->title, description: $e->teaser, image: $e->image, type: 'article',
-                    jsonLd: [['@type' => 'Event', 'name' => $e->title, 'startDate' => $e->date->format('c')]]);
-            }
-        }
         CODE,
     'chartRender' => <<<'CODE'
         use Klxm\FluidPlus\Chart\Chart;
@@ -376,33 +396,6 @@ $code = [
           };
         }
         CODE,
-    'rshort' => <<<'CODE'
-        use Klxm\Routes\ExtensionPoint\RedirectMatched;
-        use Klxm\Routes\ExtensionPoint\ShortlinkPath;
-        use Klxm\Routes\Shortlinks;
-        use Redaxo\Core\ExtensionPoint\AsExtension;
-
-        final class Campaigns
-        {
-            // alle Kurzlinks unter /go/… – aus „sommerfest“ wird /go/sommerfest
-            #[AsExtension]
-            public static function prefix(ShortlinkPath $ep): string
-            {
-                return '/go' . $ep->subject;
-            }
-
-            // Klicks über Kurzlinks in der Statistik erkennen
-            #[AsExtension]
-            public static function campaign(RedirectMatched $ep): ?string
-            {
-                if (Shortlinks::ORIGIN !== $ep->rule['origin']) {
-                    return null;   // null = Ziel bleibt
-                }
-
-                return $ep->subject . (str_contains($ep->subject, '?') ? '&' : '?') . 'utm_source=kurzlink';
-            }
-        }
-        CODE,
     'kitText' => <<<'CODE'
         return [
             'label' => 'Fluid (breakpointlos)',
@@ -430,25 +423,6 @@ $code = [
                     'linkStyles' => [['label' => 'In den Warenkorb', 'class' => 'shop-cart']],
                     'inlineStyles' => [['label' => 'Preis', 'class' => 'shop-price']],
                 ];
-            }
-        }
-        CODE,
-    'rendpoint' => <<<'CODE'
-        final class Calendar
-        {
-            // eigene Adresse vor den Seiten
-            #[AsRoutesEndpoint('/termine.ics')]
-            public static function ics(): void
-            {
-                Router::respond(self::build(), 'text/calendar; charset=utf-8');
-            }
-
-            // eigener Tag im Seitenkopf jeder Seite
-            #[AsExtension]
-            public static function head(PageMetaResolved $ep): PageMeta
-            {
-                return $ep->subject->add(HeadTag::link('alternate', Router::absolute('/termine.ics'),
-                    ['type' => 'text/calendar', 'title' => 'Termine']));
             }
         }
         CODE,
@@ -984,7 +958,7 @@ MCP-Werkzeuge für KI-Assistenten', 'highlight' => true, 'button_label' => 'Mehr
 MIT-Lizenz
 Mit oder ohne Kit']],
                 ['type' => 'features', 'data' => ['variant' => 'cards', 'eyebrow' => '#derkern', 'title' => 'Was fluid allein kann.', 'intro' => '', 'size' => 'm', 'items' => [['icon' => 'pencil-simple', 'title' => 'Bearbeiten auf der Seite', 'text' => 'Text anklicken und ändern, Elemente einfügen, verschieben, kopieren – mit Vorschau beim Tippen.', 'link_label' => 'Mehr', 'link' => '/bearbeiten'], ['icon' => 'arrows-clockwise', 'title' => 'Arbeitsversion und Versionen', 'text' => 'Alles landet erst in der Arbeitsversion des Cores. Versionen vergleichen und zurückholen.', 'link_label' => '', 'link' => ''], ['icon' => 'shield-check', 'title' => 'Rechte wie im Backend', 'text' => 'Rollen, Kategorien und Module des Cores gelten auch auf der Website.', 'link_label' => '', 'link' => ''], ['icon' => 'tree-structure', 'title' => 'Seitenbaum und Seiteneinstellungen', 'text' => 'Seiten anlegen, verschieben, online stellen. Zusatzfelder kommen als Meta-Schemas des Cores.', 'link_label' => '', 'link' => ''], ['icon' => 'puzzle-piece', 'title' => 'Ihre Module', 'text' => 'Gewöhnliche Module von REDAXO 6 laufen ohne Änderung mit – in derselben Seitenleiste.', 'link_label' => 'Mehr', 'link' => '/native-module'], ['icon' => 'paint-brush', 'title' => 'Kits', 'text' => 'Gestaltung als austauschbares Kit – oder gar keins, dann gelten Ihre Templates.', 'link_label' => 'Mehr', 'link' => '/eigenes-kit'], ['icon' => 'plugs-connected', 'title' => 'Erweiterbar', 'text' => 'Eigene Dialoge, Bereiche in den Seiteneinstellungen, API-Aktionen und Selbsttests – per Attribut.', 'link_label' => 'Mehr', 'link' => '/erweitern'], ['icon' => 'article', 'title' => 'TipTap', 'text' => 'Derselbe Text-Editor auf der Website, im Backend und in YForm.', 'link_label' => '', 'link' => '']]]],
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Mit oder ohne Kit</h2><p>Ohne Kit bearbeitet fluid die Module und Templates Ihres Projekts – so, wie sie sind. Mit einem Kit kommen fertige Elemente, ein Style-Editor und eine durchgestaltete Website dazu. Die Kits stecken in <a href="/plus">fluid plus</a>.</p><p>fluid braucht REDAXO 6, routes für die Adressen und TipTap für Texte. Mehr zur Einrichtung unter <a href="/fluid-projekt">fluid-Projekt</a>.</p>']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Mit oder ohne Kit</h2><p>Ohne Kit bearbeitet fluid die Module und Templates Ihres Projekts – so, wie sie sind. Mit einem Kit kommen fertige Elemente, ein Style-Editor und eine durchgestaltete Website dazu. Die Kits stecken in <a href="/plus">fluid plus</a>.</p><p>fluid braucht REDAXO 6, yrewrite für die Adressen und TipTap für Texte. Mehr zur Einrichtung unter <a href="/fluid-projekt">fluid-Projekt</a>.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => '', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/fluid
 php bin/console migrate']]]],
                 $cta,
@@ -1186,9 +1160,9 @@ final class EventMeta extends MetaSchema
                 ['type' => 'hero', 'tunes' => ['background' => 'fluid'], 'data' => ['variant' => 'type', 'eyebrow' => 'fluid plus', 'title' => 'Die ganze *Website.*', 'text' => 'fluid plus bringt alles, was eine komplette Website braucht: Kits mit Elementen, News, Formulare und Daten, Suche, Websites und Domains. Gebaut auf fluid – und auf eigenständigen AddOns, die jedes REDAXO-Projekt nutzen kann.', 'button_label' => 'Elemente ansehen', 'button_link' => '/elemente', 'button2_label' => 'GitHub', 'button2_link' => 'https://github.com/KLXM/fluid_plus', 'points' => 'composer require klxm/fluid_plus
 MIT-Lizenz
 Kit NativeCSS inklusive']],
-                ['type' => 'features', 'data' => ['variant' => 'cards', 'eyebrow' => '#startpaket', 'title' => 'Was dazukommt.', 'intro' => '', 'size' => 'm', 'items' => [['icon' => 'squares-four', 'title' => 'Kits und Elemente', 'text' => '31 Elemente im Kit NativeCSS, vom Einstieg bis zur Preisliste – mit Storytelling beim Scrollen.', 'link_label' => 'Mehr', 'link' => '/elemente'], ['icon' => 'layout', 'title' => 'Abschnitte und Spalten', 'text' => 'Hintergründe, Spalten, Raster und Kacheln – direkt auf der Seite.', 'link_label' => 'Mehr', 'link' => '/abschnitte-spalten'], ['icon' => 'newspaper', 'title' => 'News', 'text' => 'Beiträge mit Datum, Autor und Schlagworten, sortiert nach Datum, mit RSS.', 'link_label' => 'Mehr', 'link' => '/neuigkeiten'], ['icon' => 'list-checks', 'title' => 'Formulare und Daten', 'text' => 'Formulare in Schritten, Listen, Detailseiten und Datensätze auf der Website – mit YForm.', 'link_label' => 'Mehr', 'link' => '/daten'], ['icon' => 'magnifying-glass', 'title' => 'Suche', 'text' => 'Website-Suche mit Tippfehler-Toleranz, ohne externe Dienste.', 'link_label' => 'Mehr', 'link' => '/suche'], ['icon' => 'palette', 'title' => 'Stil je Bereich', 'text' => 'Eigene Farben, Schriften und Logo für eine Seite oder einen Bereich – wie hier bei „plus“.', 'link_label' => 'Mehr', 'link' => '/news/neu-eigener-stil-je-bereich-news-als-datensaetze-und-mehr'], ['icon' => 'projector-screen', 'title' => 'Diagramme', 'text' => 'Balken, Linie, Torte – von Hand oder live aus Daten.', 'link_label' => 'Mehr', 'link' => '/diagramme'], ['icon' => 'film-slate', 'title' => 'Video', 'text' => 'Video-Element, Hintergrundvideo und Videobearbeitung im Medienpool.', 'link_label' => 'Mehr', 'link' => '/video'], ['icon' => 'signpost', 'title' => 'Adressen und SEO', 'text' => 'Websites, Domains, Weiterleitungen, Sitemap und Seitenkopf mit routes.', 'link_label' => 'Mehr', 'link' => '/adressen'], ['icon' => 'article', 'title' => 'Glossar', 'text' => 'Begriffe pflegen und auf der Website automatisch erklären.', 'link_label' => '', 'link' => ''], ['icon' => 'sparkle', 'title' => 'MCP-Werkzeuge', 'text' => 'KI-Assistenten lesen und pflegen Inhalte – mit denselben Rechten wie die Redaktion.', 'link_label' => '', 'link' => '']]]],
-                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => 'Eigenständig', 'title' => 'Gebaut auf AddOns für alle.', 'intro' => 'fluid plus bedient sich dieser AddOns – sie kennen fluid nicht und laufen in jedem REDAXO-6-Projekt.', 'size' => 'm', 'items' => [['icon' => 'signpost', 'title' => 'routes', 'text' => 'Adressen, Websites und Domains, Weiterleitungen, SEO und GEO.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/routes'], ['icon' => 'pencil-simple', 'title' => 'tiptap', 'text' => 'Der Text-Editor für Backend, YForm und Module.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/tiptap'], ['icon' => 'image', 'title' => 'image_editor', 'text' => 'Bilder zuschneiden, drehen und ausrichten.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/image_editor'], ['icon' => 'film-slate', 'title' => 'video_editor', 'text' => 'Videos kürzen, Vorschaubild und Untertitel.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/video_editor'], ['icon' => 'article', 'title' => 'glossary', 'text' => 'Glossar als YForm-Tabelle mit Erklärungen auf der Website.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/glossary'], ['icon' => 'list-bullets', 'title' => 'nav', 'text' => 'Die Navigation als Baum typisierter Einträge.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/nav']]]],
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>fluid oder fluid plus?</h2><p><strong>fluid</strong>, wenn Sie eigene Module und Templates haben und sie auf der Website pflegen wollen. <strong>fluid plus</strong>, wenn eine ganze Website aus einem Guss entstehen soll – mit Kits, Elementen und allem drumherum.</p><p>fluid plus bringt fluid, routes, TipTap und die Navigation mit. YForm ist optional – ohne YForm fehlen nur Formulare und Daten. Mit yrewrite lässt sich fluid derzeit nicht gemeinsam installieren, weil beide ein eigenes Adress-System haben.</p>']],
+                ['type' => 'features', 'data' => ['variant' => 'cards', 'eyebrow' => '#startpaket', 'title' => 'Was dazukommt.', 'intro' => '', 'size' => 'm', 'items' => [['icon' => 'squares-four', 'title' => 'Kits und Elemente', 'text' => '31 Elemente im Kit NativeCSS, vom Einstieg bis zur Preisliste – mit Storytelling beim Scrollen.', 'link_label' => 'Mehr', 'link' => '/elemente'], ['icon' => 'layout', 'title' => 'Abschnitte und Spalten', 'text' => 'Hintergründe, Spalten, Raster und Kacheln – direkt auf der Seite.', 'link_label' => 'Mehr', 'link' => '/abschnitte-spalten'], ['icon' => 'newspaper', 'title' => 'News', 'text' => 'Beiträge mit Datum, Autor und Schlagworten, sortiert nach Datum, mit RSS.', 'link_label' => 'Mehr', 'link' => '/neuigkeiten'], ['icon' => 'list-checks', 'title' => 'Formulare und Daten', 'text' => 'Formulare in Schritten, Listen, Detailseiten und Datensätze auf der Website – mit YForm.', 'link_label' => 'Mehr', 'link' => '/daten'], ['icon' => 'magnifying-glass', 'title' => 'Suche', 'text' => 'Website-Suche mit Tippfehler-Toleranz, ohne externe Dienste.', 'link_label' => 'Mehr', 'link' => '/suche'], ['icon' => 'palette', 'title' => 'Stil je Bereich', 'text' => 'Eigene Farben, Schriften und Logo für eine Seite oder einen Bereich – wie hier bei „plus“.', 'link_label' => 'Mehr', 'link' => '/news/neu-eigener-stil-je-bereich-news-als-datensaetze-und-mehr'], ['icon' => 'projector-screen', 'title' => 'Diagramme', 'text' => 'Balken, Linie, Torte – von Hand oder live aus Daten.', 'link_label' => 'Mehr', 'link' => '/diagramme'], ['icon' => 'film-slate', 'title' => 'Video', 'text' => 'Video-Element, Hintergrundvideo und Videobearbeitung im Medienpool.', 'link_label' => 'Mehr', 'link' => '/video'], ['icon' => 'signpost', 'title' => 'Adressen und SEO', 'text' => 'Domains, Sitemap und SEO-Felder mit yrewrite.', 'link_label' => 'Mehr', 'link' => '/adressen'], ['icon' => 'article', 'title' => 'Glossar', 'text' => 'Begriffe pflegen und auf der Website automatisch erklären.', 'link_label' => '', 'link' => ''], ['icon' => 'sparkle', 'title' => 'MCP-Werkzeuge', 'text' => 'KI-Assistenten lesen und pflegen Inhalte – mit denselben Rechten wie die Redaktion.', 'link_label' => '', 'link' => '']]]],
+                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => 'Eigenständig', 'title' => 'Gebaut auf AddOns für alle.', 'intro' => 'fluid plus bedient sich dieser AddOns – sie kennen fluid nicht und laufen in jedem REDAXO-6-Projekt.', 'size' => 'm', 'items' => [['icon' => 'signpost', 'title' => 'routes', 'text' => 'Ergänzt yrewrite um GEO, Kurzlinks und mehr.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/routes'], ['icon' => 'pencil-simple', 'title' => 'tiptap', 'text' => 'Der Text-Editor für Backend, YForm und Module.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/tiptap'], ['icon' => 'image', 'title' => 'image_editor', 'text' => 'Bilder zuschneiden, drehen und ausrichten.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/image_editor'], ['icon' => 'film-slate', 'title' => 'video_editor', 'text' => 'Videos kürzen, Vorschaubild und Untertitel.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/video_editor'], ['icon' => 'article', 'title' => 'glossary', 'text' => 'Glossar als YForm-Tabelle mit Erklärungen auf der Website.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/glossary'], ['icon' => 'list-bullets', 'title' => 'nav', 'text' => 'Die Navigation als Baum typisierter Einträge.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/nav']]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>fluid oder fluid plus?</h2><p><strong>fluid</strong>, wenn Sie eigene Module und Templates haben und sie auf der Website pflegen wollen. <strong>fluid plus</strong>, wenn eine ganze Website aus einem Guss entstehen soll – mit Kits, Elementen und allem drumherum.</p><p>fluid plus bringt fluid, TipTap und die Navigation mit und nutzt yrewrite für die Adressen. YForm ist optional – ohne YForm fehlen nur Formulare und Daten.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => '', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/fluid_plus
 php bin/console migrate']]]],
                 $cta,
@@ -1504,38 +1478,29 @@ php bin/console migrate']]]],
             'slug' => 'adressen', 'title' => 'Adressen', 'menu' => true, 'parent' => 'plus',
             'blocks' => [
                 ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid',
-                    'title' => 'Schöne Adressen – für Seiten und Daten', 'text' => 'Der Rewriter von fluid: feste Adressen, Endung nach Wahl, Kurzlinks, Weiterleitungen, Sitemap und Seitenkopf – auch für Einträge anderer AddOns.']],
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'So arbeitet der Rewriter', 'intro' => '', 'meta' => '',
+                    'title' => 'Schöne Adressen – für Seiten und Daten', 'text' => 'Seiten bekommen ihre Adressen von yrewrite. Für Datensätze legst du fest, welche Adresse gilt – als Klasse oder im Backend.']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Wer macht was', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><h3>Feste Adressen</h3><p>Jede Seite bekommt je Sprache einen Slug aus ihrem Namen – beim Anlegen, nicht bei jedem Umbenennen. Die Adresse ist der Weg durch die Elternseiten, etwa <code>/leistungen/beratung</code>. Ändern lässt sie sich in den Seiteneinstellungen; die alte leitet danach von selbst weiter.</p><h3>Eine Adresse je Seite</h3><p>Andere Schreibweisen – Großbuchstaben, Schrägstrich am Ende, eine andere Endung, <code>/EN/</code> statt <code>/en/</code>, alte Links mit <code>?article_id=</code> – leiten per 301 auf die eine richtige Adresse. Suchmaschinen sehen nie zwei Fassungen derselben Seite.</p><h3>Endung nach Wahl</h3><p>Ohne Endung, mit Schrägstrich, mit <code>.html</code>, gemischt (Menüpunkte mit <code>/</code>, Seiten mit <code>.html</code>) oder eine eigene – auf der Website unter „Website → Adressen“, mit Beispielen echter Seiten. Bisherige Schreibweisen leiten danach per 301 um.</p><h3>Adressen gestalten</h3><p>In den Seiteneinstellungen: „Eigene Adresse“ ganz ohne übergeordnete Seiten, auch mit Schrägstrich wie <code>angebot/sommer</code>. Für Menüpunkte „In den Adressen der Unterseiten ausblenden“ – aus <code>/leistungen/beratung</code> wird <code>/beratung</code>, in allen Sprachen. Umlaute und Akzente werden umschrieben: <code>Café Müller</code> wird <code>cafe-mueller</code>.</p><h3>Kurzlinks</h3><p>Für Plakate, Flyer und soziale Medien: eine Wunschadresse wie <code>/sommerfest</code> oder ein kurzer Code ohne verwechselbare Zeichen. Kurzlinks zählen Klicks, können ablaufen und führen auch zu anderen Websites. Angelegt werden sie auf der Website – ohne Backend.</p><h3>Sprachen und Domains</h3><p>Weitere Sprachen haben ein Präfix (<code>/en/…</code>). Weitere Domains leiten auf die Hauptadresse, Landing-Domains zeigen eine einzelne Seite unter eigener Adresse.</p><h3>Alles aus einer Hand</h3><p>Aus denselben Adressen entstehen <code>sitemap.xml</code> mit Sprachfassungen und Bildern, <code>robots.txt</code>, Canonical, hreflang, Open Graph und schema.org – für Seiten und für Einträge.</p><h3>Mehr als Seiten</h3><p>News, Termine oder Produkte bekommen eine eigene Adresse unter ihrer Seite – aus einer Tabelle nur mit Attributen, oder aus einer eigenen Quelle. Der Rewriter speichert die Adressen, hält sie eindeutig und leitet nach einer Änderung weiter.</p><h3>Im Code oder auf der Website</h3><p>Wie REDAXO 6 selbst: Einstellungen in <code>Project::configure()</code>, Quellen und Endpunkte als Attribute, Erweiterungen über Extension Points – etwa für Kurzlinks und Weiterleitungen. Was die Redaktion braucht, stellt sie auf der Website ein; legt das Projekt etwas im Code fest, gilt der Code. Ein Backend braucht es dafür nicht.</p>']],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Adressformat und Seitenkopf einstellen', 'intro' => 'Ohne Angabe gilt die Wahl unter „Website → Adressen“ (Vorgabe: ohne Endung). Ein Wechsel braucht keinen Neuaufbau: Gespeichert wird immer ohne Endung.', 'note' => 'Startseiten (/ und /en/) haben nie eine Endung.',
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><h3>Seiten: yrewrite</h3><p>Adressen, Domains, Sprachpräfix, Weiterleitungen, <code>sitemap.xml</code> und <code>robots.txt</code> kommen von <a href="https://github.com/yakamara/yrewrite">yrewrite</a>. Das Präfix der bevorzugten Sprache lässt sich in der Domain ausblenden – dann heißt es <code>/leistungen/</code> statt <code>/de/leistungen/</code>. Ändert sich eine Adresse, leitet yrewrite die alte auf Wunsch weiter (Einstellung der Domain).</p><h3>SEO auf der Website</h3><p>Titel, Beschreibung, Bild, „nicht indexieren“, kanonische und eigene Adresse stehen in den Seiteneinstellungen auf der Website. fluid schreibt in die Felder von yrewrite, es gelten dessen Rechte. yrewrite speichert diese Angaben je Seite, sie gelten für alle Sprachen.</p><h3>Datensätze</h3><p>fluid schreibt selbst keine Adressen um. Ein Datensatz steht unter der Adresse seiner Seite mit <code>?eintrag=5</code>. Kennt ein Rewriter schönere Adressen, sagst du es fluid – Menü, Links, Seitenkopf, Sitemap und Editor nutzen sie dann überall.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Adressen der Datensätze festlegen', 'intro' => 'Je Tabelle, auf Wunsch je Seite: Schlüssel eines URL-Profils oder ein Muster mit Trigger.', 'note' => 'Platzhalter: {page}, {id}, {slug} und {field:name}. Auflösen muss die Adresse ein Rewriter; ein URL-AddOn für REDAXO 6 gibt es noch nicht.',
                     'items' => [
-                        $c('rconfig', 'src/Project.php', 'php'),
+                        $c('rprofile', 'src/Project.php', 'php'),
                     ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Einträge einer Tabelle als Adressen', 'intro' => 'Nur Attribute: Tabelle, Seite und Spalten. Die Klasse bleibt leer – REDAXO findet sie selbst.', 'note' => 'Titel, Beschreibung, Bild und Adresse eines Eintrags lassen sich auf der Website in den Seiteneinstellungen der Detailseite bearbeiten.',
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Als eigene Klasse', 'intro' => 'Für alles andere: url() liefert die Adresse, current() den Datensatz der Anfrage.', 'note' => '',
                     'items' => [
-                        $c('rnews', 'src/Routing/NewsRoutes.php', 'php'),
+                        $c('rclass', 'src/EventUrl.php', 'php'),
                     ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Adresse erzeugen und neu berechnen', 'intro' => 'Gleiche Titel werden durchnummeriert, Einträge weichen Seiten aus (-2, -3 …).', 'note' => '',
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eigene Schemata fürs Backend', 'intro' => 'Ein Schema ist eine Klasse mit Feldern des Cores. Es steht danach unter fluid → Adressen zur Wahl.', 'note' => 'Einträge aus dem Code gehen vor, das Backend zeigt sie nur an.',
                     'items' => [
-                        $c('rshow', 'PHP', 'php'),
-                        $c('rrebuild', 'Terminal', 'bash'),
+                        $c('rschema', 'src/ProductSchema.php', 'php'),
                     ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eine eigene Quelle', 'intro' => 'Für alles, was keine einfache Tabelle ist: entries() liefert die Einträge, meta() die Angaben für den Seitenkopf.', 'note' => 'Ein Slug darf „/“ enthalten – jeder Teil wird wie ein Seitenname bereinigt.',
-                    'items' => [
-                        $c('rcode', 'src/Routing/EventRoutes.php', 'php'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Kurzlinks und Weiterleitungen erweitern', 'intro' => 'Extension Points wie im Core: eine Klasse je Ereignis, angemeldet mit #[AsExtension].', 'note' => 'Weitere: ShortlinkAdded, ShortlinkDeleted, PageAddressChanged, UrlFormatChanged, RoutesRebuilt.',
-                    'items' => [
-                        $c('rshort', 'src/Campaigns.php', 'php'),
-                    ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eigene Adressen und Tags im Seitenkopf', 'intro' => 'Endpunkte antworten vor den Seiten. Tags mit demselben Schlüssel ersetzen die Angaben des Rewriters.', 'note' => 'Von X/Twitter kommt nur twitter:card – Titel, Text und Bild liest X aus Open Graph.',
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Dienste und Tags im Seitenkopf', 'intro' => 'Dienste antworten vor den Seiten. Tags mit demselben Schlüssel ersetzen die vorhandenen.', 'note' => 'Auch der Extension Point YREWRITE_SEO_TAGS von yrewrite wirkt auf den Seitenkopf von fluid.',
                     'items' => [
                         $c('rendpoint', 'src/Calendar.php', 'php'),
                     ]]],
-                ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Ein eigenes AddOn: routes', 'intro' => '', 'meta' => '',
+                ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Mehr für yrewrite: routes', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p>Adressen, Websites und Domains, SEO und GEO kommen aus dem eigenständigen AddOn <a href="https://github.com/KLXM/routes">routes</a>. Es kennt nichts von fluid und funktioniert mit jedem REDAXO-6-Projekt – mehrere Websites mit eigenen Domains, Datensätze mit Bedingungen und Veröffentlichungszeitraum, Weiterleitungen, llms.txt, Markdown-Fassungen und Hinweise für Redakteure. Alles lässt sich als Klasse festlegen; fluid ist eine Oberfläche dafür.</p>']],
+                    'text' => '<p>Was yrewrite nicht mitbringt, ergänzt das AddOn <a href="https://github.com/KLXM/routes">routes</a>: GEO (llms.txt, Markdown-Fassungen, Regeln für KI-Crawler), Kurzlinks, Weiterleitungen mit Platzhaltern, 404-Protokoll, IndexNow und Hinweise für Redakteure. Es kennt nichts von fluid und läuft in jedem REDAXO-6-Projekt mit yrewrite.</p>']],
                 $cta,
             ],
         ],
@@ -1752,7 +1717,7 @@ vollständig: Module, Templates, Schema'],
                         ['icon' => 'list-checks', 'title' => 'Formulare', 'text' => 'YForm 6 – auf der Website mit dem Block „Formular“ von fluid und Postfach.', 'link_label' => 'Ansehen', 'link' => '/anmeldung'],
                         ['icon' => 'newspaper', 'title' => 'News, Termine, Referenzen', 'text' => 'Eine YForm-Tabelle und der Block „Datenliste“ mit Detailseiten und eigener Adresse.', 'link_label' => 'Ansehen', 'link' => '/daten'],
                         ['icon' => 'article', 'title' => 'Blog', 'text' => 'Der Blog von fluid: Seiten einer Kategorie mit Datum, Autor, Schlagworten und RSS.', 'link_label' => 'Ansehen', 'link' => '/neuigkeiten'],
-                        ['icon' => 'signpost', 'title' => 'Adressen und SEO', 'text' => 'Stand 10.11.2026: mit fluid dessen Rewriter (auch für Datensätze), ohne fluid yrewrite 3.x – nicht beide zusammen. Ein URL-AddOn für REDAXO 6 gibt es nicht.', 'link_label' => 'Ansehen', 'link' => '/adressen'],
+                        ['icon' => 'signpost', 'title' => 'Adressen und SEO', 'text' => 'Stand 30.11.2026: yrewrite 3.x, auch mit fluid. Ein URL-AddOn für REDAXO 6 gibt es noch nicht; für Datensätze lassen sich die Adressen in fluid schon festlegen.', 'link_label' => 'Ansehen', 'link' => '/adressen'],
                         ['icon' => 'magnifying-glass', 'title' => 'Suche', 'text' => 'Die Suche von fluid mit Index über alle Sprachen – ohne eigene Datenbank.', 'link_label' => 'Ansehen', 'link' => '/suche'],
                         ['icon' => 'map-pin', 'title' => 'Karten', 'text' => 'Der Block „Karte“ mit eigenem Proxy: Besucher verbinden sich nie mit Dritten.', 'link_label' => '', 'link' => ''],
                         ['icon' => 'puzzle-piece', 'title' => 'MBlock, MForm', 'text' => 'Ersetzt durch den Core: Modulfelder als Attribute statt MForm, das Feld Collection für Wiederholgruppen statt MBlock. Mit fluid zusätzlich auf der Website bearbeitbar – als Block oder gewöhnliches Modul.', 'link_label' => 'Ansehen', 'link' => '/module-templates'],
@@ -1999,7 +1964,7 @@ vollständig: Module, Templates, Schema'],
                     'title' => 'Navigation als Baum', 'text' => 'Menüs, Seitennavigation, Brotkrumen und strukturierte Daten – mit nav, dem Nachfolger von navigation_array.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Das AddOn <a href="https://github.com/KLXM/nav">nav</a> ist der Nachfolger von navigation_array für REDAXO 6: <code>Nav</code> liefert die Struktur als typisierte Einträge (<code>NavItem</code>: label, url, active, current, children …) und Werkzeuge, sie aufzulösen – <code>walk()</code>, <code>flatten()</code>, <code>branch()</code>, <code>siblings()</code>, Brotkrumen. Die Ausgabe ist dein Code. Offline-Kategorien, solche ohne Recht und – mit routes – die anderen Websites fehlen; Datensätze mit Detailseite können als Einträge unter ihrer Übersicht stehen. fluid baut sein Menü selbst damit.</p>']],
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Das AddOn <a href="https://github.com/KLXM/nav">nav</a> ist der Nachfolger von navigation_array für REDAXO 6: <code>Nav</code> liefert die Struktur als typisierte Einträge (<code>NavItem</code>: label, url, active, current, children …) und Werkzeuge, sie aufzulösen – <code>walk()</code>, <code>flatten()</code>, <code>branch()</code>, <code>siblings()</code>, Brotkrumen. Die Ausgabe ist dein Code. Offline-Kategorien, solche ohne Recht und – mit yrewrite – die anderen Domains fehlen; Datensätze mit Detailseite können als Einträge unter ihrer Übersicht stehen. fluid baut sein Menü selbst damit.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'nav installieren', 'intro' => '', 'note' => '',
                     'items' => [
                         $c('navInstall', 'Terminal', 'bash'),
@@ -2038,7 +2003,7 @@ vollständig: Module, Templates, Schema'],
             'post' => ['date' => '2026-11-29', 'author' => 'KLXM Crossmedia', 'image' => 'fluid-ohne-plus.jpg', 'tags' => 'fluid, Anleitung, Module', 'excerpt' => 'Template, Modul, Element, Spalten: wie du mit fluid allein und eigenem Design eine kleine Website baust und sie direkt auf der Seite pflegst.'],
             'blocks' => [
                 ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">fluid läuft auch ohne fluid plus. Dann bearbeitest du die Module und Templates deines eigenen Projekts direkt auf der Website – ohne Kit, ohne fertige Elemente, in deinem eigenen Design. Diese Anleitung baut Schritt für Schritt eine kleine Website: die „Gärtnerei Musterstadt“ mit Startseite, Angebot und Kontakt.</p><p>Jeden Schritt haben wir in einer frischen Installation nur mit fluid nachgebaut; die Screenshots stammen von dort. Die fertigen Dateien liegen im AddOn fluid unter <code>examples/ohne-kit/</code>.</p><h2>Die Schritte</h2><ol><li>REDAXO 6 und fluid installieren</li><li>Ein Template anlegen</li><li>Seiten anlegen</li><li>Ein einfaches Modul</li><li>Anreichern: vom Modul zum fluid-Element</li><li>Ein Element mit Link</li><li>Spalten</li><li>Den Seitenkopf fluid überlassen</li><li>Das eigene Design im Design-Editor</li></ol><p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Anleitung entspricht fluid 1.0.0-beta.45 vom November 2026 – Namen und Details können sich noch ändern.</p>']],
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>1. REDAXO 6 und fluid installieren</h2><p>Am schnellsten geht es mit dem Installationsskript von fluid: <code>--core</code> nimmt nur fluid, ohne fluid plus. In einem bestehenden REDAXO-6-Projekt genügt Composer. fluid bringt routes (Adressen), tiptap (Text-Editor), nav (Navigation) und meta_extras mit.</p>']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>1. REDAXO 6 und fluid installieren</h2><p>Am schnellsten geht es mit dem Installationsskript von fluid: <code>--core</code> nimmt nur fluid, ohne fluid plus. In einem bestehenden REDAXO-6-Projekt genügt Composer. fluid bringt yrewrite (Adressen), tiptap (Text-Editor), nav (Navigation) und meta_extras mit.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [['file' => 'Neues Projekt', 'lang' => 'bash', 'code' => 'curl -fsSLO https://raw.githubusercontent.com/KLXM/fluid/main/install-dev.sh
 bash install-dev.sh meine-seite --core'], ['file' => 'Bestehendes Projekt', 'lang' => 'bash', 'code' => 'composer require klxm/fluid:^1.0@beta
 php bin/console migrate']]]],
@@ -2123,7 +2088,7 @@ h1, h2, h3 { color: var(--ink); line-height: 1.2; }
 .aufruf { background: var(--accent); color: #fff; padding: 2rem; border-radius: var(--radius, 14px); margin-block: 2rem; text-align: center; }
 .aufruf h2 { color: #fff; margin-top: 0; }
 .aufruf a { display: inline-block; padding: .6rem 1.4rem; border-radius: 999px; background: #fff; color: var(--accent); font-weight: 650; text-decoration: none; }']]]],
-                ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => '3. Seiten anlegen', 'text' => '<p>Seiten legst du wie gewohnt in der Struktur an – oder auf der Website über <strong>⋯ → Seiten</strong>. Neue Kategorien sind offline; ein Klick auf „offline“ schaltet sie online. Dann stehen sie im Menü, die Adressen wie <code>/angebot</code> kommen von routes.</p>', 'image' => 'ohne-plus-struktur.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => '3. Seiten anlegen', 'text' => '<p>Seiten legst du wie gewohnt in der Struktur an – oder auf der Website über <strong>⋯ → Seiten</strong>. Neue Kategorien sind offline; ein Klick auf „offline“ schaltet sie online. Dann stehen sie im Menü, die Adressen wie <code>/angebot</code> kommen von yrewrite.</p>', 'image' => 'ohne-plus-struktur.jpg', 'ratio' => '3:2', 'split' => 'even']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>4. Ein einfaches Modul</h2><p>Module sind in REDAXO 6 Klassen: Felder als Eigenschaften mit den Feld-Attributen des Cores, die Ausgabe in <code>output()</code>. fluid kennt dieses Modul nicht – und kann es trotzdem auf der Website pflegen.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [['file' => 'src/Module/TextModule.php', 'lang' => 'php', 'code' => '<?php
 
@@ -2378,8 +2343,8 @@ use Redaxo\\Core\\ExtensionPoint\\ExtensionPoint;
             'post' => ['date' => '2026-11-28', 'author' => 'KLXM Crossmedia', 'image' => 'fluid-pakete.jpg', 'tags' => 'fluid, fluid plus, AddOns', 'excerpt' => 'fluid konnte fast alles – zu viel für ein AddOn. Jetzt ist es ein schlanker Kern, fluid plus bringt den Rest, und vieles steckt in eigenen AddOns, die jedes REDAXO-6-Projekt nutzen kann.'],
             'blocks' => [
                 ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Nach sieben Wochen konnte fluid fast alles: Bearbeiten auf der Website, Adressen und Domains, SEO, Blog, Suche, Glossar, Karten, Diagramme, Formulare. Genau das war das Problem.</p><h2>Zu viel in einem Paket</h2><p>Ein AddOn, das alles selbst macht, verträgt sich schlecht mit anderen. Wer yrewrite nutzt, hätte zwei Lösungen für Adressen gehabt. Wer nur einen guten Text-Editor oder eine Bildbearbeitung sucht, hätte gleich das ganze Bearbeiten auf der Website installieren müssen. Und vieles, was allen nützt, war in fluid eingesperrt.</p><h2>Der Schnitt</h2><p>Also haben wir angehalten und aufgeräumt. Für jedes Teil stand dieselbe Frage: Gehört es zum Bearbeiten auf der Website – oder kann es auch allein bestehen?</p><ul><li><strong>fluid</strong> ist der Kern: Bearbeiten auf der Website und das Kit-System. Ohne eigenen Rewriter, ohne YForm. Ohne Kit pflegt man einfach die Module und Templates des Projekts.</li><li><strong>fluid plus</strong> bringt alles für komplette Websites: Kits mit Elementen, News, Formulare und Daten mit YForm, Suche, Diagramme, interaktive Bilder, Websites und Domains, MCP-Werkzeuge.</li><li><strong>Eigene AddOns</strong> für alles, was allen nützt. Sie kennen fluid nicht und laufen in jedem REDAXO-6-Projekt. fluid plus bedient sich ihrer – nicht umgekehrt.</li></ul>']],
-                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => 'Eigenständig', 'title' => 'Kompatibel mit fluid – aber nicht darauf angewiesen', 'intro' => '', 'size' => 'm', 'items' => [['icon' => 'signpost', 'title' => 'routes', 'text' => 'Adressen, Websites und Domains, Weiterleitungen, SEO und GEO.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/routes'], ['icon' => 'pencil-simple', 'title' => 'tiptap', 'text' => 'Der Text-Editor für Backend, YForm und Module – mit Profilen als PHP-Klassen.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/tiptap'], ['icon' => 'image', 'title' => 'image_editor', 'text' => 'Bilder im Medienpool zuschneiden, drehen und ausrichten, ohne das Original zu verlieren.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/image_editor'], ['icon' => 'film-slate', 'title' => 'video_editor', 'text' => 'Videos kürzen und Vorschaubilder setzen, direkt im Medienpool.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/video_editor'], ['icon' => 'article', 'title' => 'glossary', 'text' => 'Begriffe pflegen und auf der Website automatisch erklären.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/glossary'], ['icon' => 'list-bullets', 'title' => 'nav', 'text' => 'Die Navigation als Baum typisierter Einträge, dazu Brotkrumen.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/nav']]]],
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Der Core zuerst</h2><p>Beim Aufräumen haben wir gelernt: Vieles muss gar nicht in ein AddOn. REDAXO 6 bringt es schon mit.</p><ul><li>Zusatzfelder für Seiten und Kategorien sind <strong>Meta-Schemas</strong> des Cores. fluid zeigt sie auf der Website in den Seiteneinstellungen – auch die von anderen AddOns oder aus dem Projekt.</li><li>Lange Formulare gliedern Elemente mit <code>#[Fieldset]</code> des Cores, als Abschnitte und Reiter in der Seitenleiste.</li><li>Die Reihenfolge der News kommt über <code>ArticleListOrder</code> des Cores – im Backend und auf der Website gleich.</li></ul><h2>Erweitern statt einbauen</h2><p>Was fluid nicht selbst kann, docken andere an: eigene Dialoge wie die Bild- und Videobearbeitung, Aktionen für die Programmierschnittstelle, Selbsttests und Bereiche in den Seiteneinstellungen. fluid plus nutzt genau diese Schnittstellen – jedes andere AddOn kann es auch.</p><h2>Und yrewrite?</h2><p>fluid und routes setzen derzeit auf ein eigenes Adress-System. Zusammen mit yrewrite kämen sich beide in die Quere, deshalb lassen sie sich nicht gemeinsam installieren. Das ist keine Wertung: routes ist entstanden, als es yrewrite für REDAXO 6 noch nicht gab.</p>']],
+                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => 'Eigenständig', 'title' => 'Kompatibel mit fluid – aber nicht darauf angewiesen', 'intro' => '', 'size' => 'm', 'items' => [['icon' => 'signpost', 'title' => 'routes', 'text' => 'Ergänzt yrewrite um GEO, Kurzlinks und mehr.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/routes'], ['icon' => 'pencil-simple', 'title' => 'tiptap', 'text' => 'Der Text-Editor für Backend, YForm und Module – mit Profilen als PHP-Klassen.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/tiptap'], ['icon' => 'image', 'title' => 'image_editor', 'text' => 'Bilder im Medienpool zuschneiden, drehen und ausrichten, ohne das Original zu verlieren.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/image_editor'], ['icon' => 'film-slate', 'title' => 'video_editor', 'text' => 'Videos kürzen und Vorschaubilder setzen, direkt im Medienpool.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/video_editor'], ['icon' => 'article', 'title' => 'glossary', 'text' => 'Begriffe pflegen und auf der Website automatisch erklären.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/glossary'], ['icon' => 'list-bullets', 'title' => 'nav', 'text' => 'Die Navigation als Baum typisierter Einträge, dazu Brotkrumen.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/nav']]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Der Core zuerst</h2><p>Beim Aufräumen haben wir gelernt: Vieles muss gar nicht in ein AddOn. REDAXO 6 bringt es schon mit.</p><ul><li>Zusatzfelder für Seiten und Kategorien sind <strong>Meta-Schemas</strong> des Cores. fluid zeigt sie auf der Website in den Seiteneinstellungen – auch die von anderen AddOns oder aus dem Projekt.</li><li>Lange Formulare gliedern Elemente mit <code>#[Fieldset]</code> des Cores, als Abschnitte und Reiter in der Seitenleiste.</li><li>Die Reihenfolge der News kommt über <code>ArticleListOrder</code> des Cores – im Backend und auf der Website gleich.</li></ul><h2>Erweitern statt einbauen</h2><p>Was fluid nicht selbst kann, docken andere an: eigene Dialoge wie die Bild- und Videobearbeitung, Aktionen für die Programmierschnittstelle, Selbsttests und Bereiche in den Seiteneinstellungen. fluid plus nutzt genau diese Schnittstellen – jedes andere AddOn kann es auch.</p><h2>Und yrewrite?</h2><p>Adressen, Domains und SEO-Felder kommen von yrewrite. Das eigene Adress-System von fluid entstand, als es yrewrite für REDAXO 6 noch nicht gab; inzwischen ist es abgelöst. routes ergänzt yrewrite um das, was dort fehlt.</p>']],
                 $cta,
             ],
         ],

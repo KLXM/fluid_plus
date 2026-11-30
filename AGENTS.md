@@ -3,7 +3,7 @@
 **fluid plus** (`klxm/fluid_plus`, Namensraum `Klxm\FluidPlus`) ist das vollständige fluid für REDAXO 6: Kit „NativeCSS“
 mit allen Elementen, News (als Seiten und als Datensätze), Formulare und Datenlisten mit YForm, Suche (Loupe),
 Glossar-Anbindung, Diagramme und MCP-Server. Verlangt `redaxo/core` 6, `klxm/fluid` (Kern: Bearbeiten auf der Website,
-Kit-System, Felder), `klxm/routes` (Adressen, Endpunkte), `klxm/tiptap`, `klxm/nav`, `klxm/meta_extras`,
+Kit-System, Felder), `yakamara/yrewrite` (Adressen, SEO-Felder), `klxm/tiptap`, `klxm/nav`, `klxm/meta_extras`,
 `klxm/glossary`, `loupe/loupe`. YForm, image_editor und video_editor sind optional (`suggest`). fluid plus dockt über die
 Erweiterungs-API an fluid an – fluid kennt fluid plus nicht. Doku: `README.md`/`README.de.md`, `CHANGELOG.md`,
 `docs/nativecss-elemente.md`; die Referenz für Blöcke, Kits, News und MCP steht in `docs/entwickler.md` von fluid.
@@ -33,7 +33,7 @@ von fluid. Viele Texte der Elemente (`fluid_block_…`, `fluid_kit_…`, `fluid_
 ## Regeln
 
 - **Anmeldung über Attribut-Klassen** wie im Core: Elemente mit `#[AsModule]` + `#[AsFluidBlock]`, Endpunkte mit
-  `#[AsRoutesEndpoint]`, Tabellen mit `#[AsTable]`. Neue eigene Attribute tragen den AddOn-Namen.
+  `#[AsFluidEndpoint]`, Tabellen mit `#[AsTable]`. Neue eigene Attribute tragen den AddOn-Namen.
 - **Texte nur über lang-Dateien**, beide pflegen. Oberfläche für die Redaktion in der Sprache ihres Profils,
   Website-Texte in der Sprache der Seite (`lt('Deutscher Text')` + `kits/native/lang/site/en.php`), **Konsole,
   Selbsttests, MCP-Texte englisch**. Code-Kommentare und Commit-Texte englisch; `CHANGELOG.md` und Doku deutsch.
