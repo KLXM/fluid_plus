@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.34 – 2026-11-30
+
+- Der Editor bietet nur Elemente an, die das gewählte Kit ausgibt: mit View des Kits oder mit eigenem `output()` in der Klasse. Verlangt fluid ≥ 1.0.0-beta.52.
+
 ## 1.0.0-beta.33 – 2026-11-30
 
 - Bilder in „Scrollytelling“ und gestapelten Karten laden anderthalb Bildschirmhöhen vorher, statt erst beim Erscheinen.

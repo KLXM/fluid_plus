@@ -6,6 +6,9 @@ use Klxm\Fluid\BlockModule;
 use Klxm\Fluid\Kit;
 use Override;
 use Redaxo\Core\Translation\Translatable;
+use ReflectionMethod;
+
+use function is_file;
 
 /**
  * Base of fluid's block modules – fields as attributes on the class, output from the selected kit (views/{type}.php).
@@ -32,6 +35,17 @@ abstract class FluidBlock extends BlockModule
     public static function sizes(): array
     {
         return ['s' => new Translatable('fluid_size_s'), 'm' => new Translatable('fluid_size_m'), 'l' => new Translatable('fluid_size_l')];
+    }
+
+    /**
+     * Elements without their own output() need a view of the selected kit – a kit of its own (without parent) may bring
+     * just a few. Elements with output() in the class (like any module) are always available.
+     */
+    #[Override]
+    public static function available(): bool
+    {
+        return parent::available()
+            && (BlockModule::class !== new ReflectionMethod(static::class, 'output')->getDeclaringClass()->name || is_file(static::kit()->view(static::type())));
     }
 
     #[Override]
