@@ -1387,4 +1387,14 @@ The core’s versions and working version',
     'Kurzlinks in den Seiteneinstellungen' => 'Shortlinks in the page settings',
     '<p>Wunschadresse eintragen, auf Wunsch mit Ablaufdatum – fertig. Der Link liegt gleich in der Zwischenablage.</p>' => '<p>Enter the address you want, with an expiry date if you like – done. The link is in the clipboard right away.</p>',
     'fluid, yrewrite, Neu' => 'fluid, yrewrite, New',
+    'Gleiche Elemente, anderer Look.' => 'Same elements, different look.',
+    'Beispiel-Kit' => 'Example kit',
+    '<p>Sie mögen Bulma? Wir auch. Darum haben wir fluid plus an einem Abend ein zweites Gewand geschneidert: dieselben Elemente, derselbe Editor, aber das Markup und die Optik kommen komplett von Bulma.</p><p>Das Beispiel ist bewusst klein und soll Lust auf mehr machen: auf ein Kit mit Tailwind, Bootstrap oder Ihrem eigenen CSS. Und es läuft in derselben REDAXO-Installation wie diese Seite, nur auf einer eigenen Domain.</p>' => '<p>You like Bulma? So do we. That is why we tailored a second outfit for fluid plus in one evening: the same elements, the same editor, but markup and looks come entirely from Bulma.</p><p>The example is deliberately small and meant to whet your appetite: for a kit with Tailwind, Bootstrap or your own CSS. And it runs in the same REDAXO installation as this page, just on a domain of its own.</p>',
+    'Elf Elemente, dazu ein eigenes
+Bulma unverändert, hell und dunkel
+Ein Kit je Domain in einem REDAXO' => 'Eleven elements, plus one of its own
+Bulma unchanged, light and dark
+One kit per domain in one REDAXO',
+    'Bulma-Kit ansehen' => 'See the Bulma kit',
+    'Code auf GitHub' => 'Code on GitHub',
 ];
