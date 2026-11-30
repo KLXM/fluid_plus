@@ -17,7 +17,7 @@ composer require klxm/fluid_plus
 php bin/console migrate
 ```
 
-This also installs fluid, routes, tiptap, navigation_array and meta_extras.
+This also installs fluid, routes, tiptap, nav and meta_extras.
 
 ## Contents
 

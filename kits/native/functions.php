@@ -962,12 +962,12 @@ function fluid_nav_sheet(array $menu): string
         $h = '<ul class="mnav__list mnav__list--' . $depth . '" role="list">';
         foreach ($items as $m) {
             if (empty($m['children'])) {
-                $h .= '<li><a class="mnav__link" href="' . e($m['href']) . '"' . $cur($m) . '>' . e($m['label']) . '</a></li>';
+                $h .= '<li><a class="mnav__link" href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur($m) . '>' . e($m['label']) . '</a></li>';
                 continue;
             }
             $h .= '<li><details class="mnav__acc" name="mnav-' . $depth . '"' . (!empty($m['active']) ? ' open' : '') . '>'
                 . '<summary class="mnav__link"><span>' . e($m['label']) . '</span>' . $chev . '</summary>'
-                . '<div class="mnav__sub"><a class="mnav__link mnav__link--parent" href="' . e($m['href']) . '"' . $cur($m) . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . '</a>'
+                . '<div class="mnav__sub"><a class="mnav__link mnav__link--parent" href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur($m) . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . '</a>'
                 . $level($m['children'], $depth + 1) . '</div></details></li>';
         }
 
@@ -1002,4 +1002,10 @@ function fluid_aspect_class(string $file): string
     $h = (int) ($m?->height ?? 0);
 
     return 'ar-' . ($w && $h ? max(5, min(24, (int) round($w / $h * 10))) : 13);
+}
+
+/** Menu link „in neuem Fenster öffnen“ (klxm/nav, meta field of the category): target and rel, otherwise '' */
+function fluid_nav_target(array $m): string
+{
+    return '_blank' === ($m['target'] ?? '') ? ' target="_blank" rel="noopener"' : '';
 }

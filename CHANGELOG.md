@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.31 – 2026-11-30
+
+- **Navigation mit [nav](https://github.com/KLXM/nav) statt navigation_array:** Das Menü des Kits kommt aus nav. Start der Website, Ausschluss anderer Websites (klxm/routes) und Einträge von Datenlisten (fluid) liefert nav jetzt selbst – das Template rechnet nichts mehr nach.
+- **Menütitel und Link-Ziel:** Kopf-, Handy- und Fußmenü zeigen „Titel in der Navigation“ und öffnen Menüpunkte mit „Link in neuem Fenster öffnen“ in einem neuen Fenster (Metafelder von nav, Backend → Kategorie → Metadaten).
+- Demo: Seite „Navigation“ und Installationsbefehle auf nav umgestellt (deutsch und englisch).
+- Verlangt fluid ≥ 1.0.0-beta.49 und routes ≥ 1.0.0-beta.11.
+
 ## 1.0.0-beta.30 – 2026-11-30
 
 - Demo: Beiträge nennen das neue Kennzeichen für Module – ein gelbes „M“ statt „Modul“.

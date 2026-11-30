@@ -3,25 +3,19 @@
 namespace Klxm\FluidPlus\Kit\Native;
 
 use Klxm\Fluid\BlockModule;
-use Klxm\Fluid\Data\MenuEntries;
-use Klxm\Fluid\Data\YFormBridge;
 use Klxm\Fluid\Kit;
 use Klxm\Fluid\VideoLinks;
-use Klxm\NavigationArray\Navigation;
-use Klxm\NavigationArray\NavigationItem;
-use Klxm\Routes\Router;
-use Klxm\Routes\Sites;
+use Klxm\Nav\Nav;
+use Klxm\Nav\NavItem;
 use Override;
 use Redaxo\Core\Content\ArticleContent;
 use Redaxo\Core\Content\AsTemplate;
-use Redaxo\Core\Content\Category;
 use Redaxo\Core\Content\ContentSection;
 use Redaxo\Core\Content\Template;
-use Redaxo\Core\Language\Language;
 use Redaxo\Core\View\HasView;
 use Redaxo\Core\View\Renderer;
 
-use function in_array;
+use function array_map;
 
 /**
  * Page frame of fluid: header with menu from the structure, content (blocks), footer – styled by the selected kit.
@@ -55,33 +49,20 @@ final class FluidTemplate extends Template
     }
 
     /**
-     * Menu from the structure (online categories, two levels; navigation_array) in the format of the fluid navigation.
+     * Menu from the structure (klxm/nav, two levels) in the format of the fluid navigation. klxm/nav already starts at
+     * the current website and leaves out the others (klxm/routes), omits pages „nicht im Menü“ and adds the entries of
+     * data lists („Einträge im Menü zeigen“) below their overview page (fluid).
      *
-     * @return list<array{label: string, href: string, current: bool, active: bool, children: list<array<string, mixed>>}>
+     * @return list<array{label: string, href: string, target: string, current: bool, active: bool, children: list<array<string, mixed>>, id: int, entry: int}>
      */
     public static function menu(int $depth = 2): array
     {
-        // another website (klxm/routes): menu from its start point; a single page (landing page) has none
-        $start = 0;
-        $site = Router::site();
-        if (!$site->isMain()) {
-            if ($site->single || !Category::get($site->root)) {
-                return [];
-            }
-            $start = $site->root;
-        }
-        // navigation_array: depth counts the levels below the first
-        $map = static function (NavigationItem $i) use (&$map): array {
-            return ['label' => $i->name, 'href' => $i->url, 'current' => $i->current, 'active' => $i->active, 'children' => array_map($map, $i->children), 'id' => $i->id];
+        $map = static function (NavItem $i) use (&$map): array {
+            return ['label' => $i->label, 'href' => $i->url, 'target' => $i->target, 'current' => $i->current, 'active' => $i->active,
+                'children' => array_map($map, $i->children), 'id' => $i->isVirtual() ? 0 : $i->id, 'entry' => (int) ($i->data['entry'] ?? 0)];
         };
 
-        // Navigation omits menu items „nicht im Menü“ (meta field of navigation_array, page tree) including subpages
-        $menu = array_map($map, new Navigation(start: $start, depth: $depth - 1)->items());
-        // pages of other websites don't belong into this menu
-        $foreign = Sites::foreignRoots($site);
-        $menu = [] !== $foreign ? array_values(array_filter($menu, static fn (array $m): bool => !in_array($m['id'], $foreign, true))) : $menu;
-
-        // Entries in the menu (data list with detail view → „Einträge im Menü zeigen“): virtual sub-items of the overview
-        return YFormBridge::available() ? MenuEntries::extend($menu, Language::getCurrentId()) : $menu;
+        // depth counts the levels below the first
+        return array_map($map, new Nav(depth: $depth - 1)->items());
     }
 }

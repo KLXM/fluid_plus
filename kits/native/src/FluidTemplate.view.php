@@ -47,13 +47,13 @@ return static function (ArticleContent $content): void {
     $navItem = static function (array $m): string {
         $cur = $m['current'] ? ' aria-current="page"' : '';
         if (!$m['children']) {
-            return '<li class="hnav__item"><a class="hnav__link" href="' . e($m['href']) . '"' . $cur . ($m['active'] ? ' data-active' : '') . '>' . e($m['label']) . '</a></li>';
+            return '<li class="hnav__item"><a class="hnav__link" href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur . ($m['active'] ? ' data-active' : '') . '>' . e($m['label']) . '</a></li>';
         }
         $h = '<li class="hnav__item"><details class="hnav__sub"' . ($m['active'] ? ' data-active' : '') . '><summary class="hnav__link"><span>' . e($m['label']) . '</span>'
             . icon('caret-down', ['class' => 'hnav__chev']) . '</summary><ul class="hnav__panel" role="list">'
-            . '<li><a class="hnav__sublink hnav__sublink--parent" href="' . e($m['href']) . '"' . $cur . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . '</a></li>';
+            . '<li><a class="hnav__sublink hnav__sublink--parent" href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . '</a></li>';
         foreach ($m['children'] as $c) {
-            $h .= '<li><a class="hnav__sublink" href="' . e($c['href']) . '"' . ($c['current'] ? ' aria-current="page"' : '') . '>' . e($c['label']) . '</a></li>';
+            $h .= '<li><a class="hnav__sublink" href="' . e($c['href']) . '"' . fluid_nav_target($c) . ($c['current'] ? ' aria-current="page"' : '') . '>' . e($c['label']) . '</a></li>';
         }
 
         return $h . '</ul></details></li>';
@@ -100,7 +100,7 @@ return static function (ArticleContent $content): void {
     $pageList = static function () use ($menu): string {
         $h = '';
         foreach ($menu as $m) {
-            $h .= '<li><a href="' . e($m['href']) . '"' . ($m['current'] ? ' aria-current="page"' : '') . '>' . e($m['label']) . '</a></li>';
+            $h .= '<li><a href="' . e($m['href']) . '"' . fluid_nav_target($m) . ($m['current'] ? ' aria-current="page"' : '') . '>' . e($m['label']) . '</a></li>';
         }
 
         return $h;

@@ -82,12 +82,12 @@ return static function (ArticleContent $content): void {
     $navItem = static function (array $m): string {
         $cur = $m['current'] ? ' aria-current="page"' : '';
         if (!$m['children']) {
-            return '<li class="ncss-nav-item"><a href="' . e($m['href']) . '"' . $cur . ($m['active'] ? ' data-active' : '') . '>' . e($m['label']) . '</a></li>';
+            return '<li class="ncss-nav-item"><a href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur . ($m['active'] ? ' data-active' : '') . '>' . e($m['label']) . '</a></li>';
         }
         $h = '<li class="ncss-nav-item"><details class="ncss-nav-dropdown" name="ncss-nav"' . ($m['active'] ? ' data-active' : '') . '><summary>' . e($m['label']) . '</summary><ul class="ncss-nav-submenu">'
-            . '<li><a href="' . e($m['href']) . '"' . $cur . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . '</a></li>';
+            . '<li><a href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . '</a></li>';
         foreach ($m['children'] as $c) {
-            $h .= '<li><a href="' . e($c['href']) . '"' . ($c['current'] ? ' aria-current="page"' : '') . '>' . e($c['label']) . '</a></li>';
+            $h .= '<li><a href="' . e($c['href']) . '"' . fluid_nav_target($c) . ($c['current'] ? ' aria-current="page"' : '') . '>' . e($c['label']) . '</a></li>';
         }
 
         return $h . '</ul></details></li>';
@@ -206,7 +206,7 @@ $mTel = fluid_phone_href() ?>
   <div class="nv-footer__row">
     <?= $brand('nv-brand--footer') ?>
     <?php if ('' !== $tagline): ?><p class="nv-footer__tagline"><?= fluid_title($tagline) ?></p><?php endif ?>
-    <?php if ($menu): ?><nav aria-label="<?= e(lt('Seiten')) ?>"><ul class="ncss-cluster nv-footer__inline" role="list" data-fluid-nav="footer"><?php foreach ($menu as $m): ?><li><a href="<?= e($m['href']) ?>"<?= $m['current'] ? ' aria-current="page"' : '' ?>><?= e($m['label']) ?></a></li><?php endforeach ?></ul></nav><?php endif ?>
+    <?php if ($menu): ?><nav aria-label="<?= e(lt('Seiten')) ?>"><ul class="ncss-cluster nv-footer__inline" role="list" data-fluid-nav="footer"><?php foreach ($menu as $m): ?><li><a href="<?= e($m['href']) ?>"<?= fluid_nav_target($m) ?><?= $m['current'] ? ' aria-current="page"' : '' ?>><?= e($m['label']) ?></a></li><?php endforeach ?></ul></nav><?php endif ?>
     <?php if ($ftrCta): ?><?= $ftrBtn($ftrCta, 'nv-footer__btn') ?><?php endif ?>
   </div>
   <?php if ('' !== $ftrText): ?><p class="ncss-text-sm nv-footer__text"><?= nl2br(fluid_title($ftrText), false) ?></p><?php endif ?>
@@ -229,7 +229,7 @@ $mTel = fluid_phone_href() ?>
     <?php if ($menu): ?>
     <div class="ncss-stack">
       <h2 class="nv-footer__h" id="nv-footer-pages"><?= e(lt('Seiten')) ?></h2>
-      <nav class="ncss-nav ncss-nav--tree" aria-labelledby="nv-footer-pages"><ul class="ncss-nav-list" data-fluid-nav="footer"><?php foreach ($menu as $m): ?><li class="ncss-nav-item"><a href="<?= e($m['href']) ?>"<?= $m['current'] ? ' aria-current="page"' : '' ?>><?= e($m['label']) ?></a></li><?php endforeach ?></ul></nav>
+      <nav class="ncss-nav ncss-nav--tree" aria-labelledby="nv-footer-pages"><ul class="ncss-nav-list" data-fluid-nav="footer"><?php foreach ($menu as $m): ?><li class="ncss-nav-item"><a href="<?= e($m['href']) ?>"<?= fluid_nav_target($m) ?><?= $m['current'] ? ' aria-current="page"' : '' ?>><?= e($m['label']) ?></a></li><?php endforeach ?></ul></nav>
     </div>
     <?php endif ?>
     <?php if ($social): ?>

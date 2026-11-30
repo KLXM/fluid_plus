@@ -19,14 +19,14 @@
         "klxm/fluid": "^1.0@dev",
         "klxm/routes": "^1.0@dev",
         "klxm/tiptap": "^1.0@dev",
-        "klxm/navigation_array": "^1.0@dev",
+        "klxm/nav": "^1.0@dev",
         "klxm/meta_extras": "^1.0@dev",
         "klxm/glossary": "^1.0@dev",
         "loupe/loupe": "^1.1"
     },
     "conflict": {
-        "klxm/fluid": "<1.0.0-beta.46",
-        "klxm/routes": "<1.0.0-beta.8"
+        "klxm/fluid": "<1.0.0-beta.49",
+        "klxm/routes": "<1.0.0-beta.11"
     },
     "suggest": {
         "yakamara/yform": "Forms, data lists, inbox and records on the website",
