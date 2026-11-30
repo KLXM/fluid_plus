@@ -26,9 +26,10 @@
     },
     "conflict": {
         "klxm/fluid": "<1.0.0-beta.49",
-        "klxm/routes": "<1.1"
+        "klxm/routes": "<1.0.0-beta.13"
     },
     "suggest": {
+        "klxm/routes": "GEO, shortlinks, redirects and SEO advice on top of yrewrite, in the editor too",
         "yakamara/yform": "Forms, data lists, inbox and records on the website",
         "klxm/image_editor": "Edit images on the website",
         "klxm/video_editor": "Web versions, posters and subtitles for videos"
