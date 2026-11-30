@@ -379,7 +379,8 @@ function link_href(?string $link): string
         return ($art ? $art->getUrl() : '#') . ($m[2] ?? '');
     }
 
-    return $l;
+    // typed path of the website („/news“): address in the language of the page
+    return \Klxm\Fluid\Address::localize($l);
 }
 
 function is_external(string $href): bool

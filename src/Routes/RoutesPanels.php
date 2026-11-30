@@ -114,7 +114,7 @@ final class RoutesPanels
 
     // ------------------------------------------------------------------ Shortlinks
 
-    private static function shortlinkField(Article $article): string
+    private static function shortlinkField(Article $article, bool $open = false): string
     {
         $items = '';
         foreach (Shortlinks::forTarget(self::shortlinkTarget($article)) as $link) {
@@ -126,13 +126,13 @@ final class RoutesPanels
                 . '<button type="button" class="btn btn--icon" data-shortlink-delete="' . $link->id . '" data-shortlink-source="' . escape($link->path) . '" aria-label="' . I18n::msg('fluid_shortlink_delete') . '" title="' . I18n::msg('fluid_shortlink_delete') . '">✕</button></li>';
         }
 
-        return '<div class="blocks-form__field shortlinks" data-shortlinks><span class="control-label">' . I18n::msg('fluid_shortlinks') . '</span>'
+        return '<details class="blocks-form__sec shortlinks" data-shortlinks' . ($open || '' !== $items ? ' open' : '') . '><summary>' . I18n::msg('fluid_shortlinks') . '</summary><div class="blocks-form__sec-body">'
             . ('' !== $items ? '<ul class="shortlinks__list" role="list">' . $items . '</ul>' : '')
             . '<div class="shortlinks__add"><span class="blocks-slug__base">' . '/' . '</span>'
             . '<input class="form-control" type="text" data-shortlink-path maxlength="60" spellcheck="false" placeholder="' . I18n::msg('fluid_shortlink_placeholder') . '" aria-label="' . I18n::msg('fluid_shortlink_path') . '">'
             . '<input class="form-control" type="date" data-shortlink-expires aria-label="' . I18n::msg('fluid_shortlink_expires') . '" title="' . I18n::msg('fluid_shortlink_expires') . '">'
             . '<button type="button" class="btn" data-shortlink-add>' . I18n::msg('fluid_shortlink_add') . '</button></div>'
-            . '<p class="help-block">' . I18n::msg('fluid_shortlink_help') . '</p></div>';
+            . '<p class="help-block">' . I18n::msg('fluid_shortlink_help') . '</p></div></details>';
     }
 
     /** @return array{html: string, message: string, copy?: string, wish?: string} */
@@ -144,7 +144,7 @@ final class RoutesPanels
             $id = '' !== $path ? Shortlinks::find($path, $target)?->id ?? 0 : Request::post('id', 'int', 0);
             Shortlinks::delete($id, $target);
 
-            return ['html' => self::shortlinkField($article), 'message' => I18n::rawMsg('fluid_shortlink_deleted')];
+            return ['html' => self::shortlinkField($article, true), 'message' => I18n::rawMsg('fluid_shortlink_deleted')];
         }
         $expires = Request::post('expires', 'string', '');
         $date = 1 === preg_match('~^\d{4}-\d{2}-\d{2}$~', $expires) ? new DateTimeImmutable($expires) : null;
@@ -163,7 +163,7 @@ final class RoutesPanels
         // repeating the action gives the same shortlink (fluid_demo)
         $wish = ltrim($link->path, '/');
 
-        return ['html' => self::shortlinkField($article), 'message' => I18n::rawMsg('fluid_shortlink_created', $url), 'copy' => $url, 'wish' => $wish];
+        return ['html' => self::shortlinkField($article, true), 'message' => I18n::rawMsg('fluid_shortlink_created', $url), 'copy' => $url, 'wish' => $wish];
     }
 
     private static function shortlinkTarget(Article $article): string

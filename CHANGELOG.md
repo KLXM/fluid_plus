@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.32 – 2026-11-30
+
+- **yrewrite statt routes:** Adressen und SEO-Felder kommen von yrewrite (Pflicht, verlangt fluid ≥ 1.0.0-beta.50). RSS-Feeds stehen unter `{Seite}?feed=rss`.
+- **routes ist freiwillig:** Ist es installiert (≥ 1.0.0-beta.13), bietet der Editor „SEO & KI“, Kurzlinks und den Domainwechsel.
+- Datenliste und News als Datensätze nutzen die frei definierbaren Adressen von fluid (`RecordUrls`).
+- Demo: Beitrag „fluid setzt auf yrewrite“, Seite „Adressen“ neu, Texte auf dem aktuellen Stand.
+
 ## 1.0.0-beta.31 – 2026-11-30
 
 - **Navigation mit [nav](https://github.com/KLXM/nav) statt navigation_array:** Das Menü des Kits kommt aus nav. Start der Website, Ausschluss anderer Websites (klxm/routes) und Einträge von Datenlisten (fluid) liefert nav jetzt selbst – das Template rechnet nichts mehr nach.

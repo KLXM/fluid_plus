@@ -12,7 +12,7 @@ fluid_plus_video_edit_hint = Video bearbeiten (Optimieren, Poster, Untertitel �
 
 # news (meta fields NewsArea, NewsPost)
 fluid_plus_news_area = News-Bereich – Unterseiten sind Beiträge
-fluid_plus_news_area_note = Beiträge stehen nach Datum sortiert (neueste zuerst), im Backend und im Seitenbaum. Dazu Kopf (Datum, Autor, Bild), „Vorheriger/Nächster Beitrag“ und RSS-Feed unter …/feed.xml. Übersicht mit dem Element „Beiträge“.
+fluid_plus_news_area_note = Beiträge stehen nach Datum sortiert (neueste zuerst), im Backend und im Seitenbaum. Dazu Kopf (Datum, Autor, Bild), „Vorheriger/Nächster Beitrag“ und RSS-Feed unter …?feed=rss. Übersicht mit dem Element „Beiträge“.
 fluid_plus_news_date = Datum
 fluid_plus_news_date_note = Bestimmt die Reihenfolge – neueste zuerst. Teaserbild und Kurztext sind das Bild für soziale Netzwerke und die Beschreibung für Suchmaschinen.
 fluid_plus_news_author = Autor

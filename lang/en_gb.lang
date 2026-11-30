@@ -12,7 +12,7 @@ fluid_plus_video_edit_hint = Edit video (optimise, poster, subtitles …) – op
 
 # news (meta fields NewsArea, NewsPost)
 fluid_plus_news_area = News area – subpages are posts
-fluid_plus_news_area_note = Posts are sorted by date (newest first), in the backend and in the page tree. Plus a header (date, author, image), “Previous/next post” and an RSS feed at …/feed.xml. Overview with the element “Posts”.
+fluid_plus_news_area_note = Posts are sorted by date (newest first), in the backend and in the page tree. Plus a header (date, author, image), “Previous/next post” and an RSS feed at …?feed=rss. Overview with the element “Posts”.
 fluid_plus_news_date = Date
 fluid_plus_news_date_note = Sets the order – newest first. Teaser image and short text are the image for social networks and the description for search engines.
 fluid_plus_news_author = Author

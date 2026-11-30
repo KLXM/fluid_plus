@@ -38,7 +38,7 @@ use const DATE_RSS;
  * normal articles (draft, versions, permissions, addresses, languages, search – all from the rest) with date, author
  * and tags as core meta fields (NewsPost). Teaser image = image for social networks, short text = description for
  * search engines. Order: date, newest first – also in the backend structure and the page tree (ArticleListOrder).
- * RSS at {area}/feed.xml.
+ * RSS at {area}?feed=rss.
  *
  *     News::posts($areaId, ['limit' => 3]);          // newest three posts
  *     News::areaOf(Article::getCurrent());           // ID of the news area if the page is a post
@@ -51,7 +51,7 @@ final class News
     /** @var array<int, bool>|null */
     private static ?array $areas = null;
 
-    /** Register with routing and SEO: RSS /{area}/feed.xml, feed link in the page head, schema.org Blog/BlogPosting */
+    /** Register with routing and SEO: RSS /{area}?feed=rss, feed link in the page head, schema.org Blog/BlogPosting */
     public static function boot(): void
     {
         TakeOver::run();
