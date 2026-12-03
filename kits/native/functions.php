@@ -23,6 +23,8 @@ use Klxm\Fluid\Settings;
 use Klxm\ImageEditor\ImageEditor;
 use Klxm\Meta\Alt;
 use Klxm\VideoEditor\VideoEditor;
+use Klxm\Videojs\Port\RexConsent;
+use Klxm\VideojsBase\Player;
 use Redaxo\Core\Content\Article;
 use Redaxo\Core\ExtensionPoint\Extension;
 use Redaxo\Core\ExtensionPoint\ExtensionPoint;
@@ -740,6 +742,18 @@ function fluid_video_embed(string $url, string $file, string $poster, string $ra
     if (!$v) {
         return is_editing() ? '<div class="vembed vembed--empty r-' . e($ratio) . '"><p>' . I18n::msg('fluid_kit_video_empty') . '</p></div>' : '';
     }
+    // with consent_kit: Video.js in its placeholder (still from the own server, revocable in the consent settings);
+    // without it fluid's own two-click solution below
+    if (RexConsent::available() && !is_editing()) {
+        $player = Player::for($u)->title('' !== $label ? $label : lt('Video'))->ratio(str_replace('-', '/', $ratio));
+        if ('' !== $poster && null !== Media::get($poster)) {
+            $player->poster(MediaManager::getUrl('fluid_poster', $poster));
+        }
+        $html = $player->html();
+        if ('' !== $html) {
+            return '<div class="nv-vplayer">' . $html . '</div>';
+        }
+    }
     $title = '' !== $label ? $label : lt('Video');
     $privacy = privacy_url();
     $text = e(lt('Beim Abspielen lädt {provider} ({company}) das Video. Dabei werden Daten wie Ihre IP-Adresse an {provider} übertragen.', ['provider' => $v['label'], 'company' => $v['company']]))
@@ -784,7 +798,14 @@ function fluid_video_file(Media $video, string $poster, string $ratio, string $l
             VideoEditor::tracks($video->fileName));
     }
     $lang = Language::getCurrent()->code;
-    $out = '';
+    // Video.js (klxm/videojs): sources, poster and tracks as chosen here – the player does not resolve them again
+    $player = Player::for($video->fileName)->title($label)->ratio(str_replace('-', '/', $ratio))->preload('none');
+    foreach ($sources as $src) {
+        $player->source((string) $src['url'], (string) $src['type'], (string) ($src['media'] ?? ''));
+    }
+    if ('' !== $posterUrl) {
+        $player->poster($posterUrl);
+    }
     $first = null;
     $on = false;
     foreach ($tracks as $t) {
@@ -800,14 +821,9 @@ function fluid_video_file(Media $video, string $poster, string $ratio, string $l
         if ('chapters' !== $kind && (null === $first || $code === $lang && $first['lang'] !== $lang)) {
             $first = ['file' => $f, 'lang' => $code];
         }
-        $out .= '<track kind="' . e($kind) . '" src="' . e($src) . '" srclang="' . e($code) . '" label="'
-            . e(fluid_track_label($kind, $code, (string) ($t['label'] ?? ''))) . '"' . ($default ? ' default' : '') . '>';
+        $player->track($kind, $src, $code, fluid_track_label($kind, $code, (string) ($t['label'] ?? '')), $default);
     }
-    // subtitles from the same address (crossorigin needed as soon as media come from another domain)
-    $h = '<div class="vembed r-' . e($ratio) . '"><video controls preload="none" playsinline' . ('' !== $posterUrl ? ' poster="' . e($posterUrl) . '"' : '')
-        . ('' !== $label ? ' aria-label="' . e($label) . '"' : '') . '>'
-        . implode('', array_map(static fn (array $src) => '<source src="' . e($src['url']) . '" type="' . e($src['type']) . '"'
-            . (($src['media'] ?? '') !== '' ? ' media="' . e($src['media']) . '"' : '') . '>', $sources)) . $out . '</video></div>';
+    $h = '<div class="nv-vplayer">' . $player->html() . '</div>';
     if ($transcript && $first && $ve) {
         $paras = VideoEditor::transcript($first['file']);
         if ($paras) {

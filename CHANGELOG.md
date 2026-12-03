@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.35 – 2026-12-03
+
+- **Video.js** spielt Videos und Audio im Element „Video & Audio“ (neue Abhängigkeit `klxm/videojs`): eigene Dateien mit Webfassungen, Standbild und Untertiteln aus video_editor oder dem Element, YouTube und Vimeo mit consent_kit hinter dessen Platzhalter (Standbild vom eigenen Server). Ohne consent_kit bleibt für YouTube/Vimeo die Zwei-Klick-Lösung von fluid.
+- Audio: Cover und je Datei ein Player mit Titel und Interpret, Kapitel als Spur.
+- Farben, Fokus und Ecken des Players kommen aus dem Kit. Die Gestaltungsseite von Video.js kann sie überschreiben.
+- Die Player von NativeCSS lädt das Kit nicht mehr, Stylesheet und Skript von Video.js nur auf Seiten mit Player.
+
 ## 1.0.0-beta.34 – 2026-11-30
 
 - Der Editor bietet nur Elemente an, die das gewählte Kit ausgibt: mit View des Kits oder mit eigenem `output()` in der Klasse. Verlangt fluid ≥ 1.0.0-beta.52.

@@ -3,18 +3,18 @@
 use Klxm\Fluid\Block;
 use Klxm\Fluid\Kit;
 use Klxm\VideoEditor\VideoEditor;
+use Klxm\VideojsBase\Player;
 use Redaxo\Core\Language\Language;
 use Redaxo\Core\MediaManager\MediaManager;
 use Redaxo\Core\MediaPool\Media;
 use Redaxo\Core\Translation\I18n;
 
 /**
- * Video & audio in the kit „NativeCSS“:
- *   wide/text/cinema  own video file in <ncss-video-player> (timeline with chapters, subtitle menu, keys, fullscreen);
- *                     YouTube/Vimeo stay with fluid's two-click solution. Markup and tracks: fluid_video_embed().
- *   audio             <ncss-audio-player layout="card"> with cover, chapters and playlist (from two files).
- * Both players only enhance a native <video controls>/<audio controls>: without JavaScript (and while editing) the
- * browser's player remains. CSS/JS: css/ncss-video-player.css, css/ncss-audio-player.css (kit.php → assets).
+ * Video & audio in the kit „NativeCSS“ – player: Video.js (klxm/videojs), stylesheet and module only on pages with a player:
+ *   wide/text/cinema  own video file (web versions, poster and subtitles from video_editor or the block), YouTube/Vimeo
+ *                     with consent_kit in its placeholder, otherwise fluid's two-click solution. Markup: fluid_video_embed().
+ *   audio             cover, one player per file (chapters as track), title and artist above each player.
+ * Colours: --videojs-* from the kit tokens (css/native.css), the design page of Video.js can override them.
  * @var Block $b  @var array $d
  */
 if ('audio' === $b->variant()):
@@ -22,25 +22,24 @@ if ('audio' === $b->variant()):
     $cover = !empty($d['poster']) ? media((string) $d['poster']) : null;
     $coverUrl = $cover ? media_url($cover, 600) : '';
     $lang = Language::getCurrent()->code;
-    $first = $tracks[0] ?? null;
 ?>
 <div class="wrap nv-audio">
   <?= fluid_head($b) ?>
-  <?php if ($first): ?>
-  <figure class="nv-audio__fig">
-    <ncss-audio-player layout="card"<?= '' !== trim((string) $d['title']) ? ' aria-label="' . e(strip_emphasis(trim((string) $d['title']))) . '"' : '' ?>>
-      <?php if ('' !== $coverUrl): ?><img class="ncss-audio-player-cover" src="<?= e($coverUrl) ?>" alt=""><?php endif ?>
-      <p class="ncss-audio-player-title"><?= e($first['title']) ?></p>
-      <?php if ('' !== $first['artist'] || count($tracks) > 1): ?><p class="ncss-audio-player-artist"><?= e($first['artist']) ?></p><?php endif ?>
-      <audio controls preload="metadata" src="<?= e($first['url']) ?>"><?= '' !== $first['chapters'] ? '<track kind="chapters" src="' . e($first['chapters']) . '" srclang="' . e($lang) . '">' : '' ?></audio>
-      <?php if (count($tracks) > 1): ?>
-      <ol class="ncss-audio-player-playlist">
-        <?php foreach ($tracks as $t): ?>
-        <li><a href="<?= e($t['url']) ?>" data-title="<?= e($t['title']) ?>" data-artist="<?= e($t['artist']) ?>"<?= '' !== $coverUrl ? ' data-cover="' . e($coverUrl) . '"' : '' ?><?= '' !== $t['chapters'] ? ' data-chapters="' . e($t['chapters']) . '"' : '' ?>><?= e($t['title']) ?></a></li>
-        <?php endforeach ?>
-      </ol>
-      <?php endif ?>
-    </ncss-audio-player>
+  <?php if ($tracks): ?>
+  <figure class="nv-audio__fig<?= '' !== $coverUrl ? ' nv-audio__fig--cover' : '' ?>">
+    <?php if ('' !== $coverUrl): ?><img class="nv-audio__cover" src="<?= e($coverUrl) ?>" alt=""><?php endif ?>
+    <ol class="nv-audio__list" role="list">
+      <?php foreach ($tracks as $t):
+          $player = Player::for($t['url'])->title(trim($t['title'] . ('' !== $t['artist'] ? ' – ' . $t['artist'] : '')))->audio()->preload('metadata');
+          if ('' !== $t['chapters']) {
+              $player->chapters($t['chapters'], $lang, lt('Kapitel'));
+          } ?>
+      <li class="nv-audio__item">
+        <p class="nv-audio__title"><?= e($t['title']) ?><?php if ('' !== $t['artist']): ?> <span class="nv-audio__artist"><?= e($t['artist']) ?></span><?php endif ?></p>
+        <?= $player->html() ?>
+      </li>
+      <?php endforeach ?>
+    </ol>
     <?php if ('' !== trim(strip_tags((string) ($d['audio_transcript'] ?? '')))): ?>
     <details class="vtranscript"><summary><?= e(lt('Text zum Audio')) ?></summary><div class="vtranscript__body prose"><?= rich((string) $d['audio_transcript']) ?></div></details>
     <?php endif ?>
@@ -74,14 +73,9 @@ if ('morph' === $b->variant()) {
     }
 }
 
-// Video: fluid's output, an own video file gets NativeCSS's player
+// Video: Video.js for own files (and YouTube/Vimeo with consent_kit), see fluid_video_embed()
 $embed = fluid_video_embed((string) $d['video_url'], (string) $d['video_file'], (string) $d['poster'], (string) ($d['ratio'] ?: '16-9'), strip_emphasis(trim((string) $d['title'])),
     (array) ($d['tracks'] ?? []), !empty($d['cc_on']), !empty($d['transcript']));
-// (without the class .vembed: fluid's CSS for it positions the video absolutely in a frame – the player brings its own)
-$embed = (string) preg_replace('~<div class="vembed[^"]*">(<video\b.*?</video>)</div>~s', '<div class="nv-vplayer"><ncss-video-player>$1</ncss-video-player></div>', $embed, 1);
-if (str_contains($embed, '<ncss-video-player>')) {
-    Kit::active()->markUsed('video', '@player');
-}
 $v = 'morph' === $b->variant() ? 'text' : (in_array($b->variant(), ['wide', 'text', 'cinema'], true) ? $b->variant() : 'wide');
 $fig = '<figure class="video">' . $embed
     . (('' !== trim((string) $d['caption']) || is_editing()) ? '<figcaption class="video__cap"' . $b->edit('caption') . '>' . fluid_title((string) $d['caption']) . '</figcaption>' : '')

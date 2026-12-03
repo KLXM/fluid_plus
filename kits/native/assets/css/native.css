@@ -4,6 +4,9 @@
  * presets, colours, fonts and radii thus apply equally to the frame and the blocks.
  */
 @layer native {
+  /* Video.js (klxm/videojs): colours and corners of the kit – values of its design page override them */
+  :root { --videojs-accent: var(--f-a); --videojs-accent-text: var(--f-a-on); --videojs-focus: var(--f-focus); --videojs-radius: var(--f-r-l); }
+
   /* ------------------------------------------------------------------ Bridge: design bar → NativeCSS */
   :root {
     --ncss-color-brand: var(--f-a);
@@ -415,8 +418,16 @@
   .stat__value .ncss-count-up { font-variant-numeric: tabular-nums; }
 
   /* Video & audio, before/after: player or comparison across the full content width, caption below */
-  .nv-vplayer ncss-video-player, .nv-audio__fig, .nv-compare__fig { display: block; margin: 0; }
+  .nv-vplayer, .nv-audio__fig, .nv-compare__fig { display: block; margin: 0; }
+  .nv-vplayer .videojs-player { display: block; inline-size: 100%; }
   .nv-audio__fig { max-inline-size: 52rem; }
+  .nv-audio__fig--cover { display: grid; grid-template-columns: minmax(6rem, 11rem) 1fr; gap: var(--f-s-l); align-items: start; }
+  .nv-audio__fig--cover > :not(.nv-audio__cover, .nv-audio__list) { grid-column: 1 / -1; }
+  .nv-audio__cover { inline-size: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--f-r-l); }
+  .nv-audio__list { display: grid; gap: var(--f-s-m); margin: 0; padding: 0; list-style: none; }
+  .nv-audio__title { margin: 0 0 .35em; color: var(--f-ink); font-weight: 600; }
+  .nv-audio__artist { color: var(--f-muted); font-weight: 400; }
+  @container (max-width: 30rem) { .nv-audio__fig--cover { grid-template-columns: 1fr; } .nv-audio__cover { max-inline-size: 11rem; } }
   .nv-compare__fig ncss-compare { border-radius: var(--ncss-radius-lg); }
   .nv-audio__fig .video__cap, .nv-compare__fig .video__cap { margin-block-start: var(--f-s-s); color: var(--f-muted); font-size: var(--f-t-1); }
 

@@ -186,10 +186,9 @@ return Kit::merge($parent, [
         'css/ncss-marquee.css' => ['logos:@marquee'], 'ncss/js/marquee.js' => ['logos:@marquee'],
         'css/ncss-scrolly.css' => ['scrolly'], 'ncss/js/scrolly.js' => ['scrolly'],
         'css/ncss-compare.css' => ['compare'], 'ncss/js/compare.js' => ['compare'],
-        // Shared core of both players (from NativeCSS 1.4) – before the players so it is loaded only once
-        'ncss/js/media-core.js' => ['video:@player', 'video:audio'],
-        'css/ncss-video-player.css' => ['video:@player'], 'ncss/js/video-player.js' => ['video:@player'],
-        'css/ncss-audio-player.css' => ['video:audio'], 'ncss/js/audio-player.js' => ['video:audio'],
+        // Players of NativeCSS: not used – video and audio play in Video.js (klxm/videojs, assets only on pages with a player)
+        'ncss/js/media-core.js' => [], 'css/ncss-video-player.css' => [], 'ncss/js/video-player.js' => [],
+        'css/ncss-audio-player.css' => [], 'ncss/js/audio-player.js' => [],
         // Background video: toggle and script of fluid (css/video-toggle.css, js/hero-video.js via @videotoggle) instead of
         // js/video-bg.js of NativeCSS (its toggle is a text button without icon)
         'css/ncss-video-bg.css' => [], 'ncss/js/video-bg.js' => [],
