@@ -557,3 +557,16 @@
   .nv-scrolly-edit__body > * + * { margin-block-start: var(--f-s-xs); }
   .nv-scrolly-edit .nv-scrolly__title { margin-block: var(--f-s-xs) 0; color: var(--f-ink); font-family: var(--f-font-head); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem); font-weight: var(--f-hw, 800); line-height: 1.1; }
 }
+
+/* Visitors' display settings on narrow screens: overlay over the whole page (centered, dimmed backdrop, scrollable)
+   instead of a popover anchored to the button – in the menu drawer it was wider than the drawer and cut off at the bottom.
+   !important beats the inline position the script sets without anchor positioning. */
+@media (width < 40rem) {
+  html .ncss-preferences-panel[popover] {
+    position: fixed; position-area: none; inset: 0 !important; margin: auto !important;
+    inline-size: calc(100% - 2rem); max-inline-size: 28rem; block-size: fit-content;
+    min-block-size: 0; max-block-size: calc(100dvh - 2rem) !important;
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  html .ncss-preferences-panel[popover]::backdrop { background: rgb(0 0 0 / .45); }
+}
