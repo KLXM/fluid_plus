@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.40 – 2026-12-08
+
+- Backend: Die Zugangsschlüssel des MCP-Servers stehen jetzt als Reiter „MCP“ unter AddOns → fluid. fluid plus hat keinen eigenen Menüeintrag mehr.
+
 ## 1.0.0-beta.39 – 2026-12-08
 
 - Demo: Das Markdown-Beispiel (Quelltext und Block zum Ausprobieren) steht jetzt auf der Seite „fluid-Projekt“ hinter „Ein eigener Block“ statt bei „Native Module“ – es ist ein fluid-Block, kein gewöhnliches Modul.
