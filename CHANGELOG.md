@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.37 – 2026-12-08
+
+- Demo „Native Module“: Beispielblock „Markdown-Text“ mit Quelltext – Text als Markdown gespeichert, direkt auf der Seite bearbeitbar (deutsch und englisch). Verlangt fluid ≥ 1.0.0-beta.55.
+
 ## 1.0.0-beta.36 – 2026-12-08
 
 - Darstellungs-Menü für Besucher: Auf schmalen Bildschirmen öffnet es als Overlay mittig über der Seite (abgedunkelter Hintergrund, scrollbar), statt am Knopf im Menü zu hängen, wo es breiter als das Menü war und unten abgeschnitten wurde.

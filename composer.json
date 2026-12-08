@@ -30,7 +30,7 @@
         "yakamara/yform": "^6.0@dev"
     },
     "conflict": {
-        "klxm/fluid": "<1.0.0-beta.52",
+        "klxm/fluid": "<1.0.0-beta.55",
         "klxm/routes": "<1.0.0-beta.13"
     },
     "require-dev": {
