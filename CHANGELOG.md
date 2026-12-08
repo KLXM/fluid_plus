@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.36 – 2026-12-08
+
+- Darstellungs-Menü für Besucher: Auf schmalen Bildschirmen öffnet es als Overlay mittig über der Seite (abgedunkelter Hintergrund, scrollbar), statt am Knopf im Menü zu hängen, wo es breiter als das Menü war und unten abgeschnitten wurde.
+
 ## 1.0.0-beta.35 – 2026-12-03
 
 - **Video.js** spielt Videos und Audio im Element „Video & Audio“ (neue Abhängigkeit `klxm/videojs`): eigene Dateien mit Webfassungen, Standbild und Untertiteln aus video_editor oder dem Element, YouTube und Vimeo mit consent_kit hinter dessen Platzhalter (Standbild vom eigenen Server). Ohne consent_kit bleibt für YouTube/Vimeo die Zwei-Klick-Lösung von fluid.
