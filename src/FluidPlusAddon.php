@@ -5,8 +5,9 @@ namespace Klxm\FluidPlus;
 use Override;
 use Redaxo\Core\Addon\Addon;
 use Redaxo\Core\Addon\OwnedSchema;
-use Redaxo\Core\Backend\MainPage;
 use Redaxo\Core\Backend\Page;
+use Redaxo\Core\Core;
+use Redaxo\Core\ExtensionPoint\ExtensionPoint;
 use Redaxo\Core\Database\Column;
 use Redaxo\Core\Database\Index;
 use Redaxo\Core\Database\Table;
@@ -51,6 +52,9 @@ final class FluidPlusAddon extends Addon
             News\Records\RecordNews::boot();   // news as records (tables of the kind „News“): detail view, feed, schema.org
         }
         Glossary\GlossaryBridge::boot();   // addon glossary (optional): quick glossary, element, fluid blocks, tooltips of the kit
+        if (Core::isBackend()) {
+            \Redaxo\Core\ExtensionPoint\Extension::register('PAGES_PREPARED', $this->mcpPage(...));   // MCP below fluid
+        }
     }
 
     #[Override]
@@ -59,15 +63,17 @@ final class FluidPlusAddon extends Addon
         return new OwnedSchema(tables: [Mcp\Tokens::TABLE]);
     }
 
-    /** Backend: only what admins do in operation – the access keys of the MCP server */
-    #[Override]
-    public function getPages(): iterable
+    /**
+     * Backend: the access keys of the MCP server as a subpage of fluid (AddOns → fluid → MCP), admins only.
+     * fluid_plus has no menu entry of its own.
+     */
+    public function mcpPage(ExtensionPoint $ep): void
     {
-        $main = new MainPage('addons', 'fluid_plus', I18n::msg('fluid_plus_title'));
-        $main->setIcon('rex-icon fa-solid fa-plug');
-        $main->setRequiredPermissions('admin');
-        $main->addSubpage(new Page('mcp', I18n::msg('fluid_backend_page_mcp')));
-
-        yield $main;
+        /** @var array<string, Page> $pages */
+        $pages = $ep->subject;
+        $page = new Page('mcp', I18n::msg('fluid_backend_page_mcp'));
+        $page->setSubPath($this->getPath('pages/mcp.php'));
+        $page->setRequiredPermissions('admin');
+        ($pages['fluid'] ?? null)?->addSubpage($page);
     }
 }
