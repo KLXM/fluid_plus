@@ -1056,12 +1056,6 @@ php bin/console migrate']]]],
                     ]]],
                 // the same hint as a block – only if examples/block/Hinweis.php is in the project
                 ['type' => 'hinweis', 'data' => ['headline' => 'Derselbe Hinweis als fluid-Block', 'text' => 'Diesen Text direkt hier auf der Seite ändern – alle Felder stehen wie bei jedem Block in der Seitenleiste.', 'kind' => 'ok', 'strong' => false, 'until' => '', 'link' => '', 'image' => '']],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Text als Markdown', 'intro' => 'Ein Feld RichText mit dem TipTap-Profil „tiptap.markdown“ speichert Markdown statt HTML. Zum Ausprobieren in den Text unter dem Quelltext klicken – „Quelltext“ in der Werkzeugleiste zeigt das Markdown.', 'note' => 'Mehr dazu in der Entwickler-Referenz (docs/entwickler.md, „Eigenes Profil je Feld“).',
-                    'items' => [
-                        $c('mdblock', 'src/Block/Markdown.php', 'php'),
-                    ]]],
-                // the Markdown block – only if examples/block/Markdown.php is in the project
-                ['type' => 'markdown', 'data' => ['text' => "### Markdown zum Ausprobieren\n\nDieser Text ist als **Markdown** gespeichert. Angemeldet auf „Bearbeiten“ tippen und hier hineinklicken: Der Editor zeigt ihn formatiert, gespeichert wird wieder Markdown.\n\n- Überschriften, Listen und *Hervorhebungen*\n- Links wie [REDAXO](https://redaxo.org)\n- dieselbe Ausgabe im Backend und auf der Website"]],
                 $cta,
             ],
         ],
@@ -1086,6 +1080,12 @@ php bin/console migrate']]]],
                     'items' => [
                         $c('fblock', 'src/Block/Teaser.php', 'php'),
                     ]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Text als Markdown', 'intro' => 'Ein Feld RichText mit dem TipTap-Profil „tiptap.markdown“ speichert Markdown statt HTML. Zum Ausprobieren in den Text unter dem Quelltext klicken – „Quelltext“ in der Werkzeugleiste zeigt das Markdown.', 'note' => 'Mehr dazu in der Entwickler-Referenz (docs/entwickler.md, „Eigenes Profil je Feld“).',
+                    'items' => [
+                        $c('mdblock', 'src/Block/Markdown.php', 'php'),
+                    ]]],
+                // the Markdown block – only if examples/block/Markdown.php is in the project
+                ['type' => 'markdown', 'data' => ['text' => "### Markdown zum Ausprobieren\n\nDieser Text ist als **Markdown** gespeichert. Angemeldet auf „Bearbeiten“ tippen und hier hineinklicken: Der Editor zeigt ihn formatiert, gespeichert wird wieder Markdown.\n\n- Überschriften, Listen und *Hervorhebungen*\n- Links wie [REDAXO](https://redaxo.org)\n- dieselbe Ausgabe im Backend und auf der Website"]],
                 $cta,
             ],
         ],

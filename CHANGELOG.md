@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.39 – 2026-12-08
+
+- Demo: Das Markdown-Beispiel (Quelltext und Block zum Ausprobieren) steht jetzt auf der Seite „fluid-Projekt“ hinter „Ein eigener Block“ statt bei „Native Module“ – es ist ein fluid-Block, kein gewöhnliches Modul.
+
 ## 1.0.0-beta.38 – 2026-12-08
 
 - Demo „Native Module“: Die Einleitung zum Markdown-Beispiel sagt jetzt, wo man klickt (in den Text unter dem Quelltext) und dass „Quelltext“ in der Werkzeugleiste das Markdown zeigt. Die Taste kommt mit klxm/tiptap 1.0.0-beta.18.
