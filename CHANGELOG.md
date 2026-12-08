@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.41 – 2026-12-08
+
+- Backend fluid → MCP: Neue Zugangsschlüssel legt man über den Knopf „Neuer Schlüssel“ im Kopf der Schlüssel-Liste an. Das Formular öffnet im Dialog des Kerns statt in einem eigenen Bereich unten auf der Seite.
+
 ## 1.0.0-beta.40 – 2026-12-08
 
 - Backend: Die Zugangsschlüssel des MCP-Servers stehen jetzt als Reiter „MCP“ unter AddOns → fluid. fluid plus hat keinen eigenen Menüeintrag mehr.
