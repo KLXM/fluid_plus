@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.38 – 2026-12-08
+
+- Demo „Native Module“: Die Einleitung zum Markdown-Beispiel sagt jetzt, wo man klickt (in den Text unter dem Quelltext) und dass „Quelltext“ in der Werkzeugleiste das Markdown zeigt. Die Taste kommt mit klxm/tiptap 1.0.0-beta.18.
+
 ## 1.0.0-beta.37 – 2026-12-08
 
 - Demo „Native Module“: Beispielblock „Markdown-Text“ mit Quelltext – Text als Markdown gespeichert, direkt auf der Seite bearbeitbar (deutsch und englisch). Verlangt fluid ≥ 1.0.0-beta.55.

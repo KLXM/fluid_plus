@@ -1056,7 +1056,7 @@ php bin/console migrate']]]],
                     ]]],
                 // the same hint as a block – only if examples/block/Hinweis.php is in the project
                 ['type' => 'hinweis', 'data' => ['headline' => 'Derselbe Hinweis als fluid-Block', 'text' => 'Diesen Text direkt hier auf der Seite ändern – alle Felder stehen wie bei jedem Block in der Seitenleiste.', 'kind' => 'ok', 'strong' => false, 'until' => '', 'link' => '', 'image' => '']],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Text als Markdown', 'intro' => 'Ein Feld RichText mit dem TipTap-Profil „tiptap.markdown“ speichert Markdown statt HTML. Bearbeitet wird trotzdem direkt auf der Seite.', 'note' => 'Mehr dazu in der Entwickler-Referenz (docs/entwickler.md, „Eigenes Profil je Feld“).',
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Text als Markdown', 'intro' => 'Ein Feld RichText mit dem TipTap-Profil „tiptap.markdown“ speichert Markdown statt HTML. Zum Ausprobieren in den Text unter dem Quelltext klicken – „Quelltext“ in der Werkzeugleiste zeigt das Markdown.', 'note' => 'Mehr dazu in der Entwickler-Referenz (docs/entwickler.md, „Eigenes Profil je Feld“).',
                     'items' => [
                         $c('mdblock', 'src/Block/Markdown.php', 'php'),
                     ]]],
