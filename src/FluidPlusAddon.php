@@ -54,6 +54,9 @@ final class FluidPlusAddon extends Addon
         Glossary\GlossaryBridge::boot();   // addon glossary (optional): quick glossary, element, fluid blocks, tooltips of the kit
         if (Core::isBackend()) {
             \Redaxo\Core\ExtensionPoint\Extension::register('PAGES_PREPARED', $this->mcpPage(...));   // MCP below fluid
+            if ('fluid/mcp' === \Redaxo\Core\Http\Request::get('page', 'string', '')) {
+                \Redaxo\Core\View\Asset::addJsFile($this->getAssetsUrl('js/mcp.js'));   // „New key“ in the core dialog
+            }
         }
     }
 

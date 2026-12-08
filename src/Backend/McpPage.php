@@ -81,8 +81,10 @@ final class McpPage
                 . '<input type="hidden" name="mcp_do" value="revoke"><input type="hidden" name="id" value="' . (int) $t['id'] . '">'
                 . '<button type="submit" class="rex-button" data-variant="danger" data-size="xs" data-confirm="' . I18n::msg('fluid_backend_mcp_revoke_confirm') . '">' . I18n::msg('fluid_backend_mcp_revoke') . '</button></form></td></tr>';
         }
+        $newKey = '<button type="button" class="rex-button" data-variant="primary" data-size="sm" data-fluid-mcp-new data-title="' . I18n::msg('fluid_backend_mcp_new_key') . '" data-submit="' . I18n::msg('fluid_backend_mcp_create') . '"><i class="rex-icon fa-solid fa-plus" aria-hidden="true"></i> ' . I18n::msg('fluid_backend_mcp_new_key') . '</button>';
         $out .= new Section(
             title: I18n::rawMsg('fluid_backend_mcp_keys'),
+            options: Html::raw($newKey),
             body: '' === $rows ? Html::raw('<p>' . I18n::msg('fluid_backend_mcp_no_keys') . '</p>') : '',
             content: '' !== $rows ? Html::raw('<table class="rex-table" data-hover><thead><tr><th>' . I18n::msg('fluid_backend_mcp_name') . '</th><th>' . I18n::msg('fluid_backend_mcp_user') . '</th><th>' . I18n::msg('fluid_backend_mcp_scope') . '</th><th>' . I18n::msg('fluid_backend_mcp_usage') . '</th><th></th></tr></thead><tbody>' . $rows . '</tbody></table>') : '',
         )->render();
@@ -91,14 +93,16 @@ final class McpPage
         foreach (Sql::factory()->getArray('SELECT id, login, name FROM rex_user WHERE status = 1 ORDER BY login') as $u) {
             $users .= '<option value="' . (int) $u['id'] . '">' . escape($u['login'] . ($u['name'] ? ' (' . $u['name'] . ')' : '')) . '</option>';
         }
-        $body = '<form method="post">' . $csrf . '<input type="hidden" name="mcp_do" value="create">'
-            . $field(I18n::msg('fluid_backend_mcp_name'), '<input class="rex-input" id="mcp-name" name="name" required placeholder="' . I18n::msg('fluid_backend_mcp_name_placeholder') . '">', '', 'mcp-name')
-            . $field(I18n::msg('fluid_backend_mcp_acts_as'), '<select class="rex-input" id="mcp-user" name="user">' . $users . '</select>', I18n::msg('fluid_backend_mcp_acts_as_note'), 'mcp-user')
-            . $field(I18n::msg('fluid_backend_mcp_scope'), '<select class="rex-input" id="mcp-scope" name="scope"><option value="read">' . I18n::msg('fluid_backend_mcp_scope_read_only') . '</option><option value="write">' . I18n::msg('fluid_backend_mcp_table_write') . '</option></select>', '', 'mcp-scope')
-            . $field(I18n::msg('fluid_backend_mcp_expires'), '<input class="rex-input" type="date" id="mcp-expires" name="expires">', I18n::msg('fluid_backend_mcp_optional'), 'mcp-expires')
-            . $field(I18n::msg('fluid_backend_mcp_publish'), '<div class="rex-check"><label><input type="checkbox" name="publish" value="1"> ' . I18n::msg('fluid_backend_mcp_may_publish') . '</label></div>')
-            . '<div class="rex-button-toolbar"><button type="submit" class="rex-button" data-variant="primary">' . I18n::msg('fluid_backend_mcp_create') . '</button><span class="rex-u-text-muted">' . I18n::msg('fluid_backend_mcp_create_note') . '</span></div></form>';
-        $out .= new Section(title: I18n::rawMsg('fluid_backend_mcp_new_key'), body: Html::raw($body))->render();
+        // „New key“: the form opens in the core dialog (assets/js/mcp.js); its fields belong to the hidden form below
+        $in = ' form="fluid-mcp-create"';
+        $fields = $field(I18n::msg('fluid_backend_mcp_name'), '<input class="rex-input" id="mcp-name" name="name"' . $in . ' required placeholder="' . I18n::msg('fluid_backend_mcp_name_placeholder') . '">', '', 'mcp-name')
+            . $field(I18n::msg('fluid_backend_mcp_acts_as'), '<select class="rex-input" id="mcp-user" name="user"' . $in . '>' . $users . '</select>', I18n::msg('fluid_backend_mcp_acts_as_note'), 'mcp-user')
+            . $field(I18n::msg('fluid_backend_mcp_scope'), '<select class="rex-input" id="mcp-scope" name="scope"' . $in . '><option value="read">' . I18n::msg('fluid_backend_mcp_scope_read_only') . '</option><option value="write">' . I18n::msg('fluid_backend_mcp_table_write') . '</option></select>', '', 'mcp-scope')
+            . $field(I18n::msg('fluid_backend_mcp_expires'), '<input class="rex-input" type="date" id="mcp-expires" name="expires"' . $in . '>', I18n::msg('fluid_backend_mcp_optional'), 'mcp-expires')
+            . $field(I18n::msg('fluid_backend_mcp_publish'), '<div class="rex-check"><label><input type="checkbox" name="publish" value="1"' . $in . '> ' . I18n::msg('fluid_backend_mcp_may_publish') . '</label></div>')
+            . '<p class="rex-field-note">' . I18n::msg('fluid_backend_mcp_create_note') . '</p>';
+        $out .= '<form method="post" id="fluid-mcp-create" hidden>' . $csrf . '<input type="hidden" name="mcp_do" value="create"></form>'
+            . '<template id="fluid-mcp-new">' . $fields . '</template>';
 
         return $out;
     }
