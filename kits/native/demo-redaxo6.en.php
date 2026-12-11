@@ -1416,4 +1416,23 @@ Kits sind eigene Composer-Pakete' => 'NativeCSS included, 31 elements
 Any CSS framework is possible
 Kits are Composer packages of their own',
     'So entsteht ein Kit' => 'How to build a kit',
+    // Page „Karten“
+    'fluid plus · Karten' => 'fluid plus · Maps',
+    'Karten *in den Farben der Website*' => 'Maps *in the colours of the website*',
+    'Das Element „Karte“ nutzt das AddOn maps: scharfe Vektorkarten, die sich dem Design anpassen – hell und dunkel, ohne Kontakt zu Dritten.' => 'The “Map” element uses the maps addon: crisp vector maps that adapt to the design – light and dark, without contacting third parties.',
+    'Element „Karte“' => '“Map” element',
+    'Standort der Website' => 'Location of the website',
+    'Was die Karte kann' => 'What the map can do',
+    '<ul><li><strong>Passend zur Website:</strong> Das Theme „Passend zur Website“ übernimmt Hintergrund, Linien, Text und Akzent aus dem Design – und wechselt mit dem Farbschema der Seite. Probieren Sie es oben mit „Darstellung“ aus.</li><li><strong>Datenschutz:</strong> Kartenbilder, Schriften und Suche laufen über den eigenen Server. Besucher-IPs gehen nicht an Dritte.</li><li><strong>Ort wählen:</strong> Beim Bearbeiten öffnet „Karte wählen“ eine Karte mit Adresssuche. Ohne eigenen Ort zeigt das Element den Standort aus den Website-Einstellungen.</li><li><strong>Route planen:</strong> Der Knopf öffnet das Ziel in Google Maps, Apple Karten, OpenStreetMap oder Waze.</li><li><strong>Barrierefrei:</strong> Bedienung mit der Tastatur, Namen für Screenreader, Vollbild auf Wunsch.</li></ul>' => '<ul><li><strong>Matching the website:</strong> The theme “Matching the website” takes background, lines, text and accent from the design – and switches with the colour scheme of the page. Try it above with “Display”.</li><li><strong>Privacy:</strong> Map images, fonts and search run through your own server. Visitor IPs are not passed to third parties.</li><li><strong>Choose a place:</strong> While editing, “Choose on map” opens a map with address search. Without a place of its own, the element shows the location from the website settings.</li><li><strong>Plan a route:</strong> The button opens the destination in Google Maps, Apple Maps, OpenStreetMap or Waze.</li><li><strong>Accessible:</strong> Keyboard operation, names for screen readers, full screen on request.</li></ul>',
+    'Theme „Dark“' => 'Theme “Dark”',
+    'Hamburg, Speicherstadt' => 'Hamburg, Speicherstadt',
+    'Kartenstil „Positron“, ohne Theme' => 'Map style “Positron”, no theme',
+    'Berlin, Brandenburger Tor' => 'Berlin, Brandenburg Gate',
+    'Brandenburger Tor' => 'Brandenburg Gate',
+    'maps in eigenen Modulen und AddOns' => 'maps in your own modules and addons',
+    'Dieselben Karten gibt es auch ohne fluid: als Tag im Template, in PHP und als Feld für Module und YForm.' => 'The same maps work without fluid too: as a tag in the template, in PHP and as a field for modules and YForm.',
+    'Mehr im README von maps, dazu eine Spielwiese im Backend unter „Karten“.' => 'More in the README of maps, plus a playground in the backend under “Maps”.',
+    'Modul' => 'Module',
+    'Ohne Karte' => 'Without a map',
+    'Vektorkarten in den Farben der Website, hell und dunkel – über den eigenen Server.' => 'Vector maps in the colours of the website, light and dark – via your own server.',
 ];
