@@ -26,11 +26,12 @@
         "klxm/routes": "^1.0@dev",
         "klxm/video_editor": "^1.0@dev",
         "klxm/videojs": "^1.0@dev",
+        "klxm/maps": "^1.0@dev",
         "loupe/loupe": "^1.1",
         "yakamara/yform": "^6.0@dev"
     },
     "conflict": {
-        "klxm/fluid": "<1.0.0-beta.55",
+        "klxm/fluid": "<1.0.0-beta.60",
         "klxm/routes": "<1.0.0-beta.13"
     },
     "require-dev": {

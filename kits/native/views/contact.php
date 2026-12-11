@@ -7,7 +7,8 @@
  */
 use Klxm\Fluid\Block;
 use Klxm\Fluid\Data\YFormBridge;
-use Klxm\Fluid\Maps\Maps;
+use Klxm\Fluid\Geo;
+use Klxm\FluidPlus\Kit\Native\MapView;
 use Redaxo\Core\Translation\I18n;
 
 $address = fluid_address_lines();
@@ -16,7 +17,7 @@ $tel = fluid_phone_href();
 $email = fluid_email();
 $hours = !empty($d['show_hours']) ? fluid_hours() : [];
 $hoursNote = trim((string) setting('hours_note', ''));
-$map = !empty($d['show_map']) && Maps::siteLocation() ? Maps::renderBlock(['location' => 'site', 'zoom' => 15, 'height' => 'm', 'route' => true]) : '';
+$map = !empty($d['show_map']) && Geo::site() ? MapView::render(['location' => 'site', 'zoom' => 15, 'height' => 'm', 'route' => true]) : '';
 $def = YFormBridge::formDefinition((string) ($d['form'] ?? ''));
 $form = $def ? YFormBridge::runForm($def) : '';
 $c = $b->central(I18n::rawMsg('fluid_kit_contact_central'));

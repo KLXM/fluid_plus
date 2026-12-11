@@ -16,7 +16,7 @@ gallery (`ncss-grid`/`ncss-masonry`/`ncss-justified` aus #15, `lightbox`), code 
 
 | Element | Zustand heute | NativeCSS-Komponente | Weg |
 |---|---|---|---|
-| map | sauber (Proxy-Fix 28.11.) | `map` (+ js) | umbauen |
+| map | über klxm/maps (`<vectormap>`) | – | erledigt (maps) |
 | search | sauber | `search`, `livesearch` | umbauen |
 | form | sauber | Formular-Helfer, `floating-label`, `input-group` | YForm-Theme auf NativeCSS |
 | features | sauber | `tile`, `card` | umbauen |

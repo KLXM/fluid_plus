@@ -1,2 +1,2 @@
-NativeCSS 1.7.0 (2026-12-11) – https://github.com/skerbis/nativecss
-Übernommen mit fluid:kit:ncss-update am 2026-12-11 aus https://github.com/skerbis/nativecss (v1.7.0)
+NativeCSS 1.7.1 (2026-12-11) – https://github.com/skerbis/nativecss
+Übernommen mit fluid:kit:ncss-update am 2026-12-11 aus https://github.com/skerbis/nativecss (v1.7.1)

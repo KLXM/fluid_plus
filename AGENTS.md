@@ -4,7 +4,7 @@
 mit allen Elementen, News (als Seiten und als Datensätze), Formulare und Datenlisten mit YForm, Suche (Loupe),
 Glossar-Anbindung, Diagramme und MCP-Server. Verlangt `redaxo/core` 6, `klxm/fluid` (Kern: Bearbeiten auf der Website,
 Kit-System, Felder), `yakamara/yrewrite` (Adressen, SEO-Felder), `klxm/tiptap`, `klxm/nav`, `klxm/meta_extras`,
-`klxm/glossary`, `loupe/loupe`. YForm, image_editor und video_editor sind optional (`suggest`). fluid plus dockt über die
+`klxm/glossary`, `klxm/maps` (Karten), `loupe/loupe`. YForm, image_editor und video_editor sind optional (`suggest`). fluid plus dockt über die
 Erweiterungs-API an fluid an – fluid kennt fluid plus nicht. Doku: `README.md`/`README.de.md`, `CHANGELOG.md`,
 `docs/nativecss-elemente.md`; die Referenz für Blöcke, Kits, News und MCP steht in `docs/entwickler.md` von fluid.
 

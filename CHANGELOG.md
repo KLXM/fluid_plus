@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-beta.43 – 2026-12-11
+
+- **Karten über das neue AddOn [maps](https://github.com/KLXM/maps)** (`klxm/maps`, jetzt Abhängigkeit). Das Element „Karte“ und die Karte im Element „Kontakt“ geben `<vectormap>` von maps aus: alle Anfragen über den eigenen Server, Kartenstile von maps, neu ein Farb-Theme, ein Knopf „Vollbild“ und „Route planen“ als Auswahl der Karten-Apps (Google Maps, Apple Karten, OpenStreetMap, Waze). Die Option „Erst nach Klick laden“ entfällt – die Karte lädt ohnehin erst, wenn sie ins Bild kommt, und ohne Kontakt zu Dritten.
+- Karten-Theme „Passend zur Website“ (Standard): Die Karte übernimmt die Farben des Designs (Hintergrund, Linien, Text, Akzent; Wasser, Grün und Straßen leitet maps daraus ab) – hell und dunkel, sie wechselt mit dem Farbschema der Seite. Im Element lässt sich stattdessen jedes Theme von maps oder der Original-Kartenstil wählen; die Karte im Element „Kontakt“ nutzt immer die Website-Farben.
+- Ohne maps fehlt das Element „Karte“ in der Auswahl (`requires: 'maps'`).
+- NativeCSS 1.7.1: „Größere Text- und Zeilenabstände“ (Profil „Leichter lesen“) gilt nur noch für Lesetext – Kopfzeile, Navigation, Knöpfe und das Fenster „Darstellung“ bleiben unverändert.
+- Verlangt fluid ≥ 1.0.0-beta.60 (`Klxm\Fluid\Geo`).
+
 ## 1.0.0-beta.42 – 2026-12-11
 
 - Kit NativeCSS: Das Fenster „Darstellung“ (Einstellungen für Besucher) kommt mit NativeCSS 1.7.0. Es ist kompakter und beginnt mit Profilen: „Wie mein Gerät“, „Besser sehen“, „Leichter lesen“, „Ruhige Seite“ und „Mit Tastatur“. Unter „Selbst einstellen“ lassen sich Farbe, Text und Bedienung einzeln anpassen; ein angepasstes Profil ist markiert.

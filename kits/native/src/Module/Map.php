@@ -8,7 +8,7 @@ use Klxm\Fluid\Field\Choice;
 use Klxm\Fluid\Field\Geo;
 use Klxm\Fluid\Field\Text;
 use Klxm\FluidPlus\Kit\Native\FluidBlock;
-use Klxm\Fluid\Maps\Maps;
+use Klxm\FluidPlus\Kit\Native\MapView;
 use Redaxo\Core\Content\AsModule;
 use Redaxo\Core\Translation\Translatable;
 
@@ -18,6 +18,7 @@ use Redaxo\Core\Translation\Translatable;
     group: new Translatable('fluid_block_group_website'),
     help: new Translatable('fluid_block_map_help'),
     nestable: true,
+    requires: 'maps',
 )]
 final class Map extends FluidBlock
 {
@@ -79,24 +80,34 @@ final class Map extends FluidBlock
     #[Choice(
         new Translatable('fluid_field_height'),
         required: true,
-        choices: static function (): array { return Maps::choices('height'); },
+        choices: static function (): array { return MapView::heights(); },
         width: 'half',
     )]
     public string $height = 'm';
 
     #[Choice(
         new Translatable('fluid_block_map_style'),
-        choices: static function (): array { return Maps::choices('style'); },
+        choices: static function (): array { return MapView::styles(); },
         width: 'half',
     )]
     public string $style = 'liberty';
 
-    #[Checkbox(
-        new Translatable('fluid_block_map_click'),
+    #[Choice(
+        new Translatable('fluid_plus_map_theme'),
+        choices: static function (): array { return MapView::themes(); },
         width: 'half',
     )]
-    public bool $click = false;
+    public string $theme = 'auto';
 
-    #[Checkbox(new Translatable('fluid_block_map_route'))]
+    #[Checkbox(
+        new Translatable('fluid_block_map_route'),
+        width: 'half',
+    )]
     public bool $route = true;
+
+    #[Checkbox(
+        new Translatable('fluid_plus_map_fullscreen'),
+        width: 'half',
+    )]
+    public bool $fullscreen = false;
 }

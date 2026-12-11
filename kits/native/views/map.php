@@ -1,8 +1,8 @@
 <?php
-use Klxm\Fluid\Maps\Maps;
+use Klxm\FluidPlus\Kit\Native\MapView;
 
-/** Karte (Kopf im Kit-Stil, Ausgabe Klxm\Fluid\Maps\Maps). @var \Klxm\Fluid\Block $b  @var array $d */ ?>
+/** Karte (Kopf im Kit-Stil, Ausgabe über klxm/maps). @var \Klxm\Fluid\Block $b  @var array $d */ ?>
 <div class="wrap">
   <?= fluid_head($b) ?>
-  <?= Maps::renderBlock($d) ?>
+  <?= MapView::render($d) ?>
 </div>

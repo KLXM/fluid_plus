@@ -85,7 +85,7 @@ final class NcssUpdate
         'components/tag.css', 'components/stat.css', 'components/empty-state.css', 'components/spinner.css', 'components/kbd.css',
         'components/floating-label.css', 'components/segmented.css', 'components/rating.css', 'components/dropzone.css',
         'components/countdown.css', 'components/back-to-top.css', 'components/app-shell.css',
-        // <ncss-map>: fluid has its own map block (MapLibre, proxy, no consent) – vendor/maplibre is not copied
+        // <ncss-map>: maps come from klxm/maps (element „Karte“) – vendor/maplibre is not copied
         'components/map.css',
         // 1.1.0 (round 2): no counterpart in fluid
         'components/pill-group.css', 'components/toolbar.css', 'components/stepper.css', 'components/comments.css', 'components/sortable.css',
