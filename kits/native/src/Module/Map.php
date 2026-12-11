@@ -37,6 +37,23 @@ final class Map extends FluidBlock
     public string $title = '';
 
     #[Choice(
+        new Translatable('fluid_plus_map_profile'),
+        choices: static function (): array { return MapView::profiles(); },
+        note: new Translatable('fluid_plus_map_profile_note'),
+        width: 'half',
+    )]
+    public string $profile = '';
+
+    #[Choice(
+        new Translatable('fluid_plus_map_display'),
+        required: true,
+        choices: static function (): array { return MapView::displays(); },
+        note: new Translatable('fluid_plus_map_display_note'),
+        width: 'half',
+    )]
+    public string $display = 'interactive';
+
+    #[Choice(
         new Translatable('fluid_block_map_location'),
         required: true,
         choices: ['site' => new Translatable('fluid_block_map_location_site'), 'custom' => new Translatable('fluid_block_map_location_custom')],

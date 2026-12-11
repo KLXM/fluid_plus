@@ -1,5 +1,12 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Element „Karte“: neues Feld **Kartenprofil** (Profile von maps, z. B. mit Orten aus einer Datenquelle, Suche, Filter und Liste). Mit Profil ist der eigene Ort optional – ohne ihn passt sich die Karte den Orten des Profils an; Höhe, Kartenstil und Farben kommen weiter vom Element.
+- Element „Karte“: **Darstellung „Bild (SVG, ohne JavaScript)“** – der Server zeichnet die Karte mit `Maps::staticImage()`, hell und dunkel nach dem Farbschema des Geräts, in den Farben des Designs. Gut für schnelle oder druckfertige Einbindungen.
+- Beides nur, wenn die installierte Version von maps es kann (`class_exists`/`method_exists`); vorhandene Inhalte bleiben unverändert.
+- Demo „REDAXO 6“, Seite „Karten“: Abschnitte „Viele Orte: suchen, filtern, in der Nähe“ (Profil `fluid_demo.places` aus fluid_demo), „Karte als Bild“, Barrierefreiheit/Export/Offline/Formen, „Karten im PDF“ (nur mit fluid_demo und klxm/pdf) und weitere Code-Beispiele (Datenquelle, Profil, SVG) – deutsch und englisch.
+
 ## 1.0.0-beta.43 – 2026-12-11
 
 - **Karten über das neue AddOn [maps](https://github.com/KLXM/maps)** (`klxm/maps`, jetzt Abhängigkeit). Das Element „Karte“ und die Karte im Element „Kontakt“ geben `<vectormap>` von maps aus: alle Anfragen über den eigenen Server, Kartenstile von maps, neu ein Farb-Theme, ein Knopf „Vollbild“ und „Route planen“ als Auswahl der Karten-Apps (Google Maps, Apple Karten, OpenStreetMap, Waze). Die Option „Erst nach Klick laden“ entfällt – die Karte lädt ohnehin erst, wenn sie ins Bild kommt, und ohne Kontakt zu Dritten.
