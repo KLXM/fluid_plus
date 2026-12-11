@@ -19,6 +19,7 @@ use Klxm\Fluid\InlineStyle;
 use Klxm\Fluid\Kit;
 use Klxm\FluidPlus\Kit\Native\FluidTemplate;
 use Klxm\FluidPlus\Kit\Native\NativeKit;
+use Klxm\FluidPlus\Kit\Native\PrefsLabels;
 use Klxm\Fluid\KitHead;
 use Klxm\Fluid\Settings;
 use Redaxo\Core\Content\Article;
@@ -52,7 +53,9 @@ return static function (ArticleContent $content): void {
     $prefs = (bool) setting('visitor_prefs', false);
     $prefsSettings = implode(' ', array_filter(['theme' => $design->get('dark') ? 'theme' : '', 'contrast', 'motion', 'text',
         'font' => (bool) setting('visitor_prefs_fonts', true) ? 'font' : '', 'spacing', 'links', 'focus']));
-    $prefsEl = static fn (string $class): string => '<ncss-preferences class="' . $class . '" settings="' . e($prefsSettings) . '"></ncss-preferences>';
+    // texts formal and in the language of the page (PrefsLabels, translatable via lt())
+    $prefsLabels = $prefs ? PrefsLabels::attributes() : '';
+    $prefsEl = static fn (string $class): string => '<ncss-preferences class="' . $class . '" settings="' . e($prefsSettings) . '"' . $prefsLabels . '></ncss-preferences>';
     if (count($langs) > 2) {
         $kit->markUsed('@dropdown');
     }

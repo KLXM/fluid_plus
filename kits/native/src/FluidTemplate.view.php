@@ -5,6 +5,7 @@ use Yakamara\YRewrite\YRewrite;
 use Klxm\FluidPlus\News\News;
 use Klxm\Fluid\Kit;
 use Klxm\FluidPlus\Kit\Native\FluidTemplate;
+use Klxm\FluidPlus\Kit\Native\PrefsLabels;
 use Klxm\Fluid\KitHead;
 use Klxm\Fluid\Settings;
 use Redaxo\Core\Content\Article;
@@ -41,8 +42,10 @@ return static function (ArticleContent $content): void {
     // kit „NativeCSS“), tokens and effect on fluid in css/prefs.css, class bridge js/prefs-theme.js
     $prefs = KitHead::visitorPreferences();
     $prefsFonts = $prefs && (bool) setting('visitor_prefs_fonts', true);
+    // texts formal and in the language of the page (PrefsLabels, translatable via lt())
+    $prefsLabels = $prefs ? PrefsLabels::attributes() : '';
     $prefsEl = static fn (string $class): string => '<ncss-preferences class="' . $class . '" settings="'
-        . e(implode(' ', array_filter([$design->get('dark') ? 'theme' : '', 'contrast', 'motion', 'text', $prefsFonts ? 'font' : '', 'spacing', 'links', 'focus']))) . '"></ncss-preferences>';
+        . e(implode(' ', array_filter([$design->get('dark') ? 'theme' : '', 'contrast', 'motion', 'text', $prefsFonts ? 'font' : '', 'spacing', 'links', 'focus']))) . '"' . $prefsLabels . '></ncss-preferences>';
     $header = (string) $design->get('header') ?: 'inline';
     $footer = (string) $design->get('footer') ?: 'columns';
     $navItem = static function (array $m): string {

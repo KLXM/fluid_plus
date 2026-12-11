@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta.42 – 2026-12-11
+
+- Kit NativeCSS: Das Fenster „Darstellung“ (Einstellungen für Besucher) kommt mit NativeCSS 1.7.0. Es ist kompakter und beginnt mit Profilen: „Wie mein Gerät“, „Besser sehen“, „Leichter lesen“, „Ruhige Seite“ und „Mit Tastatur“. Unter „Selbst einstellen“ lassen sich Farbe, Text und Bedienung einzeln anpassen; ein angepasstes Profil ist markiert.
+- Die Texte des Fensters stehen deutsch in der Sie-Form und laufen über `lt()`: Englisch liegt in `kits/native/lang/site/en.php`, weitere Sprachen über `lang/site/{code}.php` oder den Extension Point `FLUID_SITE_TRANSLATIONS`.
+- NativeCSS 1.7.0 liegt im Kit (`assets/ncss`), darunter die neue Morph-Variante `ncss-morph--auto` (noch ohne Element).
+
 ## 1.0.0-beta.41 – 2026-12-08
 
 - Backend fluid → MCP: Neue Zugangsschlüssel legt man über den Knopf „Neuer Schlüssel“ im Kopf der Schlüssel-Liste an. Das Formular öffnet im Dialog des Kerns statt in einem eigenen Bereich unten auf der Seite.
