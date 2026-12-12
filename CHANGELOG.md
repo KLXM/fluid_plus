@@ -1,8 +1,8 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.44 – 2026-12-12
 
-- MCP: Schreiben startet die Arbeitsversion mit dem Live-Stand (`ArticleRevision::prepare()`), „unveröffentlichte Änderungen“ kommen vom Core (`ArticleRevision::hasChanges()`). Verlangt fluid mit der Arbeitsversion des Cores (REDAXO-Core #6852).
+- MCP: Schreiben startet die Arbeitsversion mit dem Live-Stand (`ArticleRevision::prepare()`), „unveröffentlichte Änderungen“ kommen vom Core (`ArticleRevision::hasChanges()`). Verlangt fluid ≥ 1.0.0-beta.61 (Arbeitsversion des Cores, REDAXO-Core #6852).
 - Demo „REDAXO 6“, Seite „Karten“: Knopf „maps auf GitHub“ und Link „pdf auf GitHub“.
 - Element „Karte“: neues Feld **Kartenprofil** (Profile von maps, z. B. mit Orten aus einer Datenquelle, Suche, Filter und Liste). Mit Profil ist der eigene Ort optional – ohne ihn passt sich die Karte den Orten des Profils an; Höhe, Kartenstil und Farben kommen weiter vom Element.
 - Element „Karte“: **Darstellung „Bild (SVG, ohne JavaScript)“** – der Server zeichnet die Karte mit `Maps::staticImage()`, hell und dunkel nach dem Farbschema des Geräts, in den Farben des Designs. Gut für schnelle oder druckfertige Einbindungen.
