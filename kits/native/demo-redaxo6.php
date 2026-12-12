@@ -1492,7 +1492,7 @@ php bin/console migrate']]]],
             'slug' => 'karten', 'title' => 'Karten', 'menu' => true, 'parent' => 'plus',
             'blocks' => [
                 ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'fluid plus · Karten',
-                    'title' => 'Karten *in den Farben der Website*', 'text' => 'Das Element „Karte“ nutzt das AddOn maps: scharfe Vektorkarten, die sich dem Design anpassen – hell und dunkel, ohne Kontakt zu Dritten.']],
+                    'title' => 'Karten *in den Farben der Website*', 'text' => 'Das Element „Karte“ nutzt das AddOn maps: scharfe Vektorkarten, die sich dem Design anpassen – hell und dunkel, ohne Kontakt zu Dritten.', 'button_label' => 'maps auf GitHub', 'button_link' => 'https://github.com/KLXM/maps']],
                 ['type' => 'map', 'data' => ['eyebrow' => 'Theme „Passend zur Website“', 'title' => 'Köln, Dom',
                     'location' => 'custom', 'point' => '50.941278, 6.958281', 'label' => 'Kölner Dom', 'address' => 'Domkloster 4, Köln', 'zoom' => '16', 'height' => 'l',
                     'style' => 'liberty', 'theme' => 'auto', 'route' => true, 'fullscreen' => true]],
@@ -1525,7 +1525,7 @@ php bin/console migrate']]]],
                 ...(class_exists(Klxm\FluidDemo\Places\DirectionsPdf::class) && Klxm\FluidDemo\Places\DirectionsPdf::available() ? [
                     ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => 'maps + pdf', 'title' => 'Karten im PDF', 'intro' => '', 'meta' => '',
                         'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                        'text' => '<p>Dieselben SVG-Karten landen auch im PDF: Das AddOn pdf setzt sie mit dompdf scharf in das Dokument, ohne Kartendienst. Das Beispiel zeigt eine Anfahrt zum Dom und die fünf nächsten Orte aus der Tabelle.</p><p><a href="/index.php?rex-api-call=fluid_demo_pdf&amp;lang=de">Als PDF herunterladen</a></p>']],
+                        'text' => '<p>Dieselben SVG-Karten landen auch im PDF: Das AddOn pdf setzt sie mit dompdf scharf in das Dokument, ohne Kartendienst. Das Beispiel zeigt eine Anfahrt zum Dom und die fünf nächsten Orte aus der Tabelle.</p><p><a href="/index.php?rex-api-call=fluid_demo_pdf&amp;lang=de">Als PDF herunterladen</a> · <a href="https://github.com/KLXM/pdf">pdf auf GitHub</a></p>']],
                 ] : []),
                 ['type' => 'code', 'tunes' => ['background' => 'muted'], 'data' => ['eyebrow' => 'Für Entwickler', 'title' => 'maps in eigenen Modulen und AddOns', 'intro' => 'Dieselben Karten gibt es auch ohne fluid: als Tag im Template, in PHP und als Feld für Module und YForm.', 'note' => 'Mehr im README von maps, dazu eine Spielwiese im Backend unter „Karten“.', 'items' => [
                     ['file' => 'Template', 'lang' => 'html', 'code' => '<vectormap lat="51.43" lng="6.77" zoom="14" marker-list></vectormap>'],
