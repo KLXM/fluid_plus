@@ -236,6 +236,8 @@ final class Content
         }
         // Edit lock: keys without a person count as foreign
         EditLock::assert($a, $this->access->user->id ?? false);
+        // the working version starts with the live content before the first change (core: ArticleRevision::prepare)
+        FluidAddon::prepare($a->id, $a->languageId);
     }
 
     private function slice(Article $a, int $id): ArticleSlice
@@ -445,11 +447,6 @@ final class Content
 
     private function hasDraft(Article $a): bool
     {
-        $sig = static fn (int $rev): string => md5((string) json_encode(Sql::factory()->getArray(
-            'SELECT module, data, status FROM rex_article_slice WHERE article_id = ? AND language_id = ? AND revision = ? ORDER BY content_section_id, priority',
-            [$a->id, $a->languageId, $rev],
-        )));
-
-        return $sig(ArticleRevision::WORK) !== $sig(ArticleRevision::LIVE);
+        return ArticleRevision::hasChanges($a->id, $a->languageId);
     }
 }
