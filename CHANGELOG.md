@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Demo „REDAXO 6“: News „Neu seit Ende November: Karten, PDF, Video.js – und die Arbeitsversion im Core“ (deutsch und englisch) mit Bild `fluid-karten.jpg`.
+
 ## 1.0.0-beta.44 – 2026-12-12
 
 - MCP: Schreiben startet die Arbeitsversion mit dem Live-Stand (`ArticleRevision::prepare()`), „unveröffentlichte Änderungen“ kommen vom Core (`ArticleRevision::hasChanges()`). Verlangt fluid ≥ 1.0.0-beta.61 (Arbeitsversion des Cores, REDAXO-Core #6852).
