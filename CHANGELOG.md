@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.45 – 2026-12-16
 
 - Demo „REDAXO 6“: News „Neu seit Ende November: Karten, PDF, Video.js – und die Arbeitsversion im Core“ (deutsch und englisch) mit Bild `fluid-karten.jpg`.
 
