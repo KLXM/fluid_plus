@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-beta.46 – unveröffentlicht
+
+- Schriften des Kits NativeCSS kommen über das neue AddOn klxm/fonts (mit fluid ≥ 1.0.0-beta.62): geladen erst, wenn sie gebraucht werden, ausgeliefert von der eigenen Domain.
+- Demo „REDAXO 6“: neue Seite **„Schriften“** im Bereich plus (deutsch und englisch) – Schriftsuche im Style-Editor mit Live-Vorschau, eigene Schriften mit Web-Prüfung, *System › Schriften*; Bilder `fluid-schriften-suche.jpg` und `fluid-schriften-system.jpg`. Die Übersicht „plus“ verlinkt sie.
+
 ## 1.0.0-beta.45 – 2026-12-16
 
 - Demo „REDAXO 6“: News „Neu seit Ende November: Karten, PDF, Video.js – und die Arbeitsversion im Core“ (deutsch und englisch) mit Bild `fluid-karten.jpg`.

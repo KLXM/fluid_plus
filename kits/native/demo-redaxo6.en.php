@@ -1463,4 +1463,46 @@ Kits are Composer packages of their own',
     '<ul><li><strong>Als Bild:</strong> Mit der Darstellung „Bild“ zeichnet der Server die Karte als SVG – ohne JavaScript, schnell geladen, scharf beim Drucken und hell oder dunkel nach dem Farbschema des Geräts.</li><li><strong>Barrierefrei:</strong> Die Orte sind mit der Tastatur erreichbar (Tab, Pfeiltasten, Enter, Esc), Such- und Filterergebnisse werden angesagt, und jede Karte mit Orten bringt eine Textfassung für Screenreader mit.</li><li><strong>Export:</strong> „Karte als Bild speichern“ legt ein PNG mit Quellenangabe ab – praktisch für Präsentationen.</li><li><strong>Offline-Karten:</strong> Mit einer PMTiles-Datei kommen Kacheln, Schriften und Symbole komplett vom eigenen Server. Den Ausschnitt erstellt ein Assistent im Backend – Ort suchen, Zoomstufen wählen, herunterladen.</li><li><strong>Formen:</strong> Das Ortsfeld zeichnet auch Flächen, Linien und Kreise – etwa ein Liefergebiet. Ob eine Adresse darin liegt, prüft maps auf dem Server.</li></ul>' => '<ul><li><strong>As an image:</strong> With the display “Image” the server draws the map as SVG – without JavaScript, quick to load, sharp in print and light or dark following the colour scheme of the device.</li><li><strong>Accessible:</strong> The places can be reached with the keyboard (Tab, arrow keys, Enter, Esc), search and filter results are announced, and every map with places brings a text version for screen readers.</li><li><strong>Export:</strong> “Save map as image” stores a PNG with attribution – handy for presentations.</li><li><strong>Offline maps:</strong> With a PMTiles file, tiles, fonts and symbols come entirely from your own server. An assistant in the backend creates the extract – search a place, choose zoom levels, download.</li><li><strong>Shapes:</strong> The location field also draws areas, lines and circles – a delivery area, for example. Whether an address lies inside, maps checks on the server.</li></ul>',
     'Karten im PDF' => 'Maps in a PDF',
     '<p>Dieselben SVG-Karten landen auch im PDF: Das AddOn pdf setzt sie mit dompdf scharf in das Dokument, ohne Kartendienst. Das Beispiel zeigt eine Anfahrt zum Dom und die fünf nächsten Orte aus der Tabelle.</p><p><a href="/index.php?rex-api-call=fluid_demo_pdf&amp;lang=de">Als PDF herunterladen</a> · <a href="https://github.com/KLXM/pdf">pdf auf GitHub</a></p>' => '<p>The same SVG maps also go into a PDF: the pdf addon places them sharply in the document with dompdf, without a map service. The example shows directions to the cathedral and the five nearest places from the table.</p><p><a href="/index.php?rex-api-call=fluid_demo_pdf&amp;lang=en">Download as PDF</a> · <a href="https://github.com/KLXM/pdf">pdf on GitHub</a></p>',
+    // Page „Schriften“
+    'Schriften' => 'Fonts',
+    'fluid plus · Schriften' => 'fluid plus · Fonts',
+    'Jede Schrift, *vom eigenen Server*' => 'Every font, *from your own server*',
+    'Im Style-Editor die passende Schrift finden, mit eigenem Probetext vergleichen und mit einem Klick laden – aus fast 2.000 freien Schriften oder der eigenen Hausschrift. Besucher laden nie etwas bei Google.' => 'Find the right font in the style editor, compare it with your own sample text and load it with one click – from almost 2,000 free fonts or your own corporate typeface. Visitors never load anything from Google.',
+    'fonts auf GitHub' => 'fonts on GitHub',
+    'Im Style-Editor' => 'In the style editor',
+    'Suchen, vergleichen, wählen.' => 'Search, compare, choose.',
+    '<p>Neben jedem Schrift-Feld im Design öffnet die Lupe die Schriftsuche. Jede Karte zeigt die Schrift mit Ihrem Probetext – geladen erst, wenn die Karte sichtbar wird.</p><p>Ein Klick lädt die Schrift auf den Server und setzt sie ins Feld; die Seite zeigt sie sofort. Danach steht sie in allen Schrift-Feldern bereit.</p>' => '<p>Next to every font field in the design, the magnifier opens the font search. Each card shows the font with your sample text – loaded only when the card becomes visible.</p><p>One click loads the font onto the server and puts it into the field; the page shows it right away. After that it is available in all font fields.</p>',
+    'Filter nach Art: Serifenlos, Serifen, Auffällig, Handschrift, Festbreite
+Nur variable Schriften oder nur mit Kursiv
+Live-Vorschau mit eigenem Probetext' => 'Filter by kind: sans serif, serif, display, handwriting, monospace
+Variable fonts only or with italic only
+Live preview with your own sample text',
+    'Wie Design funktioniert' => 'How design works',
+    'Was dahintersteckt' => 'What is behind it',
+    'Schriften, die nur kommen, wenn sie gebraucht werden.' => 'Fonts that only arrive when they are needed.',
+    'Ohne Google' => 'Without Google',
+    'Der Server holt Katalog und Dateien einmal über den eigenen Proxy. Besucher und Redaktion haben nie Kontakt zu Google.' => 'The server fetches catalog and files once through its own proxy. Visitors and editors never contact Google.',
+    'Kits melden ihren Bedarf' => 'Kits report what they need',
+    'Jedes Kit nennt seine Schriften. Fehlende kommen bei der Installation oder beim Wechsel des Kits – nichts liegt auf Vorrat herum.' => 'Every kit names its fonts. Missing ones arrive on installation or when switching kits – nothing is stocked just in case.',
+    'Eigene Hausschrift' => 'Your corporate typeface',
+    'Lizenzierte Schriften als woff2, woff, ttf oder otf hochladen – auch als ZIP. Eine CSS-Datei braucht es nicht.' => 'Upload licensed fonts as woff2, woff, ttf or otf – also as a ZIP. No CSS file needed.',
+    'Geprüft für das Web' => 'Checked for the web',
+    'Jede hochgeladene Datei wird geprüft: Format, Aufbau, Zeichenzuordnung und ob der Hersteller das Einbetten erlaubt.' => 'Every uploaded file is checked: format, structure, character mapping and whether the vendor allows embedding.',
+    'Aufräumen' => 'Clean up',
+    'Schriften, die keine Seite mehr nutzt, verschwinden mit einem Klick. Eigene Schriften bleiben, bis sie jemand entfernt.' => 'Fonts no page uses any more disappear with one click. Own fonts stay until someone removes them.',
+    'Lizenz dabei' => 'License included',
+    'Nur freie Lizenzen aus dem Katalog; der Lizenztext liegt als LICENSE.txt neben jeder Schrift.' => 'Only free licenses from the catalog; the license text sits next to every font as LICENSE.txt.',
+    'System › Schriften' => 'System › Fonts',
+    '<p>Admins sehen alle installierten Schriften mit Vorschau, Lizenz, Größe je Seite und wer sie braucht. Hier laden sie eigene Schriften hoch, installieren fehlende und entfernen, was niemand mehr nutzt.</p><p>Fehlt einer Hausschrift die CSS-Datei, liest das AddOn Stärke, Stil und variable Achse aus den Dateien selbst und schreibt die Regeln dazu.</p>' => '<p>Admins see all installed fonts with preview, license, size per page and who needs them. Here they upload own fonts, install missing ones and remove what nobody uses any more.</p><p>If a corporate typeface comes without a CSS file, the add-on reads weight, style and variable axis from the files itself and writes the rules.</p>',
+    'Web-Prüfung jeder Datei
+Lizenz bestätigen, Lizenztext als LICENSE.txt
+Auch für Projekte ohne fluid' => 'Web check of every file
+Confirm the license, license text as LICENSE.txt
+Also for projects without fluid',
+    'Was die Web-Prüfung abweist' => 'What the web check rejects',
+    '<ul><li><strong>Keine Schrift:</strong> Dateien, die nur so heißen – geprüft wird die Signatur, nicht die Endung.</li><li><strong>Beschädigt:</strong> unvollständige Dateien und fehlende Tabellen oder Umrisse.</li><li><strong>Symbolschriften:</strong> ohne Unicode-Zuordnung stünden statt Buchstaben Symbole auf der Seite.</li><li><strong>Einbetten verboten:</strong> Schriften, deren Hersteller das Einbetten untersagt.</li></ul><p>Hinweise statt Ablehnung gibt es bei unkomprimierten TTF- und OTF-Dateien und bei sehr großen Dateien – dort lädt woff2 meist deutlich schneller.</p>' => '<ul><li><strong>Not a font:</strong> files that are only named like one – the signature is checked, not the extension.</li><li><strong>Damaged:</strong> incomplete files and missing tables or outlines.</li><li><strong>Symbol fonts:</strong> without a Unicode mapping the page would show symbols instead of letters.</li><li><strong>Embedding forbidden:</strong> fonts whose vendor prohibits embedding.</li></ul><p>Uncompressed TTF and OTF files and very large files get a note instead of a rejection – woff2 usually loads much faster.</p>',
+    'Schriften im Kit und im eigenen Code' => 'Fonts in the kit and in your own code',
+    'Das AddOn fonts kennt fluid nicht und läuft in jedem REDAXO-6-Projekt.' => 'The fonts add-on does not know fluid and runs in every REDAXO 6 project.',
+    'Mehr im README von fonts.' => 'More in the README of fonts.',
+    'Fast 2.000 freie Schriften oder die eigene Hausschrift – vom eigenen Server, mit Live-Vorschau im Style-Editor.' => 'Almost 2,000 free fonts or your own corporate typeface – from your own server, with a live preview in the style editor.',
 ];
