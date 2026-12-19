@@ -83,7 +83,7 @@ $values = static function (array $l, array $d, array $rest) use ($colorKeys): ar
 
     return $v + $rest;
 };
-// IBM Plex Mono for labels, figures and code (self-hosted in fluid, assets/fonts/ibm-plex-mono) – preset „Oranje“
+// IBM Plex Mono for labels, figures and code (installed on demand by klxm/fonts) – preset „Oranje“
 $design['fonts']['ibm-plex-mono'] = ['label' => 'IBM Plex Mono', 'stack' => '"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',
     'fontsource' => 'ibm-plex-mono', 'variable' => false, 'weights' => [400, 500]];
 $design['presets'] = [

@@ -232,7 +232,7 @@ $design = [
         ]],
     ],
 
-    // Fonts: 'fontsource' = installed by the font manager (Core\Fonts, fonts:sync; self-hosted, no external requests) – variable fonts: one download for all weights
+    // Fonts: 'fontsource' = installed on demand by klxm/fonts (fonts:sync; self-hosted, no requests from the browser) – variable fonts: one download for all weights
     'fonts' => [
         'inter' => ['label' => $t('font_inter'), 'stack' => 'Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', 'fontsource' => 'inter'],
         'instrument-sans' => ['label' => $t('font_instrument_sans'), 'stack' => '"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif', 'fontsource' => 'instrument-sans'],
