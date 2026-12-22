@@ -2093,6 +2093,21 @@ vollständig: Module, Templates, Schema'],
             ],
         ],
 
+        // ------------------------------------------------------------------ Post: new media pool of the core (fluid beta.62)
+        [
+            'slug' => 'medienpool-core', 'title' => 'Der neue Medienpool im Core – und unsere AddOns ziehen mit', 'parent' => 'neuigkeiten',
+            'post' => ['date' => '2026-12-22', 'author' => 'KLXM Crossmedia', 'image' => 'fluid-medienpool-core.jpg', 'tags' => 'fluid, fluid plus, Neu', 'excerpt' => 'Neuer Medienpool mit Fokuspunkt, Kacheln und Suche über alle Metadaten. image_editor, quickbar und video_editor nutzen ihn, SEO-Angaben gelten jetzt je Sprache.'],
+            'blocks' => [
+                ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Der REDAXO-Core hat seinen Medienpool neu gebaut. Unsere AddOns ziehen mit – und werden dabei kleiner, weil der Core vieles jetzt selbst kann.</p>']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Der neue Medienpool</h2><p>Der Medienpool öffnet sich als Fenster über der Seite, aus der du kommst. Neu im Core:</p><ul><li><strong>Kategorien als Baum</strong>, Medien als Liste oder Kacheln</li><li><strong>Reiter je Art:</strong> Bilder, Videos, Audio, Dokumente</li><li><strong>Suche über alle Metadaten</strong>, auch Alternativtexte; <code>type:pdf</code> filtert nach Endung</li><li><strong>Mehrere Dateien auf einmal</strong> hochladen, per Drag &amp; Drop</li><li><strong>Fokuspunkt</strong> für jedes Bild</li></ul>']],
+                ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Ein Fokuspunkt für alle', 'text' => '<p>Der Fokuspunkt gehört jetzt dem Core: ins Bild klicken, und zugeschnittene Formate schneiden um diesen Punkt.</p><p><a href="https://github.com/KLXM/image_editor">image_editor</a> nutzt ihn statt eines eigenen – im Backend wie auf der Website. Gedrehte oder zugeschnittene Bilder rechnet er richtig um. Vorhandene Fokuspunkte übernimmt das Update automatisch.</p>', 'image' => 'fluid-medienpool-fokus.jpg', 'ratio' => '4:3', 'split' => 'even']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'quickbar und video_editor', 'text' => '<ul><li><strong><a href="https://github.com/KLXM/quickbar">quickbar</a></strong> sucht Medien mit der Suche des Cores, also über alle Metadaten – im Medienpool-Fenster und mit <code>m:</code> in der Befehlspalette. Eigene Sortierung und Blättern sind entfallen, das macht jetzt der Core.</li><li><strong><a href="https://github.com/KLXM/video_editor">video_editor</a></strong> zeigt laufende Video-Aufträge wieder über der Medienliste, auch im Fenster.</li></ul>', 'image' => 'fluid-quickbar-mediensuche.jpg', 'ratio' => '4:3', 'split' => 'even']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>SEO je Sprache</h2><p>yrewrite speichert Titel, Beschreibung, Adresse und „nicht indexieren“ jetzt je Sprache. fluid zieht mit: Seiteneinstellungen, Suche und Import arbeiten je Sprache.</p>']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Außerdem</h2><ul><li><strong>Ruhigeres Spaltenraster:</strong> feine, durchgehende Linien statt Strichelung.</li><li><strong>Vorschlag an den Core:</strong> Uploads in Teilen für große Dateien, nutzbar für alle AddOns (<a href="https://github.com/redaxo/core/issues/6905">Issue #6905</a>).</li></ul><p>Neue Versionen: fluid 1.0.0-beta.62, fluid plus beta.46, image_editor beta.6, quickbar beta.15, video_editor beta.9. Sie verlangen den Core-Stand vom 22. Dezember.</p>']],
+                $cta,
+            ],
+        ],
+
         // ------------------------------------------------------------------ Post: proxy, fonts, core of 21 Dec (fluid beta.62)
         [
             'slug' => 'proxy-schriften-core', 'title' => 'Neu: ein Proxy für alles Externe, Schriften vom eigenen Server – und fluid auf dem neuen Core', 'parent' => 'neuigkeiten',

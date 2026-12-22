@@ -1,7 +1,9 @@
 # Changelog
 
-## 1.0.0-beta.46 – unveröffentlicht
+## 1.0.0-beta.46 – 2026-12-22
 
+- Demo „REDAXO 6“: neuer News-Beitrag „Der neue Medienpool im Core – und unsere AddOns ziehen mit“ (deutsch und englisch), Bilder `fluid-medienpool-core.jpg`, `fluid-medienpool-fokus.jpg` und `fluid-quickbar-mediensuche.jpg`.
+- **Verlangt** klxm/fluid ≥ 1.0.0-beta.62.
 - Suche: „nicht indexieren“ aus yrewrite gilt je Sprache (yrewrite #640, `rex_article_translation`).
 - Demo „REDAXO 6“: neuer News-Beitrag „Neu: ein Proxy für alles Externe, Schriften vom eigenen Server – und fluid auf dem neuen Core“ (deutsch und englisch), Bilder `fluid-proxy-system.jpg` und `fluid-backend-spalten-core.jpg`.
 - Schriften des Kits NativeCSS kommen über das neue AddOn klxm/fonts (mit fluid ≥ 1.0.0-beta.62): geladen erst, wenn sie gebraucht werden, ausgeliefert von der eigenen Domain.
