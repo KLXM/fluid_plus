@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.47 – unveröffentlicht
+
+- Kit NativeCSS: Schriften des Style-Editors als Textformate – „Wie Überschriften“, „Wie Fließtext“, „Wie Code“ im Menü „Textformat“ (Gruppe „Schrift“), sie ändern sich mit dem Design (fluid ≥ 1.0.0-beta.63).
+
 ## 1.0.0-beta.46 – 2026-12-22
 
 - Demo „REDAXO 6“: neuer News-Beitrag „Der neue Medienpool im Core – und unsere AddOns ziehen mit“ (deutsch und englisch), Bilder `fluid-medienpool-core.jpg`, `fluid-medienpool-fokus.jpg` und `fluid-quickbar-mediensuche.jpg`.

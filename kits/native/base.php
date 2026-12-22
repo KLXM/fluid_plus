@@ -22,6 +22,9 @@ return [
             'c-success' => $t('c_success'), 'c-warning' => $t('c_warning'), 'c-danger' => $t('c_danger')],
         'lists' => ['check' => ['label' => $t('check'), 'list' => 'ul']],
         'links' => ['btn btn--primary' => $t('btn'), 'btn btn--secondary' => $t('btn_secondary')],
+        // fonts of the style editor as text formats (Klxm\Fluid\TextFormats): change with the design
+        'design' => ['font_head' => I18n::rawMsg('fluid_text_font_head'), 'font_body' => I18n::rawMsg('fluid_text_font_body'),
+            'font_mono' => I18n::rawMsg('fluid_text_font_mono')],
     ],
     // Style editor: colors, fonts, shape, header & footer, presets (Klxm\Fluid\Design)
     'design' => require __DIR__ . '/design.php',
