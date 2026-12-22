@@ -1,9 +1,10 @@
 # Changelog
 
-## 1.0.0-beta.47 – unveröffentlicht
+## 1.0.0-beta.47 – 2026-12-22
 
 - Kit NativeCSS: Schriften des Style-Editors als Textformate – „Wie Überschriften“, „Wie Fließtext“, „Wie Code“ im Menü „Textformat“ (Gruppe „Schrift“), sie ändern sich mit dem Design (fluid ≥ 1.0.0-beta.63).
-- Kit NativeCSS: Die Textfarben (Akzent, zweite Markenfarbe, gedämpft, Grün, Orange, Rot) zeigen im Menü einen Farbkreis, Akzent und Markenfarben in den Werten des Designs.
+- Demo: neuer Beitrag „Schriften und Farben des Designs im Texteditor“ (deutsch und englisch).
+- Kit NativeCSS: Die Textfarben (Akzent, zweite Markenfarbe, gedämpft, Erfolg, Warnung, Gefahr) zeigen im Menü einen Farbkreis, Akzent und Markenfarben in den Werten des Designs.
 
 ## 1.0.0-beta.46 – 2026-12-22
 

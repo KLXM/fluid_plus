@@ -2093,6 +2093,20 @@ vollständig: Module, Templates, Schema'],
             ],
         ],
 
+        // ------------------------------------------------------------------ Post: design fonts and colours in the text editor (fluid beta.63)
+        [
+            'slug' => 'textformate-design', 'title' => 'Schriften und Farben des Designs im Texteditor', 'parent' => 'neuigkeiten',
+            'post' => ['date' => '2026-12-22', 'author' => 'KLXM Crossmedia', 'image' => 'fluid-textformate-menue.jpg', 'tags' => 'fluid, fluid plus, Neu', 'excerpt' => 'Im Texteditor stehen jetzt die Schriften und Farben aus dem Style-Editor – mit Farbkreisen im Menü. Ändert sich das Design, ändert sich der Text mit.'],
+            'blocks' => [
+                ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Eine Überschrift im Fließtext, ein Wort in der Akzentfarbe: Bisher ging das nur mit festen Klassen, die das Design nicht kannten. Jetzt kommen Schriften und Farben direkt aus dem Style-Editor – und ziehen mit, wenn sich das Design ändert.</p>']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Schrift und Farbe aus dem Design', 'text' => '<p>Das Menü „Textformat“ hat zwei neue Gruppen:</p><ul><li><strong>Schrift:</strong> „Wie Überschriften“, „Wie Fließtext“, „Wie Code“ – die Schriften, die im Style-Editor eingestellt sind.</li><li><strong>Farbe:</strong> Akzent, zweite Markenfarbe, gedämpft und Farben für Erfolg, Warnung und Gefahr.</li></ul><p>Vor jeder Farbe steht ein Kreis in ihrer aktuellen Farbe. Formate einer Gruppe ersetzen sich: Ein Text hat eine Schrift und eine Farbe, nicht mehrere übereinander.</p>', 'image' => 'fluid-textformate-farben.jpg', 'ratio' => '3:4', 'split' => 'even']],
+                ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Gespeichert wird nur die Bedeutung', 'text' => '<p>Im Text steht keine Farbe und keine Schrift, sondern eine Klasse, die auf das Design zeigt. Wählt jemand im Style-Editor eine neue Akzentfarbe oder eine andere Überschriftenschrift, ändert sich jeder so ausgezeichnete Text mit – auf allen Seiten, ohne ihn anzufassen.</p><p>Farben, die mit den aktuellen Werten zu wenig Kontrast hätten, bietet der Editor gar nicht erst an. Und im Backend sieht der Editor aus wie die Website: mit ihren Schriften und Farben.</p>', 'image' => 'fluid-textformate-text.jpg', 'ratio' => '3:2', 'split' => 'even']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Für Entwickler</h2><p>Die Bausteine dafür stecken in <a href="https://github.com/KLXM/tiptap">tiptap</a> und stehen jedem AddOn und Theme offen, auch ohne fluid:</p><ul><li><strong>Gruppen</strong> (<code>group</code>): Formate unter einer Überschrift, Textformate einer Gruppe ersetzen sich.</li><li><strong>Farbkreise</strong> (<code>swatch</code>): eine Farbe für den Kreis im Menü – CSP-tauglich, ohne <code>style</code>-Attribut.</li><li><strong>CSS für Formate</strong> (<code>stylesheets()</code>): Der Editor lädt das CSS des Themes, Formate und Menü sehen aus wie auf der Website.</li></ul><p>In einem fluid-Kit genügt eine Zeile: <code>\'design\' => [\'font_head\', \'accent\']</code> unter <code>text</code> macht Tokens des Style-Editors zu Textformaten. Die Doku von tiptap (Abschnitt „Gruppen und CSS“) und von fluid (Abschnitt „Formate aus dem Design“) zeigt Beispiele.</p>']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p>Neue Versionen: tiptap 1.0.0-beta.21 mit TipTap 3.35.3, fluid 1.0.0-beta.63, fluid plus beta.47.</p>']],
+                $cta,
+            ],
+        ],
+
         // ------------------------------------------------------------------ Post: new media pool of the core (fluid beta.62)
         [
             'slug' => 'medienpool-core', 'title' => 'Der neue Medienpool im Core – und unsere AddOns ziehen mit', 'parent' => 'neuigkeiten',
