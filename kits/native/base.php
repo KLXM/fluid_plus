@@ -18,8 +18,15 @@ return [
         'paragraphs' => ['t-lead' => $t('t-lead'), 't-small' => $t('t-small'), 't-note' => $t('t-note'), 't-tip' => $t('t-tip'),
             't-warn' => $t('t-warn'), 't-kicker' => $t('t-kicker'), 't-center' => $t('t-center')],
         'headings' => ['h-display' => $t('h-display')],
-        'colors' => ['c-accent' => $t('c_accent'), 'c-secondary' => $t('c_secondary'), 'c-muted' => $t('c_muted'),
-            'c-success' => $t('c_success'), 'c-warning' => $t('c_warning'), 'c-danger' => $t('c_danger')],
+        // swatch: circle in the editor menu, a design token (current value) or a fixed color
+        'colors' => [
+            'c-accent' => ['label' => $t('c_accent'), 'swatch' => 'accent'],
+            'c-secondary' => ['label' => $t('c_secondary'), 'swatch' => 'secondary'],
+            'c-muted' => ['label' => $t('c_muted'), 'swatch' => 'muted'],
+            'c-success' => ['label' => $t('c_success'), 'swatch' => '#1A7240'],
+            'c-warning' => ['label' => $t('c_warning'), 'swatch' => '#8A4B00'],
+            'c-danger' => ['label' => $t('c_danger'), 'swatch' => '#B42318'],
+        ],
         'lists' => ['check' => ['label' => $t('check'), 'list' => 'ul']],
         'links' => ['btn btn--primary' => $t('btn'), 'btn btn--secondary' => $t('btn_secondary')],
         // fonts of the style editor as text formats (Klxm\Fluid\TextFormats): change with the design
