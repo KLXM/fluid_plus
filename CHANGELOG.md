@@ -2,6 +2,8 @@
 
 ## 1.0.0-beta.46 – unveröffentlicht
 
+- Suche: „nicht indexieren“ aus yrewrite gilt je Sprache (yrewrite #640, `rex_article_translation`).
+- Demo „REDAXO 6“: neuer News-Beitrag „Neu: ein Proxy für alles Externe, Schriften vom eigenen Server – und fluid auf dem neuen Core“ (deutsch und englisch), Bilder `fluid-proxy-system.jpg` und `fluid-backend-spalten-core.jpg`.
 - Schriften des Kits NativeCSS kommen über das neue AddOn klxm/fonts (mit fluid ≥ 1.0.0-beta.62): geladen erst, wenn sie gebraucht werden, ausgeliefert von der eigenen Domain.
 - Demo „REDAXO 6“: neue Seite **„Schriften“** im Bereich plus (deutsch und englisch) – Schriftsuche im Style-Editor mit Live-Vorschau, eigene Schriften mit Web-Prüfung, *System › Schriften*; Bilder `fluid-schriften-suche.jpg` und `fluid-schriften-system.jpg`. Die Übersicht „plus“ verlinkt sie.
 

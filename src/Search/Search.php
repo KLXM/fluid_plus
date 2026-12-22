@@ -116,8 +116,9 @@ final class Search
     private static function documents(int $languageId): array
     {
         $noindex = [];
-        foreach (Sql::factory()->getArray('SELECT id FROM rex_article WHERE yrewrite_index IN (-1, 2)') as $r) {
-            $noindex[(int) $r['id']] = true;
+        // yrewrite keeps „noindex“ per language version (rex_article_translation)
+        foreach (Sql::factory()->getArray('SELECT article_id FROM rex_article_translation WHERE language_id = ? AND yrewrite_index IN (-1, 2)', [$languageId]) as $r) {
+            $noindex[(int) $r['article_id']] = true;
         }
         $docs = [];
         if (!(Language::get($languageId)?->isOnline() ?? false)) {
