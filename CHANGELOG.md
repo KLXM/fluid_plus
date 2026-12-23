@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.48 – unveröffentlicht
+
+- An den REDAXO-Core angepasst (#6892, typisierte Extension Points des Backend-Layouts): die MCP-Seite unter fluid hängt an `BackendPagesPrepared`. **Verlangt** REDAXO-Core 6.x ab #6892.
+
 ## 1.0.0-beta.47 – 2026-12-22
 
 - Kit NativeCSS: Schriften des Style-Editors als Textformate – „Wie Überschriften“, „Wie Fließtext“, „Wie Code“ im Menü „Textformat“ (Gruppe „Schrift“), sie ändern sich mit dem Design (fluid ≥ 1.0.0-beta.63).
