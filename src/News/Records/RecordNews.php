@@ -6,6 +6,7 @@ use Klxm\Fluid\Address;
 use Klxm\Fluid\Http\Endpoints;
 use Klxm\Fluid\ExtensionPoint\PageMetaResolved;
 use Klxm\Fluid\Seo\PageMeta;
+use Redaxo\Core\Addon\ExtensionPoint\AddonsBooted;
 use Redaxo\Core\Core;
 use Redaxo\Core\ExtensionPoint\ExtensionLevel;
 use DateTimeImmutable;
@@ -73,7 +74,7 @@ final class RecordNews
         });
         // RSS: ?feed=rss of a page whose element „Beiträge“ shows a table
         if (Core::isFrontend()) {
-            Extension::register('PACKAGES_INCLUDED', static function (): void {
+            Extension::register(AddonsBooted::class, static function (): void {
                 $article = 'rss' === Request::get('feed', 'string', '') ? Article::getCurrent() : null;
                 if (null !== $article && $article->isOnline() && null !== ($t = self::tableOfPage($article->id, $article->languageId))) {
                     Endpoints::respond(self::feed($t, $article->id, $article->languageId), 'application/rss+xml; charset=utf-8');

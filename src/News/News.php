@@ -6,6 +6,7 @@ use Klxm\Fluid\Address;
 use Klxm\Fluid\Http\Endpoints;
 use Klxm\Fluid\ExtensionPoint\PageMetaResolved;
 use Klxm\Fluid\Seo\PageMeta;
+use Redaxo\Core\Addon\ExtensionPoint\AddonsBooted;
 use Redaxo\Core\ExtensionPoint\ExtensionLevel;
 use Redaxo\Core\Http\Request;
 use Klxm\Fluid\Editing;
@@ -70,7 +71,7 @@ final class News
         // page tree of fluid: posts of an area collapsed („12 Beiträge ▸“)
         Extension::register('FLUID_TREE_ENTRIES', static fn (ExtensionPoint $ep): bool => (bool) $ep->subject || self::isArea((int) $ep->getParam('category')));
         if (Core::isFrontend()) {
-            Extension::register('PACKAGES_INCLUDED', static function (): void {
+            Extension::register(AddonsBooted::class, static function (): void {
                 $article = 'rss' === Request::get('feed', 'string', '') ? Article::getCurrent() : null;
                 if (null !== $article && $article->isOnline() && $article->isStartArticle() && self::isArea($article->id)) {
                     Endpoints::respond(self::feed($article->id), 'application/rss+xml; charset=utf-8');
