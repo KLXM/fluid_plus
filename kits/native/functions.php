@@ -9,6 +9,7 @@
 
 use Klxm\Fluid\Block;
 use Klxm\FluidPlus\News\News;
+use Klxm\FluidPlus\News\NewsPost;
 use Klxm\FluidPlus\News\Post;
 use Klxm\Fluid\Editing;
 use Klxm\Fluid\InlineStyle;
@@ -941,10 +942,12 @@ function fluid_post_header(Article $a): string
 
     return '<header class="sec post-head"><div class="wrap">'
         . ($over ? '<p class="post-head__back"><a href="' . e($over->getUrl()) . '">← ' . e($over->name) . '</a></p>' : '')
+        // while editing: a click opens the page settings with the post data (date, author, tags), teaser image and short text
+        . (is_editing() ? '<div class="post-head__data" data-fluid-page="' . e(str_replace('\\', '.', NewsPost::class)) . ',social,search">' : '')
         . '<h1 class="h1 post-head__title">' . e($a->name) . '</h1>'
         . '<p class="post-head__meta">' . fluid_post_meta($p) . '</p>'
         . ('' !== $tags ? '<ul class="post-tags" role="list">' . $tags . '</ul>' : '')
-        . $img . '</div></header>';
+        . $img . (is_editing() ? '</div>' : '') . '</div></header>';
 }
 
 /**
