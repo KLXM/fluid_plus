@@ -35,7 +35,7 @@ return static function (ArticleContent $content): void {
     $homeId = YRewrite::getCurrentDomain()?->getStartId() ?: Article::getSiteStartArticleId();
     $home = Article::get($homeId)?->getUrl() ?? '/';
     $isHome = $article->id === $homeId;
-    $menu = FluidTemplate::menu();
+    $menu = FluidTemplate::menu(3);   // three levels: dropdown with indented third level, mobile menu as accordion
     if ('' !== ($searchHref = trim((string) setting('search_page', '')))) {
         $searchHref = rtrim((string) parse_url(link_href($searchHref), PHP_URL_PATH), '/');
         $menu = array_values(array_filter($menu, static fn (array $m) => rtrim((string) parse_url((string) $m['href'], PHP_URL_PATH), '/') !== $searchHref || !empty($m['children'])));
@@ -91,7 +91,16 @@ return static function (ArticleContent $content): void {
         $h = '<li class="ncss-nav-item"><details class="ncss-nav-dropdown" name="ncss-nav"' . ($m['active'] ? ' data-active' : '') . '><summary>' . e($m['label']) . '</summary><ul class="ncss-nav-submenu">'
             . '<li><a href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . '</a></li>';
         foreach ($m['children'] as $c) {
-            $h .= '<li><a href="' . e($c['href']) . '"' . fluid_nav_target($c) . ($c['current'] ? ' aria-current="page"' : '') . '>' . e($c['label']) . '</a></li>';
+            $h .= '<li><a href="' . e($c['href']) . '"' . fluid_nav_target($c) . ($c['current'] ? ' aria-current="page"' : '') . '>' . e($c['label']) . '</a>';
+            // third level: indented below its page
+            if ($c['children']) {
+                $h .= '<ul class="nv-nav__sub" role="list">';
+                foreach ($c['children'] as $g) {
+                    $h .= '<li><a href="' . e($g['href']) . '"' . fluid_nav_target($g) . ($g['current'] ? ' aria-current="page"' : '') . '>' . e($g['label']) . '</a></li>';
+                }
+                $h .= '</ul>';
+            }
+            $h .= '</li>';
         }
 
         return $h . '</ul></details></li>';

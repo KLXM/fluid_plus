@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Kit „NativeCSS“, Hauptmenü: drei Ebenen statt zwei – Unterseiten einer Seite im Aufklappmenü stehen eingerückt darunter (auch im Menü auf dem Handy). Bisher fehlte die dritte Ebene im Menü ganz.
 - News-Beiträge: Im Bearbeiten-Modus öffnet ein Klick auf den Kopf des Beitrags (Titel, Datum, Autor, Tags, Bild) die Seiteneinstellungen mit den Bereichen „Beitrag“, „Soziale Netzwerke“ (Teaserbild) und „Suchmaschinen“ (Kurztext). Verlangt fluid mit `data-fluid-page`.
 - Kit „NativeCSS“: Beim Bearbeiten von Text direkt auf der Seite behalten Absätze, Listen und Initiale ihre Abstände (die Regeln von `.prose` gelten auch im Editor). Verlangt für Code-Auszeichnungen fluid mit Inline-Code im Profil `tiptap.fluid`.
 - Hintergrund „fluid“: Im Hero steht statt des Tropfens eine Lavalampe – Blasen in der Akzentfarbe steigen und sinken, verschmelzen und reißen wieder ab, mit Glanz, Glut und einem Verlauf von hell nach kräftig (im hellen Modus ohne Abdunklung; SVG-Filter, CSP-tauglich). Zum Text hin und nach oben blendet sie aus, auf schmalen Bildschirmen tritt sie weit zurück und der Text bekommt einen leichten Hof – Kontrast nach WCAG AA in hell und dunkel zu jedem Zeitpunkt der Animation geprüft. Mit reduzierter Bewegung steht sie still. Heros ohne die neue Ausgabe behalten den Tropfen, der jetzt gleichmäßig fließt.

@@ -107,6 +107,8 @@
   /* the row menu sits in the same <dialog> as the menu sheet: normal colours only when compact; dropdown panels always */
   .nv-topbar dialog { --_dc: var(--ncss-nav-compact) var(--f-text); color: var(--_dc, currentColor); }
   .nv-topbar .ncss-nav-submenu { --nv-h-ink: var(--f-ink); color: var(--f-text); }
+  /* third menu level (template.view.php): indented below its page, with a thin guide line */
+  .ncss-nav-submenu .nv-nav__sub { margin: 0 0 .25rem .9rem; padding: 0 0 0 .35rem; list-style: none; border-inline-start: 1px solid var(--f-line); font-size: .94em; }
   .nv-topbar .nv-nav :is(.ncss-nav-list > .ncss-nav-item > a, .ncss-nav-list > .ncss-nav-item > details > summary) { --_hc: var(--ncss-nav-compact) var(--f-text); color: var(--_hc, var(--nv-h-ink)); }
 
   /* Zentriert: logo in the middle of the first row, menu centred in the second, tools at the top right */
