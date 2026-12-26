@@ -4,6 +4,7 @@
 
 - Demo „REDAXO 6“, Seite „Native Module“: Vergleich „fluid-Element oder normales Modul?“ als Tabelle und Hinweis, dass Texte normaler Module direkt auf der Seite getippt werden (deutsch und englisch).
 - Demo „REDAXO 6“: News-Beitrag „Ho ho ho: fluid und fluid plus sind komplett“ (deutsch und englisch) – normale Module auf der Seite, Rückgängig und Wiederholen, Feinschliff; Bilder `fluid-weihnachten-2026.jpg`, `fluid-module-inline.jpg` und `fluid-rueckgaengig.jpg`.
+- Demo „REDAXO 6“: News-Beitrag „Vom Modul zum Element – Schritt für Schritt“ (deutsch und englisch) – Unterschied zwischen Modul und Element mit der Vergleichstabelle, Umbau in vier Schritten mit Code; Bild `fluid-modul-zu-element.jpg`.
 
 ## 1.0.0-beta.49 – 2026-12-23
 

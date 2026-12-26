@@ -909,8 +909,97 @@ $code = [
         # wartende Aufträge abarbeiten (sonst erledigt das der Cronjob)
         php bin/console video:work
         CODE,
+    'm2b_before' => <<<'CODE'
+        <?php
+
+        namespace Project\Module;
+
+        use Redaxo\Core\Content\AsModule;
+        use Redaxo\Core\Content\Module;
+        use Redaxo\Core\Form\Field\Text;
+        use Redaxo\Core\Form\Field\Textarea;
+
+        use function Redaxo\Core\View\escape;
+
+        #[AsModule('hinweis', 'Hinweis')]
+        final class Hinweis extends Module
+        {
+            #[Text('Überschrift', required: true, maxLength: 120)]
+            public string $headline = '';
+
+            #[Textarea('Text', rows: 4)]
+            public string $text = '';
+
+            public function output(): string
+            {
+                return '<div class="hinweis"><h3>' . escape($this->headline) . '</h3>'
+                    . '<p>' . nl2br(escape($this->text), false) . '</p></div>';
+            }
+        }
+        CODE,
+    'm2b_after' => <<<'CODE'
+        <?php
+
+        namespace Project\Block;
+
+        use Klxm\Fluid\BlockModule;
+        use Klxm\Fluid\Field\AsFluidBlock;
+        use Redaxo\Core\Content\AsModule;
+        use Redaxo\Core\Form\Field\Text;
+        use Redaxo\Core\Form\Field\Textarea;
+
+        use function Redaxo\Core\View\escape;
+
+        #[AsModule('fluid.hinweis', 'Hinweis')]                         // 1. key with „fluid.“
+        #[AsFluidBlock(icon: 'info', group: 'Inhalt', nestable: true,   // 2. register as element
+            help: 'Kurzer Hinweis mit Überschrift und Text.')]
+        final class Hinweis extends BlockModule                         // 3. other base class
+        {
+            #[Text('Überschrift', required: true, maxLength: 120)]
+            public string $headline = '';
+
+            #[Textarea('Text', rows: 4)]
+            public string $text = '';
+
+            public function output(): string
+            {
+                return '<div class="hinweis"><h3' . $this->edit('headline') . '>' . escape($this->headline) . '</h3>'
+                    . '<p' . $this->edit('text', 'lines') . '>' . nl2br(escape($this->text), false) . '</p></div>';
+            }                                                           // 4. edit right on the page
+        }
+        CODE,
+    'm2b_fields' => <<<'CODE'
+        use Klxm\Fluid\Field\{Choice, Link, Text, VisibleIf};
+
+        #[Text('Überschrift', required: true, maxLength: 120, width: 'half')]   // half width in the sidebar
+        public string $headline = '';
+
+        #[Choice('Art', choices: ['info' => 'Info', 'warn' => 'Warnung'], width: 'half')]
+        public string $kind = 'info';
+
+        #[Link('Link')]                                   // page, #anchor, URL, mail or phone
+        public string $link = '';
+
+        #[Text('Link-Text')]
+        #[VisibleIf('link')]                              // only shown once a link is set
+        public string $linkLabel = '';
+        CODE,
 ];
 $c = static fn (string $key, string $file, string $lang): array => ['file' => $file, 'lang' => $lang, 'code' => $code[$key]];
+
+// fluid element vs. ordinary module – on the page „Native Module“ and in the post „Vom Modul zum Element“
+$compare = ['type' => 'pricing', 'data' => ['variant' => 'table', 'eyebrow' => '', 'title' => 'fluid-Element oder normales Modul?', 'intro' => 'Im Alltag unterscheiden sich beide kaum noch: Leiste, Einfügen, Seitenleiste, Texte direkt tippen, Rückgängig, Versionen und Rechte gelten für beide. Der Unterschied liegt bei Gestaltung, Spalten und Komfort.', 'note' => 'Faustregel: Ein normales Modul reicht für feste Ausgaben und bestehende Projekte. Soll es in Spalten stehen, sich jedem Kit anpassen oder Bilder und Listen direkt auf der Seite bearbeiten lassen, wird es zum Element – meist mit #[AsFluidBlock] an der Klasse und $this->edit() in der Ausgabe. Die Felder bleiben dieselben.',
+    'items' => [['name' => 'fluid-Element', 'highlight' => true], ['name' => 'Normales Modul']],
+    'rows' => [
+        ['label' => 'Direkt tippen', 'values' => 'Jedes Feld an jeder Stelle, auch Einträge in Listen' . "\n" . 'Text, Textarea und Editor, wenn der Wert unverändert im Text steht'],
+        ['label' => 'Bilder', 'values' => 'Direkt am Bild tauschen, Fokus und Ausschnitt' . "\n" . 'In der Seitenleiste'],
+        ['label' => 'Live-Vorschau', 'values' => 'Sofort beim Ändern in der Seitenleiste' . "\n" . 'Nach dem Speichern'],
+        ['label' => 'In Layout-Spalten', 'values' => 'ja' . "\n" . 'nein'],
+        ['label' => 'Gestaltung', 'values' => 'Darstellungen, Abschnitt mit Hintergrund und Abständen, Stil je Bereich' . "\n" . 'Was das Modul selbst ausgibt'],
+        ['label' => 'Kits', 'values' => 'Ausgabe über die View des Kits – passt zu jedem Kit' . "\n" . 'Feste Ausgabe des Moduls'],
+        ['label' => 'Auswahl', 'values' => 'Mit Symbol, Gruppe und Hilfetext' . "\n" . 'Gruppe „REDAXO-Module“'],
+        ['label' => 'In YForm-Datensätzen', 'values' => 'ja' . "\n" . 'nein'],
+    ]]];
 
 return [
     'yform' => $yform,
@@ -1043,18 +1132,7 @@ php bin/console migrate']]]],
                     'items' => [
                         $c('nmodule_input', 'src/Module/HinweisEigenesFormularModule.php', 'php'),
                     ]]],
-                ['type' => 'pricing', 'data' => ['variant' => 'table', 'eyebrow' => '', 'title' => 'fluid-Element oder normales Modul?', 'intro' => 'Im Alltag unterscheiden sich beide kaum noch: Leiste, Einfügen, Seitenleiste, Texte direkt tippen, Rückgängig, Versionen und Rechte gelten für beide. Der Unterschied liegt bei Gestaltung, Spalten und Komfort.', 'note' => 'Faustregel: Ein normales Modul reicht für feste Ausgaben und bestehende Projekte. Soll es in Spalten stehen, sich jedem Kit anpassen oder Bilder und Listen direkt auf der Seite bearbeiten lassen, wird es zum Element – meist mit #[AsFluidBlock] an der Klasse und $this->edit() in der Ausgabe. Die Felder bleiben dieselben.',
-                    'items' => [['name' => 'fluid-Element', 'highlight' => true], ['name' => 'Normales Modul']],
-                    'rows' => [
-                        ['label' => 'Direkt tippen', 'values' => 'Jedes Feld an jeder Stelle, auch Einträge in Listen' . "\n" . 'Text, Textarea und Editor, wenn der Wert unverändert im Text steht'],
-                        ['label' => 'Bilder', 'values' => 'Direkt am Bild tauschen, Fokus und Ausschnitt' . "\n" . 'In der Seitenleiste'],
-                        ['label' => 'Live-Vorschau', 'values' => 'Sofort beim Ändern in der Seitenleiste' . "\n" . 'Nach dem Speichern'],
-                        ['label' => 'In Layout-Spalten', 'values' => 'ja' . "\n" . 'nein'],
-                        ['label' => 'Gestaltung', 'values' => 'Darstellungen, Abschnitt mit Hintergrund und Abständen, Stil je Bereich' . "\n" . 'Was das Modul selbst ausgibt'],
-                        ['label' => 'Kits', 'values' => 'Ausgabe über die View des Kits – passt zu jedem Kit' . "\n" . 'Feste Ausgabe des Moduls'],
-                        ['label' => 'Auswahl', 'values' => 'Mit Symbol, Gruppe und Hilfetext' . "\n" . 'Gruppe „REDAXO-Module“'],
-                        ['label' => 'In YForm-Datensätzen', 'values' => 'ja' . "\n" . 'nein'],
-                    ]]],
+                $compare,
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => 'Weiter mit fluid', 'title' => 'Vom nativen Modul zum fluid-Block', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
                     'text' => '<p>Ein natives Modul funktioniert mit fluid ohne Änderung. Soll es sich anfühlen wie die Blöcke von fluid, sind es drei Schritte:</p>'
@@ -2116,6 +2194,29 @@ vollständig: Module, Templates, Schema'],
                 ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Rückgängig und Wiederholen', 'text' => '<p>Element gelöscht, an die falsche Stelle geschoben, die falsche Spalte erwischt? Die neuen Pfeile in der Leiste nehmen es zurück – oder Cmd/Strg+Z außerhalb eines Textes.</p><ul><li>Einfügen, Löschen, Verschieben, Spalten, Online/Offline und gespeicherte Inhalte</li><li>Gelöschte Elemente kommen vollständig zurück</li><li>Bis zu 30 Schritte je Seite</li></ul><p>Arbeiten mehrere Personen an einer Seite, überschreibt Rückgängig nichts: Hat jemand anderes dieselben Elemente inzwischen geändert, meldet fluid das, statt sie zurückzusetzen.</p>', 'image' => 'fluid-rueckgaengig.jpg', 'ratio' => '3:2', 'split' => 'even']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Feinschliff</h2><ul><li><strong>Dunkler Modus:</strong> Die Kompaktansicht folgt dem Farbschema der Website.</li><li><strong>Aufgeräumtes Menü:</strong> In der Ansicht steht nur, was dort auch wirkt.</li><li><strong>Texteditor:</strong> Esc schließt nur das offene Menü oder den Dialog, nicht gleich die ganze Seitenleiste.</li><li><strong>Tastenkürzel</strong> für die Redaktion stehen als Tabelle im README, für Mac und Windows.</li><li><strong>Neuer Core:</strong> fluid nutzt die typisierten Extension Points von REDAXO 6.</li></ul>']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Und jetzt: Pause</h2><p>Für dieses Jahr machen wir Schluss. Danke an alle, die getestet, Fehler gemeldet und mitgedacht haben – und an das Core-Team für den großen Umbau zu REDAXO 6. Im neuen Jahr geht es weiter, sobald Core, YForm und yrewrite ihre nächsten Schritte machen.</p><p>Wir wünschen allen ein schönes Fest und einen guten Rutsch!</p><p>Neue Version: fluid 1.0.0-beta.66.</p>']],
+                $cta,
+            ],
+        ],
+
+        // ------------------------------------------------------------------ Post: from module to element (step by step)
+        [
+            'slug' => 'vom-modul-zum-element', 'title' => 'Vom Modul zum Element – Schritt für Schritt', 'parent' => 'neuigkeiten',
+            'post' => ['date' => '2026-12-25', 'author' => 'KLXM Crossmedia', 'image' => 'fluid-modul-zu-element.jpg', 'tags' => 'fluid, Anleitung, Module', 'excerpt' => 'Was ein fluid-Element von einem normalen REDAXO-Modul unterscheidet – und wie aus dem Modul in vier kleinen Schritten ein Element wird.'],
+            'blocks' => [
+                ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Normale REDAXO-Module laufen mit fluid ohne Änderung: Leiste, Seitenleiste, Texte direkt tippen, Rückgängig. Wozu also Elemente? Hier steht, was sie unterscheidet – und wie aus einem Modul in vier kleinen Schritten ein Element wird.</p>']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Modul und Element – was ist der Unterschied?</h2><p>Technisch ist ein Element ein ganz normales Modul des Cores: eine Klasse mit Feldern als Attributen und einer Ausgabe in <code>output()</code>. Der Core speichert, prüft und versioniert beide gleich, mit denselben Rechten. Der Unterschied: Ein Element meldet sich bei fluid an und erzählt mehr über sich – welches Symbol es hat, in welche Gruppe es gehört, ob es in eine Spalte darf, welche Felder sich direkt auf der Seite bearbeiten lassen. Daraus macht fluid Spalten, Abschnitte, Darstellungen und eine Ausgabe, die sich jedem Kit anpasst.</p><p>Ein Modul dagegen bleibt für fluid eine Ausgabe, die es nicht gestalten kann: fluid bearbeitet, verschiebt und speichert es und lässt einfache Texte direkt tippen – mehr weiß es über das Modul nicht.</p>']],
+                $compare,
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Ausgangspunkt: ein normales Modul</h2><p>Ein kleiner Hinweis mit Überschrift und Text – so, wie er in jedem REDAXO-6-Projekt stehen könnte. fluid kennt ihn nicht; auf der Website hat er die Leiste der Module mit dem gelben <strong>M</strong>.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [$c('m2b_before', 'src/Module/Hinweis.php', 'php')]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>1. Schlüssel mit „fluid.“</h2><p>Aus <code>#[AsModule(\'hinweis\', …)]</code> wird <code>#[AsModule(\'fluid.hinweis\', …)]</code>. Am Präfix erkennt fluid seine Elemente. Der Name hinter dem Punkt ist frei, er sollte im Projekt nur einmal vorkommen.</p>'
+                    . '<h2>2. Als Element anmelden</h2><p>Das Attribut <code>#[AsFluidBlock]</code> an der Klasse stellt das Element in die Auswahl auf der Website:</p><ul><li><code>icon</code>, <code>group</code>, <code>help</code> – Symbol, Gruppe und Hilfetext in der Auswahl</li><li><code>nestable: true</code> – das Element darf in eine Layout-Spalte</li><li><code>variants</code> – Darstellungen, zwischen denen die Redaktion wählt (die erste ist der Standard)</li><li><code>requires</code> – nur anbieten, wenn ein AddOn da ist, z. B. <code>\'yform\'</code></li></ul>'
+                    . '<h2>3. Andere Basisklasse</h2><p>Die Klasse erbt von <code>Klxm\\Fluid\\BlockModule</code> statt von <code>Module</code>. Das genügt für fluid ohne fluid plus. Mit fluid plus nimmt man <code>FluidBlock</code> aus dem Kit: Lässt man dort <code>output()</code> weg, gibt das Element die View des Kits aus und passt sich so jedem Kit an. Felder und <code>output()</code> bleiben, wie sie sind.</p>'
+                    . '<h2>4. Direkt auf der Seite bearbeiten</h2><p><code>$this-&gt;edit(\'feld\')</code> am HTML-Element macht das Feld auf der Seite bearbeitbar. Mit <code>\'lines\'</code> darf der Text mehrere Zeilen haben, mit <code>\'rich\'</code> gibt es den Texteditor mit Formatierung. In Listen zeigt der Pfad auf den Eintrag, z. B. <code>items.0.title</code>. Besucher sehen davon nichts.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Das Ergebnis', 'intro' => 'Vier Änderungen, die Ausgabe ist dieselbe.', 'note' => 'Die vollständigen Beispiele liegen in examples/module und examples/block des AddOns fluid.', 'items' => [$c('m2b_after', 'src/Block/Hinweis.php', 'php')]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>5. Optional: die Seitenleiste verfeinern</h2><p>Die Felder des Cores funktionieren unverändert. fluid hat dieselben Felder unter gleichem Namen in <code>Klxm\\Fluid\\Field</code>, mit ein paar Extras für die schmale Seitenleiste: <code>width: \'half\'</code> setzt zwei Felder nebeneinander, <code>placeholder</code> zeigt einen Platzhalter, <code>variants</code> blendet Felder nur in bestimmten Darstellungen ein. Dazu kommen Felder, die nur fluid hat – etwa <code>Link</code> für Seiten, Anker, Adressen, E-Mail und Telefon – und <code>#[VisibleIf]</code> für Felder, die erst erscheinen, wenn sie gebraucht werden.</p>']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [$c('m2b_fields', 'src/Block/Hinweis.php', 'php')]]],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>6. Und die vorhandenen Inhalte?</h2><p>Mit dem Schlüssel ändert sich der Typ: Was schon auf den Seiten steht, bleibt beim alten Schlüssel und damit ein normales Modul. Lass das alte Modul deshalb im Projekt, solange es noch Inhalte gibt – beide dürfen nebeneinander bestehen. Neue Inhalte kommen mit dem Element, alte ersetzt du nach und nach.</p>'
+                    . '<h2>Wann lohnt sich der Umbau?</h2><p>Für feste Ausgaben und bestehende Projekte reicht das Modul. Soll es in Spalten stehen, sich jedem Kit anpassen, Bilder und Listen direkt auf der Seite bearbeiten lassen oder in YForm-Datensätzen vorkommen, wird es zum Element. Mehr dazu in der Entwickler-Referenz von fluid (docs/entwickler.md, „Ein eigener Block“).</p>']],
                 $cta,
             ],
         ],
