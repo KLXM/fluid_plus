@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- Kit „NativeCSS“: Beim Bearbeiten von Text direkt auf der Seite behalten Absätze, Listen und Initiale ihre Abstände (die Regeln von `.prose` gelten auch im Editor). Verlangt für Code-Auszeichnungen fluid mit Inline-Code im Profil `tiptap.fluid`.
 - Hintergrund „fluid“: Im Hero steht statt des Tropfens eine Lavalampe – Blasen in der Akzentfarbe steigen und sinken, verschmelzen und reißen wieder ab, mit Glanz, Glut und einem Verlauf von hell nach kräftig (im hellen Modus ohne Abdunklung; SVG-Filter, CSP-tauglich). Zum Text hin und nach oben blendet sie aus, auf schmalen Bildschirmen tritt sie weit zurück und der Text bekommt einen leichten Hof – Kontrast nach WCAG AA in hell und dunkel zu jedem Zeitpunkt der Animation geprüft. Mit reduzierter Bewegung steht sie still. Heros ohne die neue Ausgabe behalten den Tropfen, der jetzt gleichmäßig fließt.
 - Demo „REDAXO 6“, Seite „Native Module“: Vergleich „fluid-Element oder normales Modul?“ als Tabelle und Hinweis, dass Texte normaler Module direkt auf der Seite getippt werden (deutsch und englisch).
 - Demo „REDAXO 6“: News-Beitrag „Ho ho ho: fluid und fluid plus sind komplett“ (deutsch und englisch) – normale Module auf der Seite, Rückgängig und Wiederholen, Feinschliff; Bilder `fluid-weihnachten-2026.jpg`, `fluid-module-inline.jpg` und `fluid-rueckgaengig.jpg`.
