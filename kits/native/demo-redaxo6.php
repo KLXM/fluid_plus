@@ -1028,6 +1028,7 @@ php bin/console migrate']]]],
                         . '<h3>So geht fluid damit um</h3><ul>'
                         . '<li>Im Bearbeiten-Modus bekommt ein Modul dieselbe Leiste wie die Blöcke: bearbeiten, verschieben, online/offline, kopieren, ausschneiden, duplizieren, löschen und das runde „+“ zum Einfügen danach.</li>'
                         . '<li>Die Seitenleiste zeigt seine Felder im Formular von fluid – Text, Textbereich, E-Mail, Internetadresse, Zahl, Ja/Nein, Auswahl, Datum, Uhrzeit, Bild aus dem Medienpool und Seitenlink.</li>'
+                        . '<li><strong>Texte direkt auf der Seite:</strong> Felder mit <code>Text</code>, <code>Textarea</code> und dem TipTap-Feld <code>Editor</code> tippst du wie bei den Elementen direkt auf der Seite – sofern das Modul den Wert unverändert ausgibt. Alles andere bleibt in der Seitenleiste.</li>'
                         . '<li>„Übernehmen“ prüft wie das Backend (Pflichtfelder, Länge, gültige Werte, <code>validate()</code> des Moduls), speichert in den Entwurf und erneuert die Ausgabe auf der Seite. Sichtbar für Besucher wird es mit „Veröffentlichen“.</li>'
                         . '<li>Baut ein Modul sein Formular mit eigenem <code>input()</code> oder nutzt es andere Feldtypen (z. B. Wiederholgruppen, Mehrfachauswahl), zeigt die Seitenleiste das Formular des Cores.</li>'
                         . '<li>Das Template „fluid“ erlaubt gewöhnliche Module neben den Blöcken des Kits. Hinzufügen lassen sie sich auch auf der Website: Die Auswahl zeigt sie unter „REDAXO-Module“ – erst kommt ihr Formular, nach „Übernehmen“ steht das Modul auf der Seite. Module mit eigenem <code>input()</code> zeigen dabei das Formular des Cores in der Seitenleiste.</li></ul>'
@@ -1041,6 +1042,18 @@ php bin/console migrate']]]],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eigenes Formular', 'intro' => 'Mit eigenem input() bestimmt das Modul den Aufbau seines Formulars – dann zeigt fluid das Formular des Cores.', 'note' => '',
                     'items' => [
                         $c('nmodule_input', 'src/Module/HinweisEigenesFormularModule.php', 'php'),
+                    ]]],
+                ['type' => 'pricing', 'data' => ['variant' => 'table', 'eyebrow' => '', 'title' => 'fluid-Element oder normales Modul?', 'intro' => 'Im Alltag unterscheiden sich beide kaum noch: Leiste, Einfügen, Seitenleiste, Texte direkt tippen, Rückgängig, Versionen und Rechte gelten für beide. Der Unterschied liegt bei Gestaltung, Spalten und Komfort.', 'note' => 'Faustregel: Ein normales Modul reicht für feste Ausgaben und bestehende Projekte. Soll es in Spalten stehen, sich jedem Kit anpassen oder Bilder und Listen direkt auf der Seite bearbeiten lassen, wird es zum Element – meist mit #[AsFluidBlock] an der Klasse und $this->edit() in der Ausgabe. Die Felder bleiben dieselben.',
+                    'items' => [['name' => 'fluid-Element', 'highlight' => true], ['name' => 'Normales Modul']],
+                    'rows' => [
+                        ['label' => 'Direkt tippen', 'values' => 'Jedes Feld an jeder Stelle, auch Einträge in Listen' . "\n" . 'Text, Textarea und Editor, wenn der Wert unverändert im Text steht'],
+                        ['label' => 'Bilder', 'values' => 'Direkt am Bild tauschen, Fokus und Ausschnitt' . "\n" . 'In der Seitenleiste'],
+                        ['label' => 'Live-Vorschau', 'values' => 'Sofort beim Ändern in der Seitenleiste' . "\n" . 'Nach dem Speichern'],
+                        ['label' => 'In Layout-Spalten', 'values' => 'ja' . "\n" . 'nein'],
+                        ['label' => 'Gestaltung', 'values' => 'Darstellungen, Abschnitt mit Hintergrund und Abständen, Stil je Bereich' . "\n" . 'Was das Modul selbst ausgibt'],
+                        ['label' => 'Kits', 'values' => 'Ausgabe über die View des Kits – passt zu jedem Kit' . "\n" . 'Feste Ausgabe des Moduls'],
+                        ['label' => 'Auswahl', 'values' => 'Mit Symbol, Gruppe und Hilfetext' . "\n" . 'Gruppe „REDAXO-Module“'],
+                        ['label' => 'In YForm-Datensätzen', 'values' => 'ja' . "\n" . 'nein'],
                     ]]],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => 'Weiter mit fluid', 'title' => 'Vom nativen Modul zum fluid-Block', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
