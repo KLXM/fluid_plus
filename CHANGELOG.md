@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Demo „REDAXO 6“: News-Beitrag „Ho ho ho: fluid und fluid plus sind komplett“ (deutsch und englisch) – normale Module auf der Seite, Rückgängig und Wiederholen, Feinschliff; Bilder `fluid-weihnachten-2026.jpg`, `fluid-module-inline.jpg` und `fluid-rueckgaengig.jpg`.
+
 ## 1.0.0-beta.49 – 2026-12-23
 
 - An den REDAXO-Core angepasst (#6906, typisierte Extension Points für Start, Ausgabe und Sitzung): News und News als Datensätze starten über `AddonsBooted`. **Verlangt** REDAXO-Core 6.x ab #6906.
