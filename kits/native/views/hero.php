@@ -27,6 +27,8 @@ $eager = ['eager' => true];
 // in sections with .bg-fluid; motion only with .has-motion and without „Bewegung reduzieren“.
 $goo = 'nv-goo-' . $b->titleId();
 $lava = '<svg class="nv-lava" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><defs>'
+    . '<linearGradient id="' . e($goo) . '-c" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="400">'
+    . '<stop class="nv-lava__s1" offset="0"/><stop class="nv-lava__s2" offset=".55"/><stop class="nv-lava__s3" offset="1"/></linearGradient>'
     . '<filter id="' . e($goo) . '" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">'
     . '<feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur"/>'
     . '<feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="goo"/>'
@@ -36,7 +38,7 @@ $lava = '<svg class="nv-lava" viewBox="0 0 400 400" aria-hidden="true" focusable
     . '<feComposite in="goo" in2="shine" operator="arithmetic" k1="0" k2="1" k3=".6" k4="0" result="lit"/>'
     . '<feGaussianBlur in="goo" stdDeviation="20" result="halo"/><feColorMatrix in="halo" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .45 0" result="glow"/>'
     . '<feMerge><feMergeNode in="glow"/><feMergeNode in="lit"/></feMerge>'
-    . '</filter></defs><g filter="url(#' . e($goo) . ')">'
+    . '</filter></defs><g filter="url(#' . e($goo) . ')" fill="url(#' . e($goo) . '-c)">'
     . '<circle class="nv-lava__b nv-lava__b--1" cx="200" cy="330" r="92"/>'
     . '<circle class="nv-lava__b nv-lava__b--2" cx="150" cy="250" r="58"/>'
     . '<circle class="nv-lava__b nv-lava__b--3" cx="255" cy="215" r="50"/>'

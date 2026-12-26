@@ -527,10 +527,16 @@
   /* lava lamp of the hero (views/hero.php): blobs rise and sink, the goo filter merges them */
   .nv-lava { display: none; }
   .sec--hero.bg-fluid .nv-lava { display: block; position: absolute; z-index: -1; inset-block-start: 50%; inset-inline-end: clamp(-10rem, -6vw, -1rem);
-    inline-size: clamp(18rem, 12rem + 28vw, 40rem); block-size: auto; aspect-ratio: 1; translate: 0 -52%; pointer-events: none; overflow: visible; opacity: .78; }
-  .nv-lava__b { fill: var(--f-a); transform-box: fill-box; transform-origin: center;
+    inline-size: clamp(18rem, 12rem + 28vw, 40rem); block-size: auto; aspect-ratio: 1; translate: 0 -52%; pointer-events: none; overflow: visible; opacity: .82; }
+  html.is-dark .nv-lava, html.has-dark[data-theme="dark"] .nv-lava { opacity: .85; }
+  @media (prefers-color-scheme: dark) { html.has-dark:not([data-theme="light"]) .nv-lava { opacity: .85; } }
+  /* colour from top (light, glowing) to bottom (deep); no black in the light scheme */
+  .nv-lava__s1 { stop-color: light-dark(color-mix(in oklch, var(--f-a) 45%, white), color-mix(in oklch, var(--f-a) 75%, white)); }
+  .nv-lava__s2 { stop-color: var(--f-a); }
+  .nv-lava__s3 { stop-color: light-dark(var(--f-a), color-mix(in oklch, var(--f-a) 70%, black)); }
+  .nv-lava__b { transform-box: fill-box; transform-origin: center;
     animation: nv-lava-1 19s ease-in-out infinite alternate; }
-  .nv-lava__b--1 { fill: color-mix(in oklch, var(--f-a) 88%, #000); animation-name: nv-lava-base; animation-duration: 13s; }
+  .nv-lava__b--1 { animation-name: nv-lava-base; animation-duration: 13s; }
   .nv-lava__b--2 { animation-duration: 17s; animation-delay: -6s; }
   .nv-lava__b--3 { animation-name: nv-lava-2; animation-duration: 21s; animation-delay: -11s; }
   .nv-lava__b--4 { animation-name: nv-lava-3; animation-duration: 15s; animation-delay: -3s; }
