@@ -24,9 +24,10 @@ $points = fluid_lines($d['points'] ?? '');
 $text = trim((string) $d['text']);
 $eager = ['eager' => true];
 // Background „fluid“: a lava lamp – blobs rise, merge and part (SVG goo filter, light from above). Shown by CSS only
-// in sections with .bg-fluid; motion only with .has-motion and without „Bewegung reduzieren“.
+// in sections with .bg-fluid (display="none" keeps it hidden where the kit CSS is missing, e.g. the backend preview);
+// motion only with .has-motion and without „Bewegung reduzieren“.
 $goo = 'nv-goo-' . $b->titleId();
-$lava = '<svg class="nv-lava" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><defs>'
+$lava = '<svg class="nv-lava" viewBox="0 0 400 400" display="none" aria-hidden="true" focusable="false"><defs>'
     . '<linearGradient id="' . e($goo) . '-c" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="400">'
     . '<stop class="nv-lava__s1" offset="0"/><stop class="nv-lava__s2" offset=".55"/><stop class="nv-lava__s3" offset="1"/></linearGradient>'
     . '<filter id="' . e($goo) . '" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">'

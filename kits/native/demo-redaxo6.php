@@ -631,6 +631,24 @@ $code = [
         CODE,
     // custom block: the file that is also in the project (examples/block)
     'fblock' => (string) file_get_contents(\Redaxo\Core\Addon\Addon::require('fluid')->getPath('examples/block/Teaser.php')),
+    'epClass' => <<<'CODE'
+        <?php
+
+        namespace Project;
+
+        use Redaxo\Core\ExtensionPoint\AsExtension;
+        use Redaxo\Core\Http\ExtensionPoint\ResponseOutputFilter;
+
+        final class OutputFilter
+        {
+            // REDAXO 5: rex_extension::register('OUTPUT_FILTER', …)
+            #[AsExtension]
+            public static function addCredits(ResponseOutputFilter $ep): string
+            {
+                return str_replace('</body>', '<!-- built with REDAXO 6 --></body>', $ep->subject);
+            }
+        }
+        CODE,
     'beModule' => <<<'CODE'
         <?php
 
@@ -1112,7 +1130,7 @@ php bin/console migrate']]]],
                     'title' => 'Native Module auf der Website', 'text' => 'Gewöhnliche REDAXO-Module – ohne fluid-Felder – lassen sich mit fluid auf der Website pflegen: in derselben Seitenleiste wie die Blöcke.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p>'
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom Dezember 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p>'
                         . '<p>„Native Module“ sind hier gewöhnliche Module von REDAXO 6: eine Klasse mit <code>#[AsModule]</code>, Feldern als Attributen und <code>output()</code> – ohne etwas von fluid. Sie stehen neben den fluid-Blöcken auf derselben Seite und lassen sich auf der Website genauso pflegen wie die Blöcke.</p>'
                         . '<h3>So geht fluid damit um</h3><ul>'
                         . '<li>Im Bearbeiten-Modus bekommt ein Modul dieselbe Leiste wie die Blöcke: bearbeiten, verschieben, online/offline, kopieren, ausschneiden, duplizieren, löschen und das runde „+“ zum Einfügen danach.</li>'
@@ -1158,7 +1176,7 @@ php bin/console migrate']]]],
                     'title' => 'Ein Projekt mit fluid', 'text' => 'Bearbeiten direkt auf der Website: fluid einbinden, Demo anlegen, eigene Blöcke bauen.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>fluid ist ein AddOn für REDAXO 6 und noch nicht auf Packagist. Composer holt es – wie YForm 6 – direkt von GitHub. YForm ist optional; ohne fehlen nur Formulare, Datenlisten und das Postfach.</p>']],
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom Dezember 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>fluid ist ein AddOn für REDAXO 6 und noch nicht auf Packagist. Composer holt es – wie YForm 6 – direkt von GitHub. YForm ist optional; ohne fehlen nur Formulare, Datenlisten und das Postfach.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'fluid einbinden', 'intro' => '', 'note' => '',
                     'items' => [
                         $c('frequire', 'Terminal', 'bash'),
@@ -1188,7 +1206,7 @@ php bin/console migrate']]]],
                     'title' => 'Ein eigenes Kit bauen', 'text' => 'Was ein Kit ist, wann man eins braucht – und wie es Schritt für Schritt entsteht.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Was ist ein Kit?', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Ein <strong>Kit</strong> bestimmt, wie die ganze Website aussieht: den Seitenrahmen mit Kopf, Menü und Fuß, das CSS, die Ausgabe jedes Blocks (Views) und die Möglichkeiten der Design-Leiste. Es legt auch fest, welche Darstellungen und Hintergründe ein Block anbietet.</p><p>Die <strong>Inhalte</strong> gehören zu keinem Kit. Ein Block „Handlungsaufruf“ bleibt ein Slice mit denselben Feldern – das Kit entscheidet nur, wie er aussieht. Darum lässt sich das Kit unter <em>Website → Kit</em> wechseln, ohne eine Seite anzufassen.</p><p>Jedes Kit <strong>erbt</strong> von einem anderen (Standard: <code>fluid</code>) und bringt nur mit, was es ändert. Alle Blöcke sind also immer da, und Updates von fluid kommen beim eigenen Kit mit an. Das mitgelieferte Kit „NativeCSS“ ist so gebaut: eigener Seitenrahmen und eigene Views für einige Blöcke, alles andere von <code>fluid</code>.</p>']],
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom Dezember 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Ein <strong>Kit</strong> bestimmt, wie die ganze Website aussieht: den Seitenrahmen mit Kopf, Menü und Fuß, das CSS, die Ausgabe jedes Blocks (Views) und die Möglichkeiten der Design-Leiste. Es legt auch fest, welche Darstellungen und Hintergründe ein Block anbietet.</p><p>Die <strong>Inhalte</strong> gehören zu keinem Kit. Ein Block „Handlungsaufruf“ bleibt ein Slice mit denselben Feldern – das Kit entscheidet nur, wie er aussieht. Darum lässt sich das Kit unter <em>Website → Kit</em> wechseln, ohne eine Seite anzufassen.</p><p>Jedes Kit <strong>erbt</strong> von einem anderen (Standard: <code>fluid</code>) und bringt nur mit, was es ändert. Alle Blöcke sind also immer da, und Updates von fluid kommen beim eigenen Kit mit an. Das mitgelieferte Kit „NativeCSS“ ist so gebaut: eigener Seitenrahmen und eigene Views für einige Blöcke, alles andere von <code>fluid</code>.</p>']],
                 ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => [
                     'variant' => 'icons', 'eyebrow' => 'Abwägen', 'title' => 'Braucht es ein Kit?', 'intro' => 'Drei Wege, die Website zu gestalten – vom einfachsten zum gründlichsten.', 'size' => 'm',
                     'items' => [
@@ -1680,7 +1698,7 @@ Auch für Projekte ohne fluid',
                     'title' => 'Schöne Adressen – für Seiten und Daten', 'text' => 'Seiten bekommen ihre Adressen von yrewrite. Für Datensätze legst du fest, welche Adresse gilt – als Klasse oder im Backend.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Wer macht was', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><h3>Seiten: yrewrite</h3><p>Adressen, Domains, Sprachpräfix, Weiterleitungen, <code>sitemap.xml</code> und <code>robots.txt</code> kommen von <a href="https://github.com/yakamara/yrewrite">yrewrite</a>. Das Präfix der bevorzugten Sprache lässt sich in der Domain ausblenden – dann heißt es <code>/leistungen/</code> statt <code>/de/leistungen/</code>. Ändert sich eine Adresse, leitet yrewrite die alte auf Wunsch weiter (Einstellung der Domain).</p><h3>SEO auf der Website</h3><p>Titel, Beschreibung, Bild, „nicht indexieren“, kanonische und eigene Adresse stehen in den Seiteneinstellungen auf der Website. fluid schreibt in die Felder von yrewrite, es gelten dessen Rechte. yrewrite speichert diese Angaben je Seite, sie gelten für alle Sprachen.</p><h3>Datensätze</h3><p>fluid schreibt selbst keine Adressen um. Ein Datensatz steht unter der Adresse seiner Seite mit <code>?eintrag=5</code>. Kennt ein Rewriter schönere Adressen, sagst du es fluid – Menü, Links, Seitenkopf, Sitemap und Editor nutzen sie dann überall.</p><p><strong>Vorläufig:</strong> Diese Schemata sind vorläufig: Sie gelten, bis es für REDAXO 6 eine allgemeine Lösung gibt – bevorzugt das URL-AddOn. Dann wird fluid darauf umgestellt.</p>']],
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom Dezember 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><h3>Seiten: yrewrite</h3><p>Adressen, Domains, Sprachpräfix, Weiterleitungen, <code>sitemap.xml</code> und <code>robots.txt</code> kommen von <a href="https://github.com/yakamara/yrewrite">yrewrite</a>. Das Präfix der bevorzugten Sprache lässt sich in der Domain ausblenden – dann heißt es <code>/leistungen/</code> statt <code>/de/leistungen/</code>. Ändert sich eine Adresse, leitet yrewrite die alte auf Wunsch weiter (Einstellung der Domain).</p><h3>SEO auf der Website</h3><p>Titel, Beschreibung, Bild, „nicht indexieren“, kanonische und eigene Adresse stehen in den Seiteneinstellungen auf der Website. fluid schreibt in die Felder von yrewrite, es gelten dessen Rechte. yrewrite speichert diese Angaben je Seite, sie gelten für alle Sprachen.</p><h3>Datensätze</h3><p>fluid schreibt selbst keine Adressen um. Ein Datensatz steht unter der Adresse seiner Seite mit <code>?eintrag=5</code>. Kennt ein Rewriter schönere Adressen, sagst du es fluid – Menü, Links, Seitenkopf, Sitemap und Editor nutzen sie dann überall.</p><p><strong>Vorläufig:</strong> Diese Schemata sind vorläufig: Sie gelten, bis es für REDAXO 6 eine allgemeine Lösung gibt – bevorzugt das URL-AddOn. Dann wird fluid darauf umgestellt.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Adressen der Datensätze festlegen', 'intro' => 'Je Tabelle, auf Wunsch je Seite: Schlüssel eines URL-Profils oder ein Muster mit Trigger.', 'note' => 'Platzhalter: {page}, {id}, {slug} und {field:name}. Auflösen muss die Adresse ein Rewriter; ein URL-AddOn für REDAXO 6 gibt es noch nicht.',
                     'items' => [
                         $c('rprofile', 'src/Project.php', 'php'),
@@ -1788,13 +1806,13 @@ Auch für Projekte ohne fluid',
                     'title' => 'REDAXO 6 kennenlernen', 'text' => 'Backend, Projekt, Module, Templates, YForm und Navigation – mit Screenshots und Codebeispielen zum Nachbauen.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Hier steht, wie ein Projekt mit REDAXO 6 entsteht und wie die wichtigsten Teile aussehen – und was sich gegenüber REDAXO 5 ändert.</p>']],
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom Dezember 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Hier steht, wie ein Projekt mit REDAXO 6 entsteht und wie die wichtigsten Teile aussehen – und was sich gegenüber REDAXO 5 ändert.</p>']],
                 ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => [
                     'variant' => 'icons', 'eyebrow' => 'Themen', 'title' => 'Die Seiten in diesem Bereich', 'intro' => '', 'size' => 'm',
                     'items' => [
-                        ['icon' => 'arrows-clockwise', 'title' => 'Was sich ändert', 'text' => 'REDAXO 5 und 6 im Vergleich: Module, Templates, AddOns, Struktur, Konfiguration.', 'link_label' => 'Vergleichen', 'link' => '/was-sich-aendert'],
+                        ['icon' => 'arrows-clockwise', 'title' => 'Was sich ändert', 'text' => 'REDAXO 5 und 6 im Vergleich: Module, Templates, AddOns, Komponenten statt Fragmente, Extension Points, Medienpool, Arbeitsversion.', 'link_label' => 'Vergleichen', 'link' => '/was-sich-aendert'],
                         ['icon' => 'path', 'title' => 'Umstieg von REDAXO 5', 'text' => 'Gegenüberstellung und Fahrplan: was anders ist, was leicht geht – und wann YForm oder fluid ein AddOn ersetzen.', 'link_label' => 'Planen', 'link' => '/umstieg'],
-                        ['icon' => 'gear', 'title' => 'Technik', 'text' => 'Das Fundament: Namespaces, Module und Templates als Klassen, AddOns mit Composer, Symfony-Komponenten.', 'link_label' => 'Lesen', 'link' => '/technik'],
+                        ['icon' => 'gear', 'title' => 'Technik', 'text' => 'Das Fundament: Namespaces, Module und Templates als Klassen, Extension Points als Klassen, View-Komponenten, AddOns mit Composer.', 'link_label' => 'Lesen', 'link' => '/technik'],
                         ['icon' => 'browsers', 'title' => 'Backend', 'text' => 'Rundgang mit Screenshots – hell und dunkel, Medienpool, Linkmap, auf dem Telefon.', 'link_label' => 'Ansehen', 'link' => '/backend'],
                         ['icon' => 'terminal-window', 'title' => 'Projekt anlegen', 'text' => 'Von composer create-project bis zum ersten migrate.', 'link_label' => 'Lesen', 'link' => '/projekt'],
                         ['icon' => 'code', 'title' => 'Module und Templates', 'text' => 'PHP-Klassen mit Feldern als Attributen und Templates mit Inhaltsbereichen.', 'link_label' => 'Lesen', 'link' => '/module-templates'],
@@ -1821,6 +1839,10 @@ Auch für Projekte ohne fluid',
                         ['icon' => 'package', 'title' => 'AddOns: vom Installer zu Composer', 'text' => 'REDAXO 5: herunterladen, installieren, aktivieren. REDAXO 6: Composer-Paket – im Projekt eingetragen heißt aktiv.', 'link_label' => '', 'link' => ''],
                         ['icon' => 'tree-structure', 'title' => 'Struktur: vom AddOn zum Core', 'text' => 'Struktur, Inhalte, Arbeitsversion und Historie waren das AddOn „structure“ mit Plugins – jetzt sind sie Teil des Kerns.', 'link_label' => '', 'link' => ''],
                         ['icon' => 'brackets-curly', 'title' => 'Klassen: von rex_article zu Redaxo\\Core\\Content\\Article', 'text' => 'Namespaces, Typen und Attribute statt globaler rex_-Klassen.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'squares-four', 'title' => 'Ausgabe: von Fragmenten zu View-Komponenten', 'text' => 'REDAXO 5: rex_fragment mit Dateien im Ordner fragments. REDAXO 6: Komponenten als Klassen – Section, Alert, Button, Grid … – mit einer View-Datei daneben. Die letzten Fragmente fallen vor 6.0 weg.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'plugs-connected', 'title' => 'Extension Points: von Namen zu Klassen', 'text' => 'REDAXO 5: rex_extension::register(\'OUTPUT_FILTER\', …). REDAXO 6: Jeder Extension Point ist eine Klasse, etwa ResponseOutputFilter. Eine Methode mit #[AsExtension] meldet sich an – der Typ ihres Parameters sagt, wofür.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'image', 'title' => 'Medienpool: neu gebaut', 'text' => 'Kategoriebaum mit Anzahl, Reiter je Dateiart, Liste oder Kacheln, Suche auch in Originalnamen und Beschreibungen, Hochladen mehrerer Dateien per Drag and Drop und ein Fokuspunkt für Bilder. Die Seite „Synchronisieren“ gibt es nicht mehr.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'eye', 'title' => 'Arbeitsversion: als Ganzes veröffentlichen', 'text' => 'Ein Artikel wird im Entwurf bearbeitet und als Ganzes veröffentlicht oder verworfen – mit Leiste für Status, Vorschau, Verwerfen und Veröffentlichen. Die Struktur listet alle Artikel mit offenen Änderungen, die Historie stellt in die Arbeitsversion zurück.', 'link_label' => '', 'link' => ''],
                         ['icon' => 'gear', 'title' => 'Konfiguration: .env und Betriebsmodi', 'text' => 'Datenbank und Modus kommen aus der Umgebung – dev, live oder hardened.', 'link_label' => '', 'link' => ''],
                     ],
                 ]],
@@ -1839,7 +1861,7 @@ Auch für Projekte ohne fluid',
                     'title' => 'Umstieg von REDAXO 5: vergleichen und planen', 'text' => 'Was in REDAXO 6 anders ist – und wie ein Projekt Schritt für Schritt hinüberkommt.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>REDAXO 6 ist kein Update, das man im Backend einspielt. Der Core ist neu gebaut: Module und Templates werden Klassen, AddOns kommen per Composer, die Datenbank beschreibt der Code. Ein fertiges Werkzeug für den Umstieg von 5.x gibt es noch nicht – plane ihn deshalb wie einen Umzug in ein neues Projekt.</p><p>Die gute Nachricht: Inhalte, Medien und YForm-Daten ziehen mit. Neu geschrieben wird vor allem Code – und der wird dabei meist kürzer.</p>']],
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom Dezember 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>REDAXO 6 ist kein Update, das man im Backend einspielt. Der Core ist neu gebaut: Module und Templates werden Klassen, AddOns kommen per Composer, die Datenbank beschreibt der Code. Ein fertiges Werkzeug für den Umstieg von 5.x gibt es noch nicht – plane ihn deshalb wie einen Umzug in ein neues Projekt.</p><p>Die gute Nachricht: Inhalte, Medien und YForm-Daten ziehen mit. Neu geschrieben wird vor allem Code – und der wird dabei meist kürzer.</p>']],
                 ['type' => 'pricing', 'data' => ['variant' => 'table', 'eyebrow' => 'Gegenüberstellung', 'title' => 'REDAXO 5 und REDAXO 6', 'intro' => 'Die wichtigsten Unterschiede auf einen Blick.', 'items' => [
                     ['name' => 'REDAXO 5', 'badge' => '', 'price' => '', 'period' => '', 'text' => '', 'features' => '', 'highlight' => false, 'button_label' => '', 'button_link' => ''],
                     ['name' => 'REDAXO 6', 'badge' => '', 'price' => '', 'period' => '', 'text' => '', 'features' => '', 'highlight' => true, 'button_label' => '', 'button_link' => ''],
@@ -1872,6 +1894,14 @@ Typen als Klassen mit #[AsMediaType]'],
 #[AsCronjob], console cronjob:run'],
                     ['label' => 'E-Mail', 'values' => 'AddOn PHPMailer
 Symfony Mailer, MAILER_DSN'],
+                    ['label' => 'Ausgabe-Bausteine', 'values' => 'rex_fragment, Dateien im Ordner fragments
+View-Komponenten als Klassen (Section, Alert, Grid …)'],
+                    ['label' => 'Extension Points', 'values' => 'rex_extension::register(\'OUTPUT_FILTER\', …)
+Klassen wie ResponseOutputFilter, Methode mit #[AsExtension]'],
+                    ['label' => 'Medienpool', 'values' => 'Popup-Fenster, Kategorie-Auswahl, Synchronisieren
+Overlay, Kategoriebaum, Kacheln, Upload per Drag and Drop, Fokuspunkt'],
+                    ['label' => 'Arbeitsversion', 'values' => 'Plugin version: Umschalter Arbeits-/Liveversion
+im Core: Entwurf als Ganzes veröffentlichen oder verwerfen, Liste offener Änderungen'],
                     ['label' => 'Klassen', 'values' => 'rex_article, rex_sql …
 Redaxo\\Core\\Content\\Article …'],
                     ['label' => 'Backend', 'values' => 'Bootstrap 3, be_style
@@ -1882,7 +1912,7 @@ kein Backup-AddOn: mariadb-dump mit console db:connection-options'],
 migrate (auch :status, :make, :cleanup), content:rebuild-references, mailer:test, system:check'],
                     ['label' => 'Code im Git', 'values' => 'teilweise (Developer-AddOn)
 vollständig: Module, Templates, Schema'],
-                ], 'note' => 'Stand: Branch 6.x von redaxo/core, November 2026.']],
+                ], 'note' => 'Stand: Branch 6.x von redaxo/core, Dezember 2026.']],
                 ['type' => 'steps', 'tunes' => ['background' => 'muted'], 'data' => [
                     'variant' => 'process', 'eyebrow' => 'Planen', 'title' => 'So planst du den Umstieg', 'intro' => 'Die REDAXO-5-Website bleibt online, bis die neue fertig ist.',
                     'marker' => 'auto', 'colors' => 'auto', 'motion' => 'auto',
@@ -1906,7 +1936,7 @@ vollständig: Module, Templates, Schema'],
                         ['icon' => 'package', 'title' => 'AddOns: nur mit Version für 6', 'text' => 'AddOns kommen per Composer. Fehlt eine Version für REDAXO 6, nach Alternativen suchen – oft reicht YForm oder fluid.', 'link_label' => '', 'link' => ''],
                         ['icon' => 'code', 'title' => 'Module und Templates: Handarbeit', 'text' => 'Kein 1:1-Umbau: Module werden Klassen mit Feldern als Attributen. Eine gute Gelegenheit, Altlasten loszuwerden.', 'link_label' => 'Mehr', 'link' => '/module-templates'],
                         ['icon' => 'database', 'title' => 'Inhalte: Struktur zuerst', 'text' => 'Kategorien, Artikel, Sprachen und Medien lassen sich übernehmen. Slices brauchen eine Zuordnung von value1–20 zu den neuen Feldern.', 'link_label' => '', 'link' => ''],
-                        ['icon' => 'brackets-curly', 'title' => 'Eigener Code: Namespaces', 'text' => 'rex_-Klassen werden Klassen unter Redaxo\\Core\\…, viele Extension Points sind jetzt Klassen.', 'link_label' => 'Mehr', 'link' => '/technik'],
+                        ['icon' => 'brackets-curly', 'title' => 'Eigener Code: Namespaces', 'text' => 'rex_-Klassen werden Klassen unter Redaxo\\Core\\…, Extension Points werden Klassen mit #[AsExtension], Fragmente werden View-Komponenten.', 'link_label' => 'Mehr', 'link' => '/technik'],
                         ['icon' => 'signpost', 'title' => 'Adressen: weiterleiten', 'text' => 'Alte Adressen sauber auf die neuen leiten, damit Suchmaschinen und Links nichts verlieren.', 'link_label' => 'Mehr', 'link' => '/adressen'],
                     ],
                 ]],
@@ -1963,9 +1993,14 @@ vollständig: Module, Templates, Schema'],
                     'text' => '<h3>Namespaces statt rex_-Klassen</h3><p>Alle Klassen des Cores liegen unter <code>Redaxo\Core\…</code> – etwa <code>Redaxo\Core\Content\Article</code> oder <code>Redaxo\Core\Database\Sql</code>. Die Datenbank-Klasse hat typisierte Getter wie <code>getIntValue()</code>.</p>'
                         . '<h3>Module und Templates als PHP-Klassen</h3><p>Ein Modul erbt von <code>Module</code> und trägt das Attribut <code>#[AsModule(\'key\', \'Name\')]</code>, mit den Methoden <code>input()</code> und <code>output()</code>. Templates erben von <code>Template</code>, rendern sich selbst und legen fest, welche Module in welchem Inhaltsbereich erlaubt sind. REDAXO findet die Klassen automatisch.</p>'
                         . '<h3>AddOns sind Composer-Pakete</h3><p>Ein Paket vom Typ <code>redaxo-addon</code> ist installiert und aktiv – ohne zusätzlichen Schalter. Seine Tabellen beschreibt es in <code>install()</code>; das läuft bei jedem <code>console migrate</code> und muss deshalb wiederholbar sein. Einmalige Schritte sind Migrationen mit eigenem Protokoll.</p>'
-                        . '<h3>Extension Points</h3><p>Erweiterungen hängen sich weiter über Extension Points ein – teils als eigene Klassen, etwa <code>ArticleContentUpdated</code> für jede Änderung an Inhalten.</p>'
+                        . '<h3>Extension Points als Klassen</h3><p>Erweiterungen hängen sich weiter über Extension Points ein – nur ist jeder jetzt eine eigene Klasse: <code>ResponseOutputFilter</code> statt <code>OUTPUT_FILTER</code>, <code>ArticleContentUpdated</code> für jede Änderung an Inhalten, <code>ArticleWorkVersionPublished</code> beim Veröffentlichen. Eine Methode mit <code>#[AsExtension]</code> meldet sich an; welcher Extension Point gemeint ist, ergibt sich aus dem Typ ihres ersten Parameters. Die alten Namen als Zeichenketten gibt es im Core nicht mehr.</p>'
+                        . '<h3>View-Komponenten statt Fragmente</h3><p>Das Backend baut seine Ausgabe aus Komponenten: kleine Klassen wie <code>Section</code>, <code>Alert</code>, <code>Button</code> oder <code>Grid</code>, jede mit einer View-Datei daneben. Templates nutzen dasselbe Prinzip über <code>HasView</code>. Die Fragmente aus REDAXO 5 sind als veraltet markiert und fallen vor der Veröffentlichung von 6.0 weg.</p>'
                         . '<h3>Symfony-Komponenten</h3><p>Konsole, Mailer, HTTP-Client, HTML-Sanitizer, Dotenv und Runtime kommen aus Symfony 8 – bewährte Komponenten statt Eigenbau.</p>',
                 ]],
+                ['type' => 'code', 'data' => ['eyebrow' => 'Beispiel', 'title' => 'Ein Extension Point als Klasse', 'intro' => 'Statt eines Namens als Zeichenkette steht die Klasse des Extension Points im Parameter. REDAXO findet die Methode von selbst.', 'note' => 'Der Rückgabewert ersetzt den Inhalt – wie bisher beim OUTPUT_FILTER.',
+                    'items' => [
+                        $c('epClass', 'src/OutputFilter.php', 'php'),
+                    ]]],
                 ['type' => 'faq', 'tunes' => ['background' => 'muted'], 'data' => [
                     'variant' => 'stacked', 'eyebrow' => 'Fragen', 'title' => 'Häufige Fragen zu REDAXO 6', 'intro' => '',
                     'items' => [
@@ -1987,15 +2022,15 @@ vollständig: Module, Templates, Schema'],
                 ['type' => 'richtext', 'data' => [
                     'variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>Noch in Arbeit:</strong> Das Backend von REDAXO 6 wird gerade gebaut. Die Bilder zeigen den Stand vom November 2026 (Branch 6.x von redaxo/core) – Aussehen und Details können sich bis zur Veröffentlichung noch ändern.</p>'
+                    'text' => '<p class="t-warn"><strong>Noch in Arbeit:</strong> Das Backend von REDAXO 6 wird gerade gebaut. Texte und Bilder zeigen den Stand vom Dezember 2026 (Branch 6.x von redaxo/core) – Aussehen und Details können sich bis zur Veröffentlichung noch ändern.</p>'
                         . '<p>Lange lief auch das Backend von REDAXO 6 noch auf Bootstrap 3 und jQuery. Seit dem Umbau Ende Oktober 2026 ist es frei davon: eigene Komponenten, Farben über CSS-Variablen, ohne Sass.</p>',
                 ]],
                 ['type' => 'media_text', 'data' => ['variant' => 'left', 'eyebrow' => 'Struktur', 'title' => 'Vertraut, nur aufgeräumter',
                     'text' => '<p>Kategorien und Artikel, Sprachen, Status und Funktionen stehen da, wo REDAXO-Nutzer sie erwarten. Neu sind ruhigere Flächen, klare Linien und die Navigation mit Hauptmenü, AddOns und eigenen Bereichen.</p>',
                     'list' => '', 'image' => 'redaxo6-backend-struktur.jpg', 'ratio' => '16:9', 'split' => 'media']],
                 ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Inhalte', 'title' => 'Vertraute Block-Einpflege',
-                    'text' => '<p>Inhalte werden gepflegt wie bisher: Ein Artikel besteht aus Blöcken (Slices), „Block hinzufügen“ öffnet die Auswahl der erlaubten Module, und jeder Block hat seine Leiste zum Bearbeiten, Löschen, Online/Offline und Verschieben – nur im neuen Erscheinungsbild.</p>',
-                    'list' => "Arbeitsversion und Liveversion\nHistorie der Inhalte\nMetadaten in der Seitenleiste", 'image' => 'redaxo6-backend-inhalte.jpg', 'ratio' => '16:9', 'split' => 'media']],
+                    'text' => '<p>Inhalte werden gepflegt wie bisher: Ein Artikel besteht aus Blöcken (Slices), „Block hinzufügen“ öffnet die Auswahl der erlaubten Module, und jeder Block hat seine Leiste zum Bearbeiten, Löschen, Online/Offline und Verschieben – nur im neuen Erscheinungsbild.</p><p>Neu ist die Arbeitsversion im Core: Man bearbeitet einen Entwurf, eine Leiste zeigt den Status und bietet Vorschau, Verwerfen und Veröffentlichen. Veröffentlicht wird der Artikel als Ganzes; die Struktur listet alle Artikel mit offenen Änderungen.</p>',
+                    'list' => "Arbeitsversion: Vorschau, Verwerfen, Veröffentlichen\nHistorie stellt in den Entwurf zurück\nMetadaten in der Seitenleiste", 'image' => 'redaxo6-backend-inhalte.jpg', 'ratio' => '16:9', 'split' => 'media']],
                 ['type' => 'cards', 'tunes' => ['background' => 'muted'], 'data' => [
                     'variant' => 'image', 'eyebrow' => 'Hell und dunkel', 'title' => 'Ein Backend, zwei Farbschemata',
                     'intro' => 'Das Backend folgt der Einstellung des Systems – oder jeder legt im eigenen Profil hell oder dunkel fest. Hier dasselbe Formular eines Blocks in beiden Varianten.',
@@ -2005,19 +2040,20 @@ vollständig: Module, Templates, Schema'],
                         ['image' => 'redaxo6-backend-block-dunkel.jpg', 'eyebrow' => '', 'title' => 'Dunkel', 'text' => 'Dasselbe Formular im dunklen Schema – mit gedämpftem Grün für Bearbeiten-Bereiche.', 'link_label' => '', 'link' => ''],
                     ],
                 ]],
-                ['type' => 'media_text', 'data' => ['variant' => 'left', 'eyebrow' => 'Medienpool', 'title' => 'Medienpool im Overlay – und mehrsprachig',
-                    'text' => '<p>Der Medienpool öffnet sich als Overlay über der Seite statt in einem eigenen Fenster. Titel und Beschreibungen der Medien lassen sich jetzt je Sprache pflegen – die Sprachumschaltung steht direkt über der Liste.</p>',
-                    'list' => "Kein Popup-Fenster mehr\nTitel und Alt-Text je Sprache\nAuswahl mehrerer Dateien", 'image' => 'redaxo6-backend-medienpool.jpg', 'ratio' => '16:9', 'split' => 'media']],
+                ['type' => 'media_text', 'data' => ['variant' => 'left', 'eyebrow' => 'Medienpool', 'title' => 'Der neue Medienpool',
+                    'text' => '<p>Der Medienpool ist neu gebaut: links ein Kategoriebaum mit der Anzahl der Dateien und „Alle Medien“, oben Reiter je Dateiart, die Dateien als Liste oder Kacheln, dazu eine Suche, die auch Originalnamen und Beschreibungen findet. Er öffnet sich als Overlay statt in einem eigenen Fenster; Titel und Beschreibungen gibt es je Sprache.</p>',
+                    'list' => "Kategoriebaum, Reiter je Dateiart, Liste oder Kacheln\nMehrere Dateien per Drag and Drop hochladen\nFokuspunkt für Bilder\nTitel und Alt-Text je Sprache", 'image' => 'redaxo6-backend-medienpool.jpg', 'ratio' => '16:9', 'split' => 'media']],
                 ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Linkmap', 'title' => 'Seiten wählen in zwei Spalten',
                     'text' => '<p>Auch die Linkmap kommt als Overlay: links die Kategorien, rechts die Artikel der gewählten Kategorie. Overlays lassen sich stapeln – etwa der Medienpool aus einem Formular in einem Overlay heraus.</p>',
                     'list' => '', 'image' => 'redaxo6-backend-linkmap.jpg', 'ratio' => '16:9', 'split' => 'media']],
                 ['type' => 'media_text', 'data' => ['variant' => 'left', 'eyebrow' => 'Unterwegs', 'title' => 'Auch auf dem Telefon bedienbar',
-                    'text' => '<p>Auf schmalen Bildschirmen klappt das Menü ein, und Tabellen stellen ihre Zeilen untereinander dar. So bleibt die Struktur auch auf dem Telefon lesbar.</p>',
+                    'text' => '<p>Auf schmalen Bildschirmen klappt das Menü ein, Leisten werden zu Menüs, und Tabellen stellen ihre Zeilen untereinander dar. So lassen sich Struktur und Inhalte auch auf dem Telefon pflegen.</p>',
                     'list' => '', 'image' => 'redaxo6-backend-mobil.jpg', 'ratio' => '3:4', 'split' => 'text']],
                 ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => [
                     'variant' => 'icons', 'eyebrow' => 'Unter der Haube', 'title' => 'Was technisch neu ist', 'intro' => '', 'size' => 'm',
                     'items' => [
                         ['icon' => 'code', 'title' => 'Ohne Bootstrap und jQuery', 'text' => 'Eigene Komponenten mit eigenem JavaScript – seit dem Umbau Ende Oktober 2026 ohne Bootstrap, jQuery und Sass.', 'link_label' => '', 'link' => ''],
+                        ['icon' => 'squares-four', 'title' => 'Komponenten statt Fragmente', 'text' => 'Kästen, Knöpfe, Hinweise, Tabellen und Raster sind Klassen mit eigener View – die Fragmente aus REDAXO 5 fallen vor 6.0 weg.', 'link_label' => '', 'link' => ''],
                         ['icon' => 'paint-brush', 'title' => 'Farben als CSS-Variablen', 'text' => 'Hell und dunkel aus denselben Variablen – AddOns nutzen sie und passen sich automatisch an.', 'link_label' => '', 'link' => ''],
                         ['icon' => 'app-window', 'title' => 'Overlays statt Popups', 'text' => 'Medienpool, Linkmap und andere Seiten öffnen sich in gestapelten Dialogen im selben Fenster.', 'link_label' => '', 'link' => ''],
                         ['icon' => 'shield-check', 'title' => 'Content-Security-Policy', 'text' => 'Die Backend-Seiten senden eine CSP: Skripte und Styles nur aus erlaubten Quellen.', 'link_label' => '', 'link' => ''],
@@ -2038,7 +2074,7 @@ vollständig: Module, Templates, Schema'],
                     'items' => [
                         $c('beModule', 'src/Module/HeroModule.php', 'php'),
                     ]]],
-                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eigenes Markup mit den Klassen des Cores', 'intro' => 'So sieht das Markup aus, das der Core selbst erzeugt. Ab 992 px steht das Label links, darunter darüber.', 'note' => 'data-confirm fragt vor dem Absenden nach – ohne eigenes JavaScript.',
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Eigenes Markup mit den Klassen des Cores', 'intro' => 'So sieht das Markup aus, das der Core selbst erzeugt. Das Label steht immer über dem Feld.', 'note' => 'data-confirm fragt vor dem Absenden nach – ohne eigenes JavaScript.',
                     'items' => [
                         $c('beMarkup', 'Modul-Eingabe oder Backend-Seite', 'html'),
                     ]]],
@@ -2074,7 +2110,7 @@ vollständig: Module, Templates, Schema'],
                     'title' => 'Ein Projekt anlegen', 'text' => 'Composer, eine .env-Datei und zwei Konsolenbefehle – dann läuft REDAXO 6.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Voraussetzungen: PHP 8.5, Composer und eine MySQL- oder MariaDB-Datenbank. Der Webserver zeigt auf den Ordner <code>public</code>.</p>']],
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom Dezember 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Voraussetzungen: PHP 8.5, Composer und eine MySQL- oder MariaDB-Datenbank. Der Webserver zeigt auf den Ordner <code>public</code>.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '1. Projekt holen', 'intro' => 'Das Projekt-Skelett redaxo/project holt den Core als Abhängigkeit. Solange es keine stabile Version gibt, ist :6.x-dev nötig.', 'note' => '',
                     'items' => [
                         $c('create', 'Terminal', 'bash'),
@@ -2102,7 +2138,7 @@ vollständig: Module, Templates, Schema'],
                     'title' => 'Module und Templates als Klassen', 'text' => 'Kein PHP-Code mehr in der Datenbank: Module und Templates liegen im Projekt, versioniert wie jeder andere Code.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Ein Modul erbt von <code>Module</code> und trägt das Attribut <code>#[AsModule]</code>. Seine Felder sind Eigenschaften mit Feldtypen als Attributen – daraus baut REDAXO das Formular im Backend, speichert die Werte als JSON im Slice und füllt die Eigenschaften für die Ausgabe. REDAXO findet die Klassen von selbst.</p>']],
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom Dezember 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Ein Modul erbt von <code>Module</code> und trägt das Attribut <code>#[AsModule]</code>. Seine Felder sind Eigenschaften mit Feldtypen als Attributen – daraus baut REDAXO das Formular im Backend, speichert die Werte als JSON im Slice und füllt die Eigenschaften für die Ausgabe. REDAXO findet die Klassen von selbst.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Ein Modul', 'intro' => 'Text, Textarea, Bild aus dem Medienpool und ein Link auf einen Artikel.', 'note' => 'Weitere Feldtypen: Number, Email, Url, Checkbox, Choice, DatePicker, Collection (Wiederholgruppe) …',
                     'items' => [
                         $c('module', 'src/Module/TeaserModule.php', 'php'),
@@ -2139,7 +2175,7 @@ vollständig: Module, Templates, Schema'],
                     'title' => 'YForm: Tabellen als Klassen', 'text' => 'Tabellen, Felder und Listen stehen im Projekt – migrate legt die Tabellen an, das Backend zeigt sie unter „Daten“.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>YForm 6 ist noch nicht stabil und kommt bis dahin direkt von GitHub. Eine Tabelle ist eine Klasse mit <code>#[AsTable]</code>; ihre Felder liefert <code>fields()</code>, die Spalten der Liste im Backend <code>list()</code>.</p>']],
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom Dezember 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>YForm 6 ist noch nicht stabil und kommt bis dahin direkt von GitHub. Eine Tabelle ist eine Klasse mit <code>#[AsTable]</code>; ihre Felder liefert <code>fields()</code>, die Spalten der Liste im Backend <code>list()</code>.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'YForm installieren', 'intro' => '', 'note' => '',
                     'items' => [
                         $c('yrequire', 'Terminal', 'bash'),
@@ -2163,7 +2199,7 @@ vollständig: Module, Templates, Schema'],
                     'title' => 'Navigation als Baum', 'text' => 'Menüs, Seitennavigation, Brotkrumen und strukturierte Daten – mit nav, dem Nachfolger von navigation_array.']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
-                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom November 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Das AddOn <a href="https://github.com/KLXM/nav">nav</a> ist der Nachfolger von navigation_array für REDAXO 6: <code>Nav</code> liefert die Struktur als typisierte Einträge (<code>NavItem</code>: label, url, active, current, children …) und Werkzeuge, sie aufzulösen – <code>walk()</code>, <code>flatten()</code>, <code>branch()</code>, <code>siblings()</code>, Brotkrumen. Die Ausgabe ist dein Code. Offline-Kategorien, solche ohne Recht und – mit yrewrite – die anderen Domains fehlen; Datensätze mit Detailseite können als Einträge unter ihrer Übersicht stehen. fluid baut sein Menü selbst damit.</p>']],
+                    'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht im Branch 6.x von redaxo/core. Die Beispiele entsprechen dem Stand vom Dezember 2026 – Namen und Details können sich bis zur Veröffentlichung noch ändern.</p><p>Das AddOn <a href="https://github.com/KLXM/nav">nav</a> ist der Nachfolger von navigation_array für REDAXO 6: <code>Nav</code> liefert die Struktur als typisierte Einträge (<code>NavItem</code>: label, url, active, current, children …) und Werkzeuge, sie aufzulösen – <code>walk()</code>, <code>flatten()</code>, <code>branch()</code>, <code>siblings()</code>, Brotkrumen. Die Ausgabe ist dein Code. Offline-Kategorien, solche ohne Recht und – mit yrewrite – die anderen Domains fehlen; Datensätze mit Detailseite können als Einträge unter ihrer Übersicht stehen. fluid baut sein Menü selbst damit.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'nav installieren', 'intro' => '', 'note' => '',
                     'items' => [
                         $c('navInstall', 'Terminal', 'bash'),

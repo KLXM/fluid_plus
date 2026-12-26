@@ -2,6 +2,8 @@
 
 ## Unveröffentlicht
 
+- Demo „REDAXO 6“: Bereich „REDAXO 6“ auf den Stand des Cores vom Dezember 2026 gebracht (deutsch und englisch) – View-Komponenten statt Fragmente, Extension Points als Klassen mit `#[AsExtension]` (mit Beispiel), der neu gebaute Medienpool und die Arbeitsversion, die einen Artikel als Ganzes veröffentlicht; Gegenüberstellung REDAXO 5/6 um diese Punkte ergänzt, Labels im Markup-Beispiel stehen über den Feldern. Neue Backend-Screenshots (`redaxo6-backend-*.jpg`).
+- Hero mit Hintergrund „fluid“: Die Lavalampe bleibt ohne das CSS des Kits verborgen – in der Vorschau eines Blocks im Backend erschien sie bisher als großer schwarzer Fleck.
 - Kit „NativeCSS“, Hauptmenü: drei Ebenen statt zwei – Unterseiten einer Seite im Aufklappmenü stehen eingerückt darunter (auch im Menü auf dem Handy). Bisher fehlte die dritte Ebene im Menü ganz.
 - News-Beiträge: Im Bearbeiten-Modus öffnet ein Klick auf den Kopf des Beitrags (Titel, Datum, Autor, Tags, Bild) die Seiteneinstellungen mit den Bereichen „Beitrag“, „Soziale Netzwerke“ (Teaserbild) und „Suchmaschinen“ (Kurztext). Verlangt fluid mit `data-fluid-page`.
 - Kit „NativeCSS“: Beim Bearbeiten von Text direkt auf der Seite behalten Absätze, Listen und Initiale ihre Abstände (die Regeln von `.prose` gelten auch im Editor). Verlangt für Code-Auszeichnungen fluid mit Inline-Code im Profil `tiptap.fluid`.
