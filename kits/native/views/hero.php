@@ -23,6 +23,26 @@ $ratio = (string) ($d['ratio'] ?? '') ?: '4:5';
 $points = fluid_lines($d['points'] ?? '');
 $text = trim((string) $d['text']);
 $eager = ['eager' => true];
+// Background „fluid“: a lava lamp – blobs rise, merge and part (SVG goo filter, light from above). Shown by CSS only
+// in sections with .bg-fluid; motion only with .has-motion and without „Bewegung reduzieren“.
+$goo = 'nv-goo-' . $b->titleId();
+$lava = '<svg class="nv-lava" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><defs>'
+    . '<filter id="' . e($goo) . '" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">'
+    . '<feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur"/>'
+    . '<feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="goo"/>'
+    . '<feGaussianBlur in="goo" stdDeviation="7" result="soft"/>'
+    . '<feSpecularLighting in="soft" surfaceScale="7" specularConstant=".85" specularExponent="22" lighting-color="#fff" result="spec"><fePointLight x="120" y="-80" z="260"/></feSpecularLighting>'
+    . '<feComposite in="spec" in2="goo" operator="in" result="shine"/>'
+    . '<feComposite in="goo" in2="shine" operator="arithmetic" k1="0" k2="1" k3=".6" k4="0" result="lit"/>'
+    . '<feGaussianBlur in="goo" stdDeviation="20" result="halo"/><feColorMatrix in="halo" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .45 0" result="glow"/>'
+    . '<feMerge><feMergeNode in="glow"/><feMergeNode in="lit"/></feMerge>'
+    . '</filter></defs><g filter="url(#' . e($goo) . ')">'
+    . '<circle class="nv-lava__b nv-lava__b--1" cx="200" cy="330" r="92"/>'
+    . '<circle class="nv-lava__b nv-lava__b--2" cx="150" cy="250" r="58"/>'
+    . '<circle class="nv-lava__b nv-lava__b--3" cx="255" cy="215" r="50"/>'
+    . '<circle class="nv-lava__b nv-lava__b--4" cx="205" cy="160" r="42"/>'
+    . '<circle class="nv-lava__b nv-lava__b--5" cx="175" cy="170" r="30"/>'
+    . '</g></svg>';
 $eyebrow = trim((string) ($d['eyebrow'] ?? ''));
 
 $textHtml = static function (string $titleClass = 'h1') use ($b, $d, $text, $points, $eyebrow, $v): string {
@@ -59,6 +79,7 @@ if ('fullbleed' === $v):
 </div>
 <?php elseif ('type' === $v): ?>
 <div class="wrap nv-hero nv-hero--type">
+  <?= $lava ?>
   <div class="nv-hero__text"><?= $textHtml('nv-hero__display') ?></div>
   <?= fluid_image($d['image'] ?? null, '(min-width: 1280px) 1280px, 100vw', '21:9' === $ratio ? '21:9' : '16:9', 'nv-hero__media ncss-radius-lg', $eager) ?>
 </div>
@@ -68,6 +89,7 @@ if ('fullbleed' === $v):
 <div class="wrap">
   <div class="ncss-split-container">
     <div class="ncss-split nv-hero nv-hero--split<?= '' !== $media ? ' nv-hero--media' : '' ?>">
+      <?= $lava ?>
       <div class="ncss-split-content nv-hero__text"><?= $textHtml() ?></div>
       <?php if ('' !== $media): ?><div class="ncss-split-media"><?= $media ?></div><?php endif ?>
     </div>
@@ -77,6 +99,7 @@ if ('fullbleed' === $v):
     $media = 'compact' === $v ? '' : fluid_image($d['image'] ?? null, '(min-width: 1280px) 1280px, 100vw', '16:9', 'nv-hero__media', $eager);
 ?>
 <div class="wrap nv-hero nv-hero--<?= e($v) ?>">
+  <?= $lava ?>
   <div class="nv-hero__text"><?= $textHtml() ?></div>
   <?= $media ?>
 </div>

@@ -2,7 +2,7 @@
 
 ## Unveröffentlicht
 
-- Hintergrund „fluid“: Der Tropfen im Hero fließt gleichmäßig – drei überlagerte Bewegungen (Form, Strecken, Drehen) ohne Zwischenhalt, Strecken und Drehen über die Grafikkarte. Mit reduzierter Bewegung bleibt er wie bisher still.
+- Hintergrund „fluid“: Im Hero steht statt des Tropfens eine Lavalampe – Blasen in der Akzentfarbe steigen und sinken, verschmelzen und reißen wieder ab, mit Glanz und Glut (SVG-Filter, CSP-tauglich). Mit reduzierter Bewegung steht sie still. Heros ohne die neue Ausgabe behalten den Tropfen, der jetzt gleichmäßig fließt.
 - Demo „REDAXO 6“, Seite „Native Module“: Vergleich „fluid-Element oder normales Modul?“ als Tabelle und Hinweis, dass Texte normaler Module direkt auf der Seite getippt werden (deutsch und englisch).
 - Demo „REDAXO 6“: News-Beitrag „Ho ho ho: fluid und fluid plus sind komplett“ (deutsch und englisch) – normale Module auf der Seite, Rückgängig und Wiederholen, Feinschliff; Bilder `fluid-weihnachten-2026.jpg`, `fluid-module-inline.jpg` und `fluid-rueckgaengig.jpg`.
 - Demo „REDAXO 6“: News-Beitrag „Vom Modul zum Element – Schritt für Schritt“ (deutsch und englisch) – Unterschied zwischen Modul und Element mit der Vergleichstabelle, Umbau in vier Schritten mit Code; Bild `fluid-modul-zu-element.jpg`.

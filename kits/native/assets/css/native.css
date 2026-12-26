@@ -510,7 +510,7 @@
   @keyframes nv-fluid-wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   /* the drop (hero only): light enough for dark text on top, shape like a drop of water that never settles */
   .sec--hero.bg-fluid .nv-hero { position: relative; }
-  .sec--hero.bg-fluid .nv-hero::after { content: ""; position: absolute; z-index: -1; inset-block-start: 50%; inset-inline-end: clamp(-12rem, -8vw, -2rem);
+  .sec--hero.bg-fluid .nv-hero:not(:has(> .nv-lava, > * > .nv-lava))::after { content: ""; position: absolute; z-index: -1; inset-block-start: 50%; inset-inline-end: clamp(-12rem, -8vw, -2rem);
     inline-size: clamp(16rem, 12rem + 26vw, 38rem); aspect-ratio: 1; pointer-events: none; translate: 0 -55%;
     background:
       radial-gradient(ellipse 22% 14% at 30% 24%, color-mix(in srgb, var(--nv-fl-hi) 80%, transparent), transparent 70%),
@@ -520,15 +520,30 @@
       0 2.5rem 5rem -2.5rem color-mix(in oklch, var(--f-a) 45%, transparent);
     border-radius: 58% 42% 55% 45% / 48% 52% 48% 52%; opacity: .85; will-change: transform;
     animation: nv-fluid-drop 13s ease-in-out infinite alternate, nv-fluid-stretch 7s ease-in-out -2s infinite alternate, nv-fluid-turn 17s ease-in-out -5s infinite alternate; }
-  /* three independent two-point motions with unrelated durations: no stops, hardly repeats; scale/rotate run on the compositor */
+  /* hero drop (fallback for heroes without lava markup): three independent two-point motions, no stops */
   @keyframes nv-fluid-drop { from { border-radius: 58% 42% 55% 45% / 48% 52% 48% 52%; } to { border-radius: 38% 62% 66% 34% / 62% 36% 64% 38%; } }
   @keyframes nv-fluid-stretch { from { scale: 1.07 .94; } to { scale: .94 1.07; } }
   @keyframes nv-fluid-turn { from { rotate: -18deg; } to { rotate: 24deg; } }
+  /* lava lamp of the hero (views/hero.php): blobs rise and sink, the goo filter merges them */
+  .nv-lava { display: none; }
+  .sec--hero.bg-fluid .nv-lava { display: block; position: absolute; z-index: -1; inset-block-start: 50%; inset-inline-end: clamp(-10rem, -6vw, -1rem);
+    inline-size: clamp(18rem, 12rem + 28vw, 40rem); block-size: auto; aspect-ratio: 1; translate: 0 -52%; pointer-events: none; overflow: visible; opacity: .78; }
+  .nv-lava__b { fill: var(--f-a); transform-box: fill-box; transform-origin: center;
+    animation: nv-lava-1 19s ease-in-out infinite alternate; }
+  .nv-lava__b--1 { fill: color-mix(in oklch, var(--f-a) 88%, #000); animation-name: nv-lava-base; animation-duration: 13s; }
+  .nv-lava__b--2 { animation-duration: 17s; animation-delay: -6s; }
+  .nv-lava__b--3 { animation-name: nv-lava-2; animation-duration: 21s; animation-delay: -11s; }
+  .nv-lava__b--4 { animation-name: nv-lava-3; animation-duration: 15s; animation-delay: -3s; }
+  .nv-lava__b--5 { animation-name: nv-lava-2; animation-duration: 23s; animation-delay: -16s; }
+  @keyframes nv-lava-base { from { translate: -8px 6px; scale: 1.08 .94; } to { translate: 10px -6px; scale: .95 1.06; } }
+  @keyframes nv-lava-1 { from { translate: 30px 70px; scale: 1.1 .9; } to { translate: -20px -150px; scale: .88 1.14; } }
+  @keyframes nv-lava-2 { from { translate: -40px 110px; scale: .9 1.1; } to { translate: 20px -100px; scale: 1.12 .92; } }
+  @keyframes nv-lava-3 { from { translate: 25px -30px; scale: 1; } to { translate: -35px 150px; scale: 1.15 .9; } }
   /* optional image of the hero „Großer Schriftzug“: while editing a slim strip instead of a 16:9 area */
   .nv-hero--type > .frame--empty { aspect-ratio: auto; min-block-size: 0; padding: var(--f-s-s) var(--f-s-m); background: none; border: 1px dashed var(--f-line); }
-  @container (max-width: 48rem) { .sec--hero.bg-fluid .nv-hero::after { opacity: .5; inset-block-start: 20%; } }
-  @media (prefers-reduced-motion: reduce) { .sec.bg-fluid::before, .sec.bg-fluid::after, .sec--hero.bg-fluid .nv-hero::after { animation: none; will-change: auto; } }
-  html:not(.has-motion) .sec.bg-fluid::before, html:not(.has-motion) .sec.bg-fluid::after, html:not(.has-motion) .sec--hero.bg-fluid .nv-hero::after { animation: none; }
+  @container (max-width: 48rem) { .sec--hero.bg-fluid .nv-hero::after, .sec--hero.bg-fluid .nv-lava { opacity: .5; inset-block-start: 20%; } }
+  @media (prefers-reduced-motion: reduce) { .sec.bg-fluid::before, .sec.bg-fluid::after, .sec--hero.bg-fluid .nv-hero::after, .nv-lava__b { animation: none; will-change: auto; } }
+  html:not(.has-motion) .sec.bg-fluid::before, html:not(.has-motion) .sec.bg-fluid::after, html:not(.has-motion) .sec--hero.bg-fluid .nv-hero::after, html:not(.has-motion) .nv-lava__b { animation: none; }
   @media (forced-colors: active) { .sec.bg-fluid::before, .sec.bg-fluid::after, .sec--hero.bg-fluid .nv-hero::after { display: none; } }
 
   /* Quiet header: „Darstellung“ without a frame, call to action as a link with an arrow – the menu stays the loudest thing */
