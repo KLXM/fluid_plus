@@ -27,7 +27,7 @@
         "klxm/video_editor": "^1.0@dev",
         "klxm/videojs": "^1.0@dev",
         "klxm/maps": "^1.0@dev",
-        "loupe/loupe": "^1.1",
+        "klxm/search": "^1.0@dev",
         "yakamara/yform": "^6.0@dev"
     },
     "conflict": {

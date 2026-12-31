@@ -1,11 +1,11 @@
 <?php
 /**
- * Search (Klxm\Fluid\Search\Search, Loupe): search field and hits with text excerpt. Works without JavaScript (GET ?q=).
+ * Search (klxm/search): search field and hits with text excerpt. Works without JavaScript (GET ?q=).
  * @var Block $b  @var array $d
  */
 use Klxm\Fluid\Block;
 use Klxm\Fluid\Live;
-use Klxm\FluidPlus\Search\Search;
+use Klxm\Search\Search;
 use Redaxo\Core\Http\Request;
 use Redaxo\Core\Language\Language;
 

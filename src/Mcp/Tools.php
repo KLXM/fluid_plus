@@ -8,7 +8,7 @@ use Klxm\Fluid\BlockData;
 use Klxm\FluidPlus\News\News;
 use Klxm\Fluid\Data\FluidBlocks;
 use Klxm\Fluid\Data\YFormBridge;
-use Klxm\Fluid\Search\Search;
+use Klxm\Search\Search;
 use Klxm\Fluid\Settings;
 use Redaxo\Core\Content\Article;
 use Redaxo\Core\Core;

@@ -2,6 +2,7 @@
 
 ## Unveröffentlicht
 
+- **Suche als eigenes AddOn** [klxm/search](https://github.com/KLXM/search): Index, Konsole und API liegen jetzt dort, fluid plus verlangt es. Das Element „Suche“ und das MCP-Werkzeug `search` nutzen `Klxm\Search\Search` (das MCP-Werkzeug fand die Klasse nach dem Umzug in fluid plus nicht mehr). Der Befehl heißt `search:index` (vorher `fluid:search-index`), der Extension Point `Klxm\Search\ExtensionPoint\SearchDocument` (vorher `FLUID_SEARCH_DOCUMENT`); `Klxm\FluidPlus\Search\Search` entfällt. Der alte Index unter `data/addons/fluid_plus/search` wird nicht mehr gebraucht und kann gelöscht werden.
 - Demo „REDAXO 6“: Bereich „REDAXO 6“ auf den Stand des Cores vom Dezember 2026 gebracht (deutsch und englisch) – View-Komponenten statt Fragmente, Extension Points als Klassen mit `#[AsExtension]` (mit Beispiel), der neu gebaute Medienpool und die Arbeitsversion, die einen Artikel als Ganzes veröffentlicht; Gegenüberstellung REDAXO 5/6 um diese Punkte ergänzt, Labels im Markup-Beispiel stehen über den Feldern. Neue Backend-Screenshots (`redaxo6-backend-*.jpg`).
 - Hero mit Hintergrund „fluid“: Die Lavalampe bleibt ohne das CSS des Kits verborgen – in der Vorschau eines Blocks im Backend erschien sie bisher als großer schwarzer Fleck.
 - Kit „NativeCSS“, Hauptmenü: drei Ebenen statt zwei – Unterseiten einer Seite im Aufklappmenü stehen eingerückt darunter (auch im Menü auf dem Handy). Bisher fehlte die dritte Ebene im Menü ganz.
