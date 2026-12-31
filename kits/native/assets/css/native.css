@@ -529,7 +529,7 @@
   /* lava lamp of the hero (views/hero.php): blobs rise and sink, the goo filter merges them */
   .nv-lava { display: none; }
   .sec--hero.bg-fluid .nv-lava { display: block; position: absolute; z-index: -1; inset-block-start: 50%; inset-inline-end: clamp(-10rem, -6vw, -1rem);
-    inline-size: clamp(18rem, 12rem + 28vw, 40rem); block-size: auto; aspect-ratio: 1; translate: 0 -52%; pointer-events: none; overflow: visible; opacity: var(--nv-lava-o, .82); }
+    inline-size: clamp(18rem, 12rem + 28vw, 40rem); block-size: auto; aspect-ratio: 400 / 480; translate: 0 -50%; pointer-events: none; overflow: visible; opacity: var(--nv-lava-o, .82); }
   /* readability: the lava fades out towards the text column; on narrow screens (text on top of it) it steps back further
      and the text gets a soft halo in the page colour (not on gradient text, where the halo would shine through) */
   .sec--hero.bg-fluid .nv-lava { mask-image: linear-gradient(to right, transparent 0, rgb(0 0 0 / .25) 30%, #000 62%), linear-gradient(transparent 0, rgb(0 0 0 / .3) 22%, #000 48%);

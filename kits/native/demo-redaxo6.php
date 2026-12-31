@@ -9,16 +9,89 @@ use Redaxo\Core\Filesystem\Path;
  * Blocks with 'children' => [[column, block], …] are created as a layout with column blocks (real slices).
  */
 
-$cta = [
-    'type' => 'cta', 'tunes' => ['background' => 'accent'],
-    'data' => [
+// Closing call to action per topic, so that the pages don't all end the same way
+$cta = static fn (string $topic): array => match ($topic) {
+    'try' => ['type' => 'cta', 'tunes' => ['background' => 'accent'], 'data' => [
         'variant' => 'band', 'eyebrow' => 'Ausprobieren',
         'title' => 'Diese Seite ist mit REDAXO 6 und fluid gebaut.',
         'text' => 'Anmelden, auf „Bearbeiten“ tippen – und jeden Text, jedes Bild und das ganze Design direkt hier ändern.',
-        'button_label' => 'Wie Bearbeiten funktioniert', 'button_link' => '/bearbeiten',
-        'button2_label' => 'Technik ansehen', 'button2_link' => '/technik',
-    ],
-];
+        'button_label' => 'Wie Bearbeiten funktioniert', 'button_link' => '/fluid/bearbeiten/',
+        'button2_label' => 'Technik ansehen', 'button2_link' => '/redaxo-6/technik/',
+    ]],
+    'edit' => ['type' => 'cta', 'tunes' => ['background' => 'tint'], 'data' => [
+        'variant' => 'split', 'eyebrow' => 'Nächster Schritt',
+        'title' => 'Text anklicken, ändern, fertig.',
+        'text' => 'So fühlt sich Bearbeiten auf der Website an – mit Vorschau beim Tippen und der Arbeitsversion im Hintergrund.',
+        'button_label' => 'Bearbeiten ansehen', 'button_link' => '/fluid/bearbeiten/',
+        'button2_label' => 'fluid auf GitHub', 'button2_link' => 'https://github.com/KLXM/fluid',
+        'image' => 'fluid-website.jpg',
+    ]],
+    'dev' => ['type' => 'cta', 'tunes' => ['background' => 'dark'], 'data' => [
+        'variant' => 'band', 'eyebrow' => 'Für Entwickler',
+        'title' => 'Ein Element ist eine kleine Klasse.',
+        'text' => 'Felder als Attribute, Ausgabe in output() – Seitenleiste, Vorschau und Speichern erledigt fluid.',
+        'button_label' => 'Vom Modul zum Element', 'button_link' => '/news/vom-modul-zum-element-schritt-fuer-schritt/',
+        'button2_label' => 'Code auf GitHub', 'button2_link' => 'https://github.com/KLXM/fluid',
+    ]],
+    'kit' => ['type' => 'cta', 'tunes' => ['background' => 'tint'], 'data' => [
+        'variant' => 'split', 'eyebrow' => 'Zum Anschauen',
+        'title' => 'Ein ganzes Kit in klein: Bulma.',
+        'text' => 'Das Beispiel-Kit zeigt, wie wenig Code eine eigene Gestaltung braucht – kommentiert und zum Nachbauen.',
+        'button_label' => 'Bulma-Kit ansehen', 'button_link' => 'https://bulma.fluid.klxm.de/',
+        'button2_label' => 'Code auf GitHub', 'button2_link' => 'https://github.com/KLXM/fluid_kit_bulma',
+        'image' => 'fluid-kit-bulma-start.jpg',
+    ]],
+    'plus' => ['type' => 'cta', 'tunes' => ['background' => 'fluid'], 'data' => [
+        'variant' => 'big', 'eyebrow' => 'fluid plus',
+        'title' => 'Alle Elemente auf einen Blick.',
+        'text' => 'Über 30 Elemente, ein Style-Editor und Design-Vorlagen – alles direkt auf der Seite bearbeitbar.',
+        'button_label' => 'Elemente ansehen', 'button_link' => '/plus/elemente/',
+        'button2_label' => 'Abschnitte und Spalten', 'button2_link' => '/plus/abschnitte-spalten/',
+    ]],
+    'design' => ['type' => 'cta', 'tunes' => ['background' => 'tint'], 'data' => [
+        'variant' => 'split', 'eyebrow' => 'Gestaltung',
+        'title' => 'Das Design ändern Sie auf der Seite.',
+        'text' => 'Farben, Schriften, Kopf und Fuß im Style-Editor – für die ganze Website oder nur für einen Bereich.',
+        'button_label' => 'Schriften', 'button_link' => '/plus/schriften/',
+        'button2_label' => 'NativeCSS', 'button2_link' => '/news/nativecss-css-das-der-browser-schon-kann/',
+        'image' => 'fluid-design.jpg',
+    ]],
+    'data' => ['type' => 'cta', 'tunes' => ['background' => 'accent'], 'data' => [
+        'variant' => 'band', 'eyebrow' => 'Daten',
+        'title' => 'Datensätze pflegen wie Seiten.',
+        'text' => 'YForm-Tabellen auf der Website bearbeiten – mit Entwurf, geplanter Veröffentlichung und Versionen.',
+        'button_label' => 'Beispiele ansehen', 'button_link' => '/plus/daten/',
+        'button2_label' => 'News als Datensätze', 'button2_link' => '/plus/daten/news-als-datensaetze/',
+    ]],
+    'r6' => ['type' => 'cta', 'tunes' => ['background' => 'dark'], 'data' => [
+        'variant' => 'big', 'eyebrow' => 'REDAXO 6',
+        'title' => 'Lieber gleich selbst ausprobieren?',
+        'text' => 'Ein Projekt ist in wenigen Minuten angelegt: composer, ein Befehl für die Datenbank, fertig.',
+        'button_label' => 'Projekt anlegen', 'button_link' => '/redaxo-6/projekt-anlegen/',
+        'button2_label' => 'Umstieg von REDAXO 5', 'button2_link' => '/redaxo-6/umstieg-von-redaxo-5/',
+    ]],
+    'migrate' => ['type' => 'cta', 'tunes' => ['background' => 'accent'], 'data' => [
+        'variant' => 'band', 'eyebrow' => 'Schritt für Schritt',
+        'title' => 'Der Umstieg muss nicht auf einmal passieren.',
+        'text' => 'Erst ein kleines Projekt, dabei die eigene Vorlage für Module und Templates finden – der Rest folgt.',
+        'button_label' => 'Module und Templates', 'button_link' => '/redaxo-6/module-und-templates/',
+        'button2_label' => 'Was sich ändert', 'button2_link' => '/redaxo-6/was-sich-aendert/',
+    ]],
+    'news' => ['type' => 'cta', 'tunes' => ['background' => 'tint'], 'data' => [
+        'variant' => 'band', 'eyebrow' => 'Weiterlesen',
+        'title' => 'Es gibt noch mehr Neues.',
+        'text' => 'Alle Beiträge rund um fluid, die KLXM AddOns und REDAXO 6.',
+        'button_label' => 'Alle News', 'button_link' => '/news/',
+        'button2_label' => 'KLXM AddOns', 'button2_link' => '/klxm-addons/',
+    ]],
+    'story' => ['type' => 'cta', 'tunes' => ['background' => 'fluid'], 'data' => [
+        'variant' => 'big', 'eyebrow' => 'Mitmachen',
+        'title' => 'Und jetzt Sie.',
+        'text' => 'fluid ist frei unter MIT-Lizenz: installieren, ausprobieren, Fehler melden, mitbauen.',
+        'button_label' => 'fluid auf GitHub', 'button_link' => 'https://github.com/KLXM/fluid',
+        'button2_label' => 'Wie Bearbeiten funktioniert', 'button2_link' => '/fluid/bearbeiten/',
+    ]],
+};
 
 // YForm (only if installed): sample rows for the page „Daten“. The tables and the form are classes in the
 // project (#[AsTable]/#[AsForm], templates in examples/yform) – YForm creates the tables on `console migrate`.
@@ -1058,7 +1131,7 @@ Anleitung in acht Schritten', 'button_label' => 'Bulma-Kit ansehen', 'button_lin
                 ['type' => 'stats', 'tunes' => ['background' => 'fluid'], 'data' => ['variant' => 'row', 'eyebrow' => 'In Zahlen', 'title' => 'Klein im Kern. Groß im Paket.', 'intro' => '', 'items' => [['value' => '31', 'label' => 'Elemente', 'text' => 'in den Kits von fluid plus'], ['value' => '96', 'label' => 'Komponenten', 'text' => 'von NativeCSS'], ['value' => '91', 'label' => 'Tests', 'text' => 'für fluid und fluid plus'], ['value' => '330+', 'label' => 'Commits', 'text' => 'seit dem 8. Oktober 2026']]]],
                 ['type' => 'posts', 'data' => ['variant' => 'cards', 'eyebrow' => '#neu', 'title' => 'Neu bei fluid.', 'intro' => '', 'blog' => '', 'limit' => 3, 'pager' => false, 'tags' => false, 'size' => 'm', 'more' => '/news', 'empty_text' => '']],
                 ['type' => 'steps', 'data' => ['variant' => 'timeline', 'eyebrow' => '#fahrplan', 'title' => 'Wie es weitergeht.', 'intro' => '', 'items' => [['meta' => 'Okt. 2026', 'title' => 'Erste Fassung', 'text' => 'Bearbeiten auf der Website, Kits und Elemente – aus KLXM Studio nach REDAXO 6 gebracht.', 'icon' => ''], ['meta' => 'Nov. 2026', 'title' => 'Beta und Schnitt', 'text' => 'Schlanker Kern, fluid plus für den Rest, eigenständige AddOns für alle.', 'icon' => ''], ['meta' => 'mit REDAXO 6', 'title' => 'fluid 1.0', 'text' => 'Die erste stabile Fassung – zusammen mit REDAXO 6.', 'icon' => ''], ['meta' => 'danach', 'title' => 'fluid 1.1', 'text' => 'Auch gewöhnliche Module direkt auf der Seite bearbeiten.', 'icon' => '']]]],
-                $cta,
+                $cta('try'),
             ],
         ],
 
@@ -1073,7 +1146,7 @@ Mit oder ohne Kit']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Mit oder ohne Kit</h2><p>Ohne Kit bearbeitet fluid die Module und Templates Ihres Projekts – so, wie sie sind. Mit einem Kit kommen fertige Elemente, ein Style-Editor und eine durchgestaltete Website dazu. Die Kits stecken in <a href="/plus">fluid plus</a>.</p><p>fluid braucht nur REDAXO 6 und TipTap. Empfohlen ist yrewrite für Adressen und SEO-Felder – sonst gelten die Adressen des Cores. Mehr zur Einrichtung unter <a href="/fluid-projekt">fluid-Projekt</a>.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => '', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/fluid
 php bin/console migrate']]]],
-                $cta,
+                $cta('edit'),
             ],
         ],
 
@@ -1165,7 +1238,7 @@ php bin/console migrate']]]],
                     ]]],
                 // the same hint as a block – only if examples/block/Hinweis.php is in the project
                 ['type' => 'hinweis', 'data' => ['headline' => 'Derselbe Hinweis als fluid-Block', 'text' => 'Diesen Text direkt hier auf der Seite ändern – alle Felder stehen wie bei jedem Block in der Seitenleiste.', 'kind' => 'ok', 'strong' => false, 'until' => '', 'link' => '', 'image' => '']],
-                $cta,
+                $cta('dev'),
             ],
         ],
 
@@ -1195,7 +1268,7 @@ php bin/console migrate']]]],
                     ]]],
                 // the Markdown block – only if examples/block/Markdown.php is in the project
                 ['type' => 'markdown', 'data' => ['text' => "### Markdown zum Ausprobieren\n\nDieser Text ist als **Markdown** gespeichert. Angemeldet auf „Bearbeiten“ tippen und hier hineinklicken: Der Editor zeigt ihn formatiert, gespeichert wird wieder Markdown.\n\n- Überschriften, Listen und *Hervorhebungen*\n- Links wie [REDAXO](https://redaxo.org)\n- dieselbe Ausgabe im Backend und auf der Website"]],
-                $cta,
+                $cta('dev'),
             ],
         ],
 
@@ -1246,7 +1319,7 @@ php bin/console migrate']]]],
                         $c('kitPackage', 'composer.json', 'json'),
                         $c('kitAddon', 'src/NatureAddon.php', 'php'),
                     ]]],
-                $cta,
+                $cta('kit'),
             ],
         ],
 
@@ -1269,7 +1342,7 @@ final class EventMeta extends MetaSchema
     public string $place = \'\';
 }']]]],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p>Ein Meta-Schema des Cores reicht – fluid zeigt es auf der Website in den Seiteneinstellungen, das Backend beim Artikel. Mehr in der Erweiterungs-API von fluid (docs/erweiterungs-api.md).</p>']],
-                $cta,
+                $cta('dev'),
             ],
         ],
 
@@ -1288,7 +1361,7 @@ Kits sind eigene Composer-Pakete', 'button_label' => 'So entsteht ein Kit', 'but
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>fluid oder fluid plus?</h2><p><strong>fluid</strong>, wenn Sie eigene Module und Templates haben und sie auf der Website pflegen wollen. <strong>fluid plus</strong>, wenn eine ganze Website aus einem Guss entstehen soll – mit Kits, Elementen und allem drumherum.</p><p>fluid plus ist das volle Paket: fluid, yrewrite, YForm, TipTap, Navigation, Alternativtexte, Glossar, Bild- und Video-Editor und routes kommen mit.</p>']],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => '', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/fluid_plus
 php bin/console migrate']]]],
-                $cta,
+                $cta('edit'),
             ],
         ],
 
@@ -1453,7 +1526,7 @@ php bin/console migrate']]]],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'So baut man es', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
                     'text' => '<ul><li><strong>Abschnitt:</strong> In jedem Block unter „Abschnitt“ – Hintergrund, Abstand oben und unten, Sprungmarke.</li><li><strong>Spalten:</strong> Block „Layout (Spalten)“ einfügen, Raster wählen (½ + ½, ⅔ + ⅓, ⅓ + ⅔, ⅓ × 3, ¼ × 4, ¼ + ¾, ¾ + ¼), dann „+ Block in diese Spalte“. Breiten am Griff ziehen.</li><li><strong>Verhalten:</strong> Ausrichtung oben, Mitte, unten oder gestreckt; Abstand zwischen den Spalten; auf schmalen Bildschirmen untereinander – auf Wunsch schon auf Tablets und mit umgekehrter Reihenfolge.</li><li><strong>Raster in Blöcken:</strong> Bento, Kacheln, Karten und Kennzahlen ordnen ihre Einträge selbst an – ohne Layout-Block.</li><li><strong>Im Backend:</strong> Das Layout zeigt seine Blöcke nebeneinander in den Spalten oder als Baum; Kopieren, Ausschneiden und Einfügen gehen auch dort.</li></ul><p class="t-tip"><strong>Geplant:</strong> freie Container für Grid (benannte Bereiche), Flex-Reihen und Abschnitte mit mehreren Blöcken – nach demselben Prinzip wie die Spalten: echte Blöcke in Bereichen eines Containers.</p>']],
-                $cta,
+                $cta('design'),
             ],
         ],
 
@@ -1495,7 +1568,7 @@ php bin/console migrate']]]],
                         $c('chartEngine', 'src/Chart/ApexEngine.php', 'php'),
                         $c('chartJs', 'charts-apex.mjs', 'javascript'),
                     ]]],
-                $cta,
+                $cta('plus'),
             ],
         ],
 
@@ -1593,7 +1666,7 @@ php bin/console migrate']]]],
                         $c('veHtml', 'Template (PHP)', 'php'),
                         $c('veConsole', 'Terminal', 'bash'),
                     ]]],
-                $cta,
+                $cta('plus'),
             ],
         ],
 
@@ -1687,7 +1760,7 @@ Auch für Projekte ohne fluid',
                     ['file' => 'Template', 'lang' => 'php', 'code' => "use Klxm\\Fonts\\Fonts;\n\nif (\$font = Fonts::get('inter')) {\n    echo '<link rel=\"stylesheet\" href=\"' . Fonts::cssUrl('inter') . '\">';\n}"],
                     ['file' => 'Terminal', 'lang' => 'bash', 'code' => "php bin/console fonts:search grotesk --category=sans-serif\nphp bin/console fonts:add --rights --family=\"Marke Sans\" marke-webfonts.zip\nphp bin/console fonts:remove --unused"],
                 ]]],
-                $cta,
+                $cta('plus'),
             ],
         ],
 
@@ -1718,7 +1791,7 @@ Auch für Projekte ohne fluid',
                 ['type' => 'richtext', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Mehr für yrewrite: routes', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
                     'text' => '<p>Was yrewrite nicht mitbringt, ergänzt das AddOn <a href="https://github.com/KLXM/routes">routes</a>: GEO (llms.txt, Markdown-Fassungen, Regeln für KI-Crawler), Kurzlinks, Weiterleitungen mit Platzhaltern, 404-Protokoll, IndexNow und Hinweise für Redakteure. Es kennt nichts von fluid und läuft in jedem REDAXO-6-Projekt mit yrewrite.</p>']],
-                $cta,
+                $cta('r6'),
             ],
         ],
 
@@ -1821,7 +1894,7 @@ Auch für Projekte ohne fluid',
                         ['icon' => 'tree-structure', 'title' => 'Navigation', 'text' => 'Menü, Brotkrumen und strukturierte Daten – mit nav.', 'link_label' => 'Lesen', 'link' => '/navigation'],
                     ],
                 ]],
-                $cta,
+                $cta('r6'),
             ],
         ],
 
@@ -1849,7 +1922,7 @@ Auch für Projekte ohne fluid',
                 ['type' => 'quote', 'tunes' => ['background' => 'tint'], 'data' => ['variant' => 'single', 'eyebrow' => '', 'title' => '', 'items' => [
                     ['text' => 'Slices bleiben Slices. Was sich ändert, ist, was man mit ihnen machen kann.', 'name' => 'fluid', 'role' => 'Blöcke für REDAXO 6', 'image' => null],
                 ]]],
-                $cta,
+                $cta('r6'),
             ],
         ],
 
@@ -1968,7 +2041,7 @@ vollständig: Module, Templates, Schema'],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => 'Tipps aus der Praxis', 'intro' => '', 'meta' => '',
                     'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off',
                     'text' => '<ul><li><strong>Klein anfangen:</strong> erst ein überschaubares Projekt umziehen, dabei eine eigene Vorlage für Module und Templates entwickeln.</li><li><strong>Nicht 1:1 übertragen:</strong> Module, die kaum genutzt werden, nicht neu bauen. Was mehrere Module ähnlich machen, wird ein Block mit Darstellungen.</li><li><strong>Inhalte einfrieren:</strong> für die Übernahme einen Stichtag festlegen; Änderungen danach direkt in der neuen Website pflegen.</li><li><strong>Adressen sichern:</strong> eine Liste aller alten Adressen (Sitemap) mitnehmen und jede auf die neue Adresse weiterleiten.</li><li><strong>Code ins Git:</strong> Module, Templates, YForm-Tabellen und Meta-Infos liegen jetzt als Dateien im Projekt – versioniert und mit dem Deploy ausgerollt.</li><li><strong>Deploy üben:</strong> composer install, console migrate und cache:clear gehören in jeden Ablauf, der eine neue Fassung live stellt.</li></ul>']],
-                $cta,
+                $cta('migrate'),
             ],
         ],
 
@@ -2009,7 +2082,7 @@ vollständig: Module, Templates, Schema'],
                         ['q' => 'Wo liegen Module und Templates?', 'a' => '<p>Als PHP-Klassen im Projekt (bzw. in AddOns) – nicht mehr als Code in der Datenbank. So lassen sie sich versionieren, prüfen und deployen wie jeder andere Code.</p>'],
                     ],
                 ]],
-                $cta,
+                $cta('dev'),
             ],
         ],
 
@@ -2099,7 +2172,7 @@ vollständig: Module, Templates, Schema'],
                         ['q' => 'Wo kann ich mitreden?', 'a' => '<p>Im Repository redaxo/core auf GitHub – mit Issues und Pull Requests gegen den Branch 6.x.</p>'],
                     ],
                 ]],
-                $cta,
+                $cta('edit'),
             ],
         ],
 
@@ -2127,7 +2200,7 @@ vollständig: Module, Templates, Schema'],
                     'items' => [
                         $c('tree', 'Ordner', 'text'),
                     ]]],
-                $cta,
+                $cta('dev'),
             ],
         ],
 
@@ -2164,7 +2237,7 @@ vollständig: Module, Templates, Schema'],
                     'items' => [
                         $c('project', 'src/Project.php', 'php'),
                     ]]],
-                $cta,
+                $cta('dev'),
             ],
         ],
 
@@ -2188,7 +2261,7 @@ vollständig: Module, Templates, Schema'],
                     'items' => [
                         $c('yquery', 'Template oder Modul', 'php'),
                     ]]],
-                $cta,
+                $cta('data'),
             ],
         ],
 
@@ -2208,7 +2281,7 @@ vollständig: Module, Templates, Schema'],
                     'items' => [
                         $c('nav', 'Template', 'php'),
                     ]]],
-                $cta,
+                $cta('r6'),
             ],
         ],
 
@@ -2539,7 +2612,7 @@ php bin/console migrate']]]],
                 ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Rückgängig und Wiederholen', 'text' => '<p>Element gelöscht, an die falsche Stelle geschoben, die falsche Spalte erwischt? Die neuen Pfeile in der Leiste nehmen es zurück – oder Cmd/Strg+Z außerhalb eines Textes.</p><ul><li>Einfügen, Löschen, Verschieben, Spalten, Online/Offline und gespeicherte Inhalte</li><li>Gelöschte Elemente kommen vollständig zurück</li><li>Bis zu 30 Schritte je Seite</li></ul><p>Arbeiten mehrere Personen an einer Seite, überschreibt Rückgängig nichts: Hat jemand anderes dieselben Elemente inzwischen geändert, meldet fluid das, statt sie zurückzusetzen.</p>', 'image' => 'fluid-rueckgaengig.jpg', 'ratio' => '3:2', 'split' => 'even']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Feinschliff</h2><ul><li><strong>Dunkler Modus:</strong> Die Kompaktansicht folgt dem Farbschema der Website.</li><li><strong>Aufgeräumtes Menü:</strong> In der Ansicht steht nur, was dort auch wirkt.</li><li><strong>Texteditor:</strong> Esc schließt nur das offene Menü oder den Dialog, nicht gleich die ganze Seitenleiste.</li><li><strong>Tastenkürzel</strong> für die Redaktion stehen als Tabelle im README, für Mac und Windows.</li><li><strong>Neuer Core:</strong> fluid nutzt die typisierten Extension Points von REDAXO 6.</li></ul>']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Und jetzt: Pause</h2><p>Für dieses Jahr machen wir Schluss. Danke an alle, die getestet, Fehler gemeldet und mitgedacht haben – und an das Core-Team für den großen Umbau zu REDAXO 6. Im neuen Jahr geht es weiter, sobald Core, YForm und yrewrite ihre nächsten Schritte machen.</p><p>Wir wünschen allen ein schönes Fest und einen guten Rutsch!</p><p>Neue Version: fluid 1.0.0-beta.66.</p>']],
-                $cta,
+                $cta('story'),
             ],
         ],
 
@@ -2562,7 +2635,7 @@ php bin/console migrate']]]],
                 ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => '', 'intro' => '', 'note' => '', 'items' => [$c('m2b_fields', 'src/Block/Hinweis.php', 'php')]]],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>6. Und die vorhandenen Inhalte?</h2><p>Mit dem Schlüssel ändert sich der Typ: Was schon auf den Seiten steht, bleibt beim alten Schlüssel und damit ein normales Modul. Lass das alte Modul deshalb im Projekt, solange es noch Inhalte gibt – beide dürfen nebeneinander bestehen. Neue Inhalte kommen mit dem Element, alte ersetzt du nach und nach.</p>'
                     . '<h2>Wann lohnt sich der Umbau?</h2><p>Für feste Ausgaben und bestehende Projekte reicht das Modul. Soll es in Spalten stehen, sich jedem Kit anpassen, Bilder und Listen direkt auf der Seite bearbeiten lassen oder in YForm-Datensätzen vorkommen, wird es zum Element. Mehr dazu in der Entwickler-Referenz von fluid (docs/entwickler.md, „Ein eigener Block“).</p>']],
-                $cta,
+                $cta('news'),
             ],
         ],
 
@@ -2576,7 +2649,7 @@ php bin/console migrate']]]],
                 ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Gespeichert wird nur die Bedeutung', 'text' => '<p>Im Text steht keine Farbe und keine Schrift, sondern eine Klasse, die auf das Design zeigt. Wählt jemand im Style-Editor eine neue Akzentfarbe oder eine andere Überschriftenschrift, ändert sich jeder so ausgezeichnete Text mit – auf allen Seiten, ohne ihn anzufassen.</p><p>Farben, die mit den aktuellen Werten zu wenig Kontrast hätten, bietet der Editor gar nicht erst an. Und im Backend sieht der Editor aus wie die Website: mit ihren Schriften und Farben.</p>', 'image' => 'fluid-textformate-text.jpg', 'ratio' => '3:2', 'split' => 'even']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Für Entwickler</h2><p>Die Bausteine dafür stecken in <a href="https://github.com/KLXM/tiptap">tiptap</a> und stehen jedem AddOn und Theme offen, auch ohne fluid:</p><ul><li><strong>Gruppen</strong> (<code>group</code>): Formate unter einer Überschrift, Textformate einer Gruppe ersetzen sich.</li><li><strong>Farbkreise</strong> (<code>swatch</code>): eine Farbe für den Kreis im Menü – CSP-tauglich, ohne <code>style</code>-Attribut.</li><li><strong>CSS für Formate</strong> (<code>stylesheets()</code>): Der Editor lädt das CSS des Themes, Formate und Menü sehen aus wie auf der Website.</li></ul><p>In einem fluid-Kit genügt eine Zeile: <code>\'design\' => [\'font_head\', \'accent\']</code> unter <code>text</code> macht Tokens des Style-Editors zu Textformaten. Die Doku von tiptap (Abschnitt „Gruppen und CSS“) und von fluid (Abschnitt „Formate aus dem Design“) zeigt Beispiele.</p>']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p>Neue Versionen: tiptap 1.0.0-beta.21 mit TipTap 3.35.3, fluid 1.0.0-beta.63, fluid plus beta.47.</p>']],
-                $cta,
+                $cta('design'),
             ],
         ],
 
@@ -2591,7 +2664,7 @@ php bin/console migrate']]]],
                 ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'quickbar und video_editor', 'text' => '<ul><li><strong><a href="https://github.com/KLXM/quickbar">quickbar</a></strong> sucht Medien mit der Suche des Cores, also über alle Metadaten – im Medienpool-Fenster und mit <code>m:</code> in der Befehlspalette. Eigene Sortierung und Blättern sind entfallen, das macht jetzt der Core.</li><li><strong><a href="https://github.com/KLXM/video_editor">video_editor</a></strong> zeigt laufende Video-Aufträge wieder über der Medienliste, auch im Fenster.</li></ul>', 'image' => 'fluid-quickbar-mediensuche.jpg', 'ratio' => '4:3', 'split' => 'even']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>SEO je Sprache</h2><p>yrewrite speichert Titel, Beschreibung, Adresse und „nicht indexieren“ jetzt je Sprache. fluid zieht mit: Seiteneinstellungen, Suche und Import arbeiten je Sprache.</p>']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Außerdem</h2><ul><li><strong>Ruhigeres Spaltenraster:</strong> feine, durchgehende Linien statt Strichelung.</li><li><strong>Vorschlag an den Core:</strong> Uploads in Teilen für große Dateien, nutzbar für alle AddOns (<a href="https://github.com/redaxo/core/issues/6905">Issue #6905</a>).</li></ul><p>Neue Versionen: fluid 1.0.0-beta.62, fluid plus beta.46, image_editor beta.6, quickbar beta.15, video_editor beta.9. Sie verlangen den Core-Stand vom 22. Dezember.</p>']],
-                $cta,
+                $cta('news'),
             ],
         ],
 
@@ -2606,7 +2679,7 @@ php bin/console migrate']]]],
                 ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Schriften vom eigenen Server', 'text' => '<p>Das zweite neue Basis-AddOn, <a href="https://github.com/KLXM/fonts">fonts</a>, holt Schriften aus der Google-Fonts-Sammlung über den Proxy und liefert sie von der eigenen Domain aus. fluid bringt dafür keine Schriftdateien mehr mit – geladen wird nur, was ein Kit oder das Design wirklich braucht.</p><ul><li><strong>Im Style-Editor:</strong> Die Lupe neben jedem Schrift-Feld öffnet die Suche in fast 2.000 Schriften, mit Live-Vorschau und eigenem Probetext.</li><li><strong>Eigene Hausschrift:</strong> hochladen als woff2, woff, ttf oder otf, auch als ZIP – mit Prüfung, ob die Datei fürs Web taugt und eingebettet werden darf.</li><li><strong>Aufräumen:</strong> Schriften, die keine Seite mehr nutzt, verschwinden mit einem Klick.</li></ul><p><a href="/schriften">Zur Seite „Schriften“</a></p>', 'image' => 'fluid-schriften-suche.jpg', 'ratio' => '3:2', 'split' => 'even']],
                 ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Schritt gehalten mit dem Core', 'text' => '<p>Der REDAXO-Core hat am 21. Dezember sein Backend umgebaut: Statt Fragmenten gibt es Komponenten, Formularfelder sind neu gestaltet. fluid zieht mit:</p><ul><li><strong>„+ Block in Spalte“</strong> im Spaltenraster nutzt jetzt die Auswahl des Cores – wie die normale Modulauswahl.</li><li><strong>Ja/Nein-Felder als Schalter:</strong> <code>#[Checkbox(switch: true)]</code> gilt auch in fluid, im Backend wie auf der Website.</li><li><strong>Ruhigeres Raster:</strong> Die Spalten im Backend haben einen feinen durchgehenden Rahmen statt einer gestrichelten Linie.</li></ul><p>Für yrewrite haben wir eine kleine Korrektur eingereicht, damit die Einstellungsseite mit dem neuen Core läuft.</p>', 'image' => 'fluid-backend-spalten-core.jpg', 'ratio' => '4:3', 'split' => 'even']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Was das für Projekte heißt</h2><p>proxy und fonts kommen über Composer als Abhängigkeit mit – es gibt nichts extra zu installieren. Beide AddOns kennen fluid nicht und laufen in jedem REDAXO-6-Projekt. fluid verlangt ab 1.0.0-beta.62 den Core-Stand vom 21. Dezember.</p>']],
-                $cta,
+                $cta('news'),
             ],
         ],
 
@@ -2624,7 +2697,7 @@ php bin/console migrate']]]],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Markdown direkt auf der Seite</h2><p>Textfelder können ein eigenes Profil von <a href="https://github.com/KLXM/tiptap">tiptap</a> haben, zum Beispiel Markdown. Solche Felder bearbeitest du jetzt auch direkt auf der Seite; die Taste „Quelltext“ wechselt an derselben Stelle zwischen formatierter Ansicht und Markdown. Ein Beispiel steht auf der Seite <a href="/fluid-projekt">fluid-Projekt</a>.</p>']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>„Darstellung“ für Besucher</h2><p>Das Kit NativeCSS bringt ein Fenster „Darstellung“ mit Profilen: „Wie mein Gerät“, „Besser sehen“, „Leichter lesen“, „Ruhige Seite“ und „Mit Tastatur“. Unter „Selbst einstellen“ lässt sich alles einzeln anpassen. Auf dem Handy öffnet es mittig über der Seite.</p>']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Außerdem</h2><ul><li><strong>Kits mit eigenem Framework:</strong> Ein Kit muss nicht jedes Element ausgeben – das Beispiel <a href="https://github.com/KLXM/fluid_kit_bulma">fluid_kit_bulma</a> zeigt, wie es mit Bulma geht.</li><li><strong>Schneller mit offenen Editoren:</strong> Live-Updates halten keine Verbindung mehr offen; Seiten und Bilder warten nicht mehr auf offene Editor-Tabs.</li><li><strong>Video-Poster als WebP</strong> statt AVIF – sie entstehen beim ersten Aufruf viel schneller.</li><li><strong>consent_kit:</strong> Platzhalter für YouTube und Vimeo mit Vorschaubild vom eigenen Server.</li><li><strong>quickbar:</strong> der Nachfolger von quick_navigation für REDAXO 6 – Befehlspalette, Favoriten und Farben fürs Backend.</li><li><strong>Backend:</strong> Hilfe und Entwickler-Referenz mit Inhaltsverzeichnis, die Schlüssel des MCP-Servers als Reiter unter fluid.</li><li><strong>Schritt gehalten mit dem Core:</strong> neue Aktionen im Kopf der Elemente, Beschriftungen über den Feldern, Dialoge des Cores.</li></ul>']],
-                $cta,
+                $cta('news'),
             ],
         ],
 
@@ -2641,7 +2714,7 @@ php bin/console migrate']]]],
                 ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'routes ergänzt yrewrite', 'text' => '<p>Das AddOn <a href="https://github.com/KLXM/routes">routes</a> ist kein Rewriter mehr. Es ergänzt yrewrite um das, was dort fehlt. In fluid plus ist es dabei, in fluid ist es freiwillig – und es läuft auch ohne fluid:</p><ul><li><strong>GEO:</strong> llms.txt, jede Seite als Markdown, Regeln für KI-Crawler</li><li><strong>Weiterleitungen</strong> mit Platzhaltern und 410, dazu ein 404-Protokoll ohne IP-Adressen</li><li><strong>Kurzlinks</strong> mit Klicks und Ablaufdatum</li><li><strong>IndexNow:</strong> Änderungen an Bing &amp; Co. melden</li><li><strong>Eine Anmeldung</strong> für mehrere Domains</li></ul><p>Die Einstellungen stehen je Domain im Backend oder als Klasse mit <code>#[AsRoutesDomain]</code>.</p>', 'image' => 'fluid-yrewrite-routes.jpg', 'ratio' => '3:2', 'split' => 'even']],
                 ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => '„SEO & KI“ für Redakteure', 'text' => '<p>Mit routes und fluid plus zeigt der Editor Hinweise zur Seite: Was fehlt, was lässt sich verbessern, was ist schon gut? Mit Punktzahl, in verständlicher Sprache – für eine Seite oder die ganze Website.</p>', 'image' => 'fluid-yrewrite-seo.jpg', 'ratio' => '3:2', 'split' => 'even']],
                 ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Kurzlinks in den Seiteneinstellungen', 'text' => '<p>Wunschadresse eintragen, auf Wunsch mit Ablaufdatum – fertig. Der Link liegt gleich in der Zwischenablage.</p>', 'image' => 'fluid-yrewrite-kurzlink.jpg', 'ratio' => '3:2', 'split' => 'even']],
-                $cta,
+                $cta('news'),
             ],
         ],
 
@@ -2653,7 +2726,7 @@ php bin/console migrate']]]],
                 ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Normale REDAXO-Module fühlen sich auf der Website jetzt an wie fluid-Elemente: bearbeiten, verschieben, löschen und danach einfügen – direkt auf der Seite, ohne Umweg ins Backend.</p><p>fluid pflegt schon lange auch Module, die es nicht kennt: Ihre Felder erscheinen in der Seitenleiste. Verschieben und Löschen ging bisher aber nur im Backend. Mit fluid 1.0.0-beta.45 bekommen normale Module dieselbe Leiste wie die Elemente.</p>']],
                 ['type' => 'media_text', 'data' => ['variant' => 'right', 'title' => 'Die Leiste am Modul', 'text' => '<p>Das gelbe <strong>M</strong> zeigt, dass hier ein normales REDAXO-Modul steht – Elemente haben keins.</p><ul><li><strong>Bearbeiten</strong> öffnet das Formular des Moduls in der Seitenleiste – bei Modulen mit eigenem <code>input()</code> das Formular des Cores.</li><li><strong>↑ ↓</strong> verschiebt das Modul.</li><li><strong>Online</strong> schaltet es offline und wieder online.</li><li><strong>⋯</strong> kopiert, schneidet aus oder dupliziert – Einfügen geht auch zwischen Modulen und Elementen.</li><li><strong>✕</strong> löscht es – im Entwurf, live erst nach dem Veröffentlichen.</li><li>Das runde <strong>+</strong> fügt danach ein weiteres Modul oder Element ein, auch Module mit eigenem <code>input()</code>.</li></ul><p>Kurz: Alles, was ein Modul im Backend kann, geht jetzt auch auf der Website.</p>', 'image' => 'ohne-plus-modul-leiste2.jpg', 'ratio' => '3:2', 'split' => 'even']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Für wen das wichtig ist</h2><p>Für alle, die fluid ohne fluid plus einsetzen: mit eigenen Modulen und Templates, im eigenen Design. Eine bestehende REDAXO-Website lässt sich so auf der Seite pflegen, ohne ein Modul umzuschreiben. Wer mehr möchte – Text direkt auf der Seite tippen, Spalten, Abschnitte –, macht aus einem Modul mit wenigen Zeilen ein fluid-Element.</p><h2>Außerdem für fluid ohne fluid plus</h2><ul><li>„Erste Schritte“ bietet Beispielseiten nur an, wenn ein Kit sie mitbringt, und die leere Startseite nutzt das Template des Projekts.</li><li>Ein Element, das nach einem Modul eingefügt wird, landet dort – nicht mehr ganz oben.</li><li>Bei Spalten verdeckt die Leiste nicht mehr „+ Block in diese Spalte“.</li><li>„Design“ erscheint nur, wenn es etwas zu gestalten gibt; ein kleines eigenes Kit macht die Farben des eigenen Templates im Design-Editor änderbar.</li><li>Der Selbsttest läuft auch ohne fluid plus.</li></ul><p>Wie das alles zusammenspielt, zeigt die Anleitung <a href="/news/fluid-ohne-fluid-plus-schritt-fuer-schritt-zur-eigenen-kleinen-website">fluid ohne fluid plus: Schritt für Schritt zur eigenen kleinen Website</a>.</p>']],
-                $cta,
+                $cta('edit'),
             ],
         ],
 
@@ -2963,7 +3036,7 @@ use Redaxo\\Core\\ExtensionPoint\\ExtensionPoint;
     }']]]],
                 ['type' => 'media_text', 'data' => ['variant' => 'left', 'title' => 'Das Ergebnis', 'text' => '<p>Startseite mit Modul, Element und Aufruf, Angebot mit Spalten, ein Menü und schöne Adressen – alles im eigenen Design und auf der Website bearbeitbar, mit Entwurf, Versionen und Rechten von REDAXO.</p>', 'image' => 'ohne-plus-startseite.jpg', 'ratio' => '4:3', 'split' => 'even']],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Und fluid plus?</h2><p>Wer fertige Elemente, Design-Vorlagen, Formulare, Datenlisten, News oder die Suche möchte, nimmt <a href="https://github.com/KLXM/fluid_plus">fluid plus</a> dazu. Die eigenen Module und Elemente laufen weiter; ein Element zeigt sich dann im Kit, sobald es <code>kit()</code> auf <code>Kit::active()</code> umstellt. Ohne fluid plus fehlt nichts, was diese kleine Website braucht.</p>']],
-                $cta,
+                $cta('kit'),
             ],
         ],
 
@@ -2973,7 +3046,7 @@ use Redaxo\\Core\\ExtensionPoint\\ExtensionPoint;
             'post' => ['date' => '2026-11-29', 'author' => 'KLXM Crossmedia', 'image' => 'fluid-stil-je-bereich.jpg', 'tags' => 'fluid, fluid plus, Design', 'excerpt' => 'Ein Bereich der Website in eigenen Farben und mit eigenem Logo, News aus einer YForm-Tabelle, Kopf- und Fuß-Varianten und Elemente auf NativeCSS 1.5.'],
             'blocks' => [
                 ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Schauen Sie sich den Bereich „plus“ dieser Website an: gleicher Aufbau, aber blau und mit eigenem Logo. Das ist die wichtigste Neuerung der letzten Tage.</p><h2>Eigener Stil je Seite oder Bereich</h2><p>Im Style-Editor steht oben jetzt „Gilt für“. Dort wählen Sie die ganze Website, nur die aktuelle Seite oder ihre Hauptkategorie mit allen Seiten darin. Ein Bereich bekommt eigene Farben, Schriften, Kopf- und Fuß-Varianten und auf Wunsch ein eigenes Logo, hell und dunkel. „Eigenen Stil entfernen“ führt zurück zum Design der Website. Das passt zu Marken unter einem Dach, zu Aktionen oder zu einem Bereich für ein Produkt.</p><h2>News als Datensätze</h2><p>Beiträge müssen keine Seiten sein. Eine YForm-Tabelle der Art „News“ trägt Titel, Datum, Schlagworte, Bild und Blöcke. Auf der Website lässt sie sich genauso bearbeiten: mit Entwurf, geplanter Veröffentlichung und Versionen. Das Element „Beiträge“ zeigt entweder Seiten oder Datensätze. Die Grundlage dafür steckt im Kern von fluid und gilt für jede YForm-Tabelle.</p><h2>Kopf und Fuß nach Wahl</h2><p>Der Kopf ist einzeilig, zentriert, geteilt, schwebend als Pille, minimal oder als Seitenleiste. Auf Wunsch blendet er sich beim Scrollen aus. Darüber kann eine Infoleiste stehen. Den Fußbereich gibt es in Spalten, einfach, zentriert oder als Statement. Zehn Design-Vorlagen zeigen, was zusammenpasst.</p><h2>Elemente auf NativeCSS 1.5</h2><p>Reiter, Slider, Galerie, Lightbox, Code und Downloads nutzen jetzt die Komponenten von NativeCSS. Der Slider kann überblenden und endlos laufen, die Galerie zeigt Raster, Mauerwerk oder bündige Reihen, und Code wird für HTML, CSS, JavaScript und das Terminal hervorgehoben.</p>']],
-                $cta,
+                $cta('data'),
             ],
         ],
 
@@ -2985,7 +3058,7 @@ use Redaxo\\Core\\ExtensionPoint\\ExtensionPoint;
                 ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Diese Website sieht so aus, wie sie aussieht, weil der Browser heute fast alles selbst kann. NativeCSS nutzt genau das.</p><h2>Was NativeCSS ist</h2><p>NativeCSS ist ein Designsystem aus reinem, modernem CSS. Kein Sass, kein Bundler, kein Build-Schritt: <code>@import</code> und Cascade Layers regeln die Reihenfolge, ein einziges Token-System liefert alle Werte. Schriften und Abstände sind fließend, Komponenten reagieren mit Container Queries auf ihren Platz statt auf die Bildschirmbreite, und hell und dunkel kommen mit <code>light-dark()</code>. Barrierefreiheit ist in jedem Baustein eingebaut, nicht nachgerüstet. NativeCSS steht unter MIT-Lizenz auf <a href="https://github.com/skerbis/nativecss">GitHub</a>.</p><h2>Warum fluid es nutzt</h2><p>Das Kit „NativeCSS“ in fluid plus baut Seitenrahmen und Elemente mit NativeCSS. Geladen wird nur, was eine Seite braucht: Ein Laufband bringt sein CSS mit, eine Seite ohne Laufband nicht. Die Farben, Schriften und Formen aus dem Style-Editor von fluid werden zu Tokens von NativeCSS – ein Wechsel der Design-Vorlage färbt alles um.</p>']],
                 ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => 'Auf dieser Website', 'title' => 'Storytelling aus CSS.', 'intro' => 'Scroll-getriebene Effekte mit animation-timeline – ohne JavaScript-Bibliothek. Bei „Bewegung reduzieren“ steht alles still und bleibt lesbar.', 'size' => 'm', 'items' => [['icon' => 'squares-four', 'title' => 'Gestapelte Karten', 'text' => 'Karten gleiten beim Scrollen übereinander – auf der Startseite „Was fluid allein kann“.', 'link_label' => '', 'link' => ''], ['icon' => 'arrows-clockwise', 'title' => 'Querlauf', 'text' => 'Eine Reihe läuft beim Scrollen seitwärts durch.', 'link_label' => '', 'link' => ''], ['icon' => 'article', 'title' => 'Aufdecken', 'text' => 'Ein Satz erscheint Wort für Wort.', 'link_label' => '', 'link' => ''], ['icon' => 'sparkle', 'title' => 'Fließender Hintergrund', 'text' => 'Weiche, treibende Farbfelder hinter einem Abschnitt – nur mit transform.', 'link_label' => '', 'link' => ''], ['icon' => 'list-bullets', 'title' => 'Laufband, Zähler, Zeitleiste', 'text' => 'Laufendes Band, hochzählende Zahlen und der Fahrplan.', 'link_label' => '', 'link' => ''], ['icon' => 'eye', 'title' => 'Scrollytelling', 'text' => 'Ein Bild bleibt stehen, der Text daneben erzählt weiter.', 'link_label' => '', 'link' => '']]]],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Eine Familie</h2><p>Der Schriftzug von fluid folgt dem von NativeCSS: Schreibschrift für den Namen, bei fluid plus dazu „plus“ fett. fluid in Orange, fluid plus im Blau von NativeCSS.</p>']],
-                $cta,
+                $cta('plus'),
             ],
         ],
 
@@ -2994,7 +3067,7 @@ use Redaxo\\Core\\ExtensionPoint\\ExtensionPoint;
             'post' => ['date' => '2026-11-28', 'author' => 'KLXM Crossmedia', 'image' => 'fluid-fahrplan.jpg', 'tags' => 'fluid, KLXM Studio, REDAXO 6', 'excerpt' => 'Erst eine Idee, dann ein eigenes CMS, dann der Weg zu REDAXO: wie KLXM Studio den Anstoß für fluid gab.'],
             'blocks' => [
                 ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Am Anfang stand eine einfache Idee: Inhalte dort bearbeiten, wo sie stehen – auf der Website, nicht in einem Backend daneben.</p><h2>Die Idee</h2><p>Redaktionen denken in Seiten, nicht in Formularen. Sie wollen einen Text anklicken und ändern, ein Bild austauschen, einen Abschnitt verschieben – und dabei sehen, wie es aussieht. Das Backend bleibt für Technik und Betrieb, die Redaktion bleibt auf der Website.</p><h2>Ein eigenes CMS: KLXM Studio</h2><p>Um die Idee ohne Kompromisse umzusetzen, haben wir ein eigenes CMS gebaut: <strong>KLXM Studio</strong>, ein schlankes Multi-Site-CMS ohne Framework. Bearbeitet wird direkt auf der Website, mit Blockeditor, Entwurf, Versionen und Veröffentlichen. Die Gestaltung kommt aus Kits, ein Style-Editor passt Farben und Schriften an. Seit dem 26. September 2026 ist KLXM Studio öffentlich, unter MIT-Lizenz.</p><h2>Der Auslöser</h2><p>KLXM Studio hat im Alltag mit echten Websites gezeigt, dass das Konzept trägt. Damit war die Frage nicht mehr, ob Bearbeiten auf der Website funktioniert – sondern warum es das für REDAXO nicht gibt. Und REDAXO 6 entsteht gerade neu: Module als Klassen, Felder als Attribute, ein moderner Core. Der richtige Moment.</p><h2>fluid für REDAXO 6</h2><p>Am 8. Oktober 2026 entstand die erste Fassung von fluid. Vieles kam aus KLXM Studio: das Bearbeiten auf der Seite, der Style-Editor, die Kits und ihre Elemente. Neu war der REDAXO-Weg: Jedes Element ist ein echter Slice, jedes Feld ein Attribut des Cores, der Entwurf ist die Arbeitsversion des Cores, die Rechte sind die des Backends.</p><h2>Gewachsen – und wieder geschärft</h2><p>In sieben Wochen kamen über 330 Commits zusammen: Adressen und Domains, SEO, News, Suche, Glossar, Diagramme, YForm auf der Website, TipTap als Text-Editor. Dann kam der Schnitt: fluid wurde wieder schlank, fluid plus bringt den Rest, und vieles steckt jetzt in eigenen AddOns für alle – mehr dazu im Beitrag „Vom All-in-one-AddOn zum Werkzeug“.</p><h2>Wie es weitergeht</h2><p>Das Ziel ist fluid 1.0 zusammen mit REDAXO 6. Für fluid 1.1 ist vorgemerkt, auch gewöhnliche Module direkt auf der Seite zu bearbeiten. Und KLXM Studio entwickelt sich weiter – gute Ideen wandern von dort zu fluid, zuletzt die Gliederung der Element-Formulare in Reiter und Abschnitte.</p>']],
-                $cta,
+                $cta('story'),
             ],
         ],
 
@@ -3005,7 +3078,7 @@ use Redaxo\\Core\\ExtensionPoint\\ExtensionPoint;
                 ['type' => 'richtext', 'data' => ['variant' => 'article', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p class="t-lead">Nach sieben Wochen konnte fluid fast alles: Bearbeiten auf der Website, Adressen und Domains, SEO, Blog, Suche, Glossar, Karten, Diagramme, Formulare. Genau das war das Problem.</p><h2>Zu viel in einem Paket</h2><p>Ein AddOn, das alles selbst macht, verträgt sich schlecht mit anderen. Wer yrewrite nutzt, hätte zwei Lösungen für Adressen gehabt. Wer nur einen guten Text-Editor oder eine Bildbearbeitung sucht, hätte gleich das ganze Bearbeiten auf der Website installieren müssen. Und vieles, was allen nützt, war in fluid eingesperrt.</p><h2>Der Schnitt</h2><p>Also haben wir angehalten und aufgeräumt. Für jedes Teil stand dieselbe Frage: Gehört es zum Bearbeiten auf der Website – oder kann es auch allein bestehen?</p><ul><li><strong>fluid</strong> ist der Kern: Bearbeiten auf der Website und das Kit-System. Ohne eigenen Rewriter, ohne YForm. Ohne Kit pflegt man einfach die Module und Templates des Projekts.</li><li><strong>fluid plus</strong> bringt alles für komplette Websites: Kits mit Elementen, News, Formulare und Daten mit YForm, Suche, Diagramme, interaktive Bilder, Websites und Domains, MCP-Werkzeuge.</li><li><strong>Eigene AddOns</strong> für alles, was allen nützt. Sie kennen fluid nicht und laufen in jedem REDAXO-6-Projekt. fluid plus bedient sich ihrer – nicht umgekehrt.</li></ul>']],
                 ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => 'Eigenständig', 'title' => 'Kompatibel mit fluid – aber nicht darauf angewiesen', 'intro' => '', 'size' => 'm', 'items' => [['icon' => 'signpost', 'title' => 'routes', 'text' => 'Ergänzt yrewrite um GEO, Kurzlinks und mehr.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/routes'], ['icon' => 'pencil-simple', 'title' => 'tiptap', 'text' => 'Der Text-Editor für Backend, YForm und Module – mit Profilen als PHP-Klassen.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/tiptap'], ['icon' => 'image', 'title' => 'image_editor', 'text' => 'Bilder im Medienpool zuschneiden, drehen und ausrichten, ohne das Original zu verlieren.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/image_editor'], ['icon' => 'film-slate', 'title' => 'video_editor', 'text' => 'Videos kürzen und Vorschaubilder setzen, direkt im Medienpool.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/video_editor'], ['icon' => 'article', 'title' => 'glossary', 'text' => 'Begriffe pflegen und auf der Website automatisch erklären.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/glossary'], ['icon' => 'list-bullets', 'title' => 'nav', 'text' => 'Die Navigation als Baum typisierter Einträge, dazu Brotkrumen.', 'link_label' => 'GitHub', 'link' => 'https://github.com/KLXM/nav']]]],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<h2>Der Core zuerst</h2><p>Beim Aufräumen haben wir gelernt: Vieles muss gar nicht in ein AddOn. REDAXO 6 bringt es schon mit.</p><ul><li>Zusatzfelder für Seiten und Kategorien sind <strong>Meta-Schemas</strong> des Cores. fluid zeigt sie auf der Website in den Seiteneinstellungen – auch die von anderen AddOns oder aus dem Projekt.</li><li>Lange Formulare gliedern Elemente mit <code>#[Fieldset]</code> des Cores, als Abschnitte und Reiter in der Seitenleiste.</li><li>Die Reihenfolge der News kommt über <code>ArticleListOrder</code> des Cores – im Backend und auf der Website gleich.</li></ul><h2>Erweitern statt einbauen</h2><p>Was fluid nicht selbst kann, docken andere an: eigene Dialoge wie die Bild- und Videobearbeitung, Aktionen für die Programmierschnittstelle, Selbsttests und Bereiche in den Seiteneinstellungen. fluid plus nutzt genau diese Schnittstellen – jedes andere AddOn kann es auch.</p><h2>Und yrewrite?</h2><p>Adressen, Domains und SEO-Felder kommen von yrewrite. Das eigene Adress-System von fluid entstand, als es yrewrite für REDAXO 6 noch nicht gab; inzwischen ist es abgelöst. routes ergänzt yrewrite um das, was dort fehlt.</p>']],
-                $cta,
+                $cta('story'),
             ],
         ],
 
@@ -3047,7 +3120,7 @@ use Redaxo\\Core\\ExtensionPoint\\ExtensionPoint;
                         $c('kitText', 'kits/fluid/kit.php', 'php'),
                         $c('tiptapProfile', 'src/ShopStyles.php', 'php'),
                     ]]],
-                $cta,
+                $cta('edit'),
             ],
         ],
 
@@ -3128,7 +3201,7 @@ final class Kachel extends BlockModule
 .lay-gap-large { gap: 3.5rem; }
 .lay-rev { flex-wrap: wrap-reverse; }']]]],
                 ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'measure' => 'normal', 'text' => '<p>Das war’s. Das Layout-Element bringt Felder, Ausgabe und Bearbeitung mit – auf der Website und im Backend. Mehr Beispiele mit Hintergründen, Karten und vier Spalten zeigt die Seite <a href="/abschnitte-spalten">Abschnitte & Spalten</a>.</p>']],
-                $cta,
+                $cta('news'),
             ],
         ],
 
