@@ -12,3 +12,5 @@
 .fsearch mark{background:color-mix(in srgb,var(--f-a) 22%,transparent);color:inherit;border-radius:2px;padding:0 .1em}
 /* highlight hits: highlight color with heading color – the contrast is checked in the design editor (≥ 4.5:1) */
 .fsearch mark { background: var(--f-a2); color: var(--f-ink); }
+.fsearch__meta{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .25rem;font-size:var(--f-t-1);color:var(--f-muted)}
+.fsearch__label{padding:.05rem .5rem;border-radius:999px;background:color-mix(in srgb,var(--f-a) 12%,transparent);color:var(--f-ink);font-weight:600}

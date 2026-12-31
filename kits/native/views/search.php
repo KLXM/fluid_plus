@@ -25,7 +25,7 @@ $id = $b->domId() . '-q';
   <?php if ($res['hits']): ?>
   <ol class="fsearch__list" role="list">
     <?php foreach ($res['hits'] as $h): ?>
-    <li class="fsearch__hit"><a class="fsearch__title" href="<?= e($h['url']) ?>"><?= $h['title'] ?></a><?php if ('' !== $h['excerpt']): ?><p class="fsearch__excerpt"><?= $h['excerpt'] ?></p><?php endif ?></li>
+    <li class="fsearch__hit"><?php if ('' !== $h['label'] || null !== $h['date']): ?><p class="fsearch__meta"><?php if ('' !== $h['label']): ?><span class="fsearch__label"><?= e($h['label']) ?></span><?php endif ?><?php if (null !== $h['date']): ?><time datetime="<?= e($h['date']) ?>"><?= e(fluid_date(new DateTimeImmutable($h['date']))) ?></time><?php endif ?></p><?php endif ?><a class="fsearch__title" href="<?= e($h['url']) ?>"><?= $h['title'] ?></a><?php if ('' !== $h['excerpt']): ?><p class="fsearch__excerpt"><?= $h['excerpt'] ?></p><?php endif ?></li>
     <?php endforeach ?>
   </ol>
   <?php elseif ('' !== trim((string) ($d['empty_text'] ?? ''))): ?><p class="fsearch__empty"><?= e($d['empty_text']) ?></p><?php endif ?>
