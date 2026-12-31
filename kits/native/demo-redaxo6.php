@@ -2212,6 +2212,315 @@ vollständig: Module, Templates, Schema'],
             ],
         ],
 
+        // ------------------------------------------------------------------ KLXM AddOns: overview and one page per addon
+        [
+            'slug' => 'klxm-addons', 'title' => 'KLXM AddOns', 'menu' => true,
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'Open Source · MIT', 'title' => 'KLXM AddOns für REDAXO 6', 'text' => 'Neunzehn AddOns aus einer Hand: fluid und alles, was eine Website braucht. Die meisten laufen in jedem REDAXO-6-Projekt – auch ohne fluid.']],
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'eyebrow' => '', 'title' => '', 'intro' => '', 'meta' => '', 'measure' => 'normal', 'dropcap' => false, 'toc' => false, 'reveal' => 'off', 'scrollspy' => 'off', 'text' => '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht noch, die AddOns sind Betas. Installation mit Composer, Quellcode und Doku auf GitHub, alles unter MIT-Lizenz.</p><p>Diese Website läuft selbst mit ihnen – vieles, was hier zu sehen ist, lässt sich nach „Demo starten“ gleich ausprobieren.</p>']],
+                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => 'Bearbeiten auf der Website', 'title' => 'fluid und seine Familie', 'intro' => 'Der Kern, das volle Paket, ein Demo-Modus und ein Beispiel-Kit zum Nachbauen.', 'size' => 'm', 'items' => [['icon' => 'pencil-simple', 'title' => 'fluid (Kern)', 'text' => 'Bearbeiten direkt auf der Website: Texte, Elemente, Layout und Design dort, wo Besucher die Seite sehen.', 'link_label' => 'Ansehen', 'link' => '/addon-fluid'], ['icon' => 'squares-four', 'title' => 'fluid_plus', 'text' => 'Das vollständige fluid: komplette Websites aus fertigen Elementen, ohne eigene Module.', 'link_label' => 'Ansehen', 'link' => '/addon-fluid-plus'], ['icon' => 'play-circle', 'title' => 'fluid_demo', 'text' => 'Demo-Modus für fluid: Besucher probieren das Bearbeiten aus – gespeichert wird nichts.', 'link_label' => 'Ansehen', 'link' => '/addon-fluid-demo'], ['icon' => 'book-open', 'title' => 'fluid_kit_bulma', 'text' => 'Beispiel-Kit für Einsteiger: ein komplettes eigenes Kit mit dem CSS-Framework Bulma.', 'link_label' => 'Ansehen', 'link' => '/addon-fluid-kit-bulma']]]],
+                ['type' => 'features', 'data' => ['variant' => 'cards', 'eyebrow' => 'Inhalte und Medien', 'title' => 'Texte, Bilder, Videos', 'intro' => 'Für die Redaktion: Editor, Bild- und Video-Bearbeitung, Player, Alternativtexte und Glossar – im Backend und mit fluid auf der Website.', 'size' => 'm', 'items' => [['icon' => 'text-t', 'title' => 'tiptap', 'text' => 'WYSIWYG- und Markdown-Editor auf Basis von TipTap – im Backend, in Collections und auf der Website.', 'link_label' => 'Ansehen', 'link' => '/addon-tiptap'], ['icon' => 'image', 'title' => 'image_editor', 'text' => 'Zerstörungsfreie Bildbearbeitung: zuschneiden, drehen, entzerren, Ausschnitt je Bildformat.', 'link_label' => 'Ansehen', 'link' => '/addon-image-editor'], ['icon' => 'film-slate', 'title' => 'video_editor', 'text' => 'Videos im Medienpool analysieren, für das Web optimieren, schneiden, Poster und Untertitel setzen.', 'link_label' => 'Ansehen', 'link' => '/addon-video-editor'], ['icon' => 'play-circle', 'title' => 'videojs', 'text' => 'Video- und Audio-Player mit Video.js 10 – Medienpool, HLS, YouTube und Vimeo mit derselben Bedienung.', 'link_label' => 'Ansehen', 'link' => '/addon-videojs'], ['icon' => 'image-square', 'title' => 'meta_extras', 'text' => 'Alternativtext je Sprache und „dekorativ“ für Bilder im Medienpool – eine Regel für alle AddOns.', 'link_label' => 'Ansehen', 'link' => '/addon-meta-extras'], ['icon' => 'book-open', 'title' => 'glossary', 'text' => 'Glossar für REDAXO 6: Begriffe werden im Text automatisch markiert und beim Darüberfahren erklärt.', 'link_label' => 'Ansehen', 'link' => '/addon-glossary']]]],
+                ['type' => 'features', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => 'Website und Technik', 'title' => 'Suche, Adressen, Datenschutz', 'intro' => 'Was jede Website braucht: Suche, Adressen und SEO, Navigation, Karten, Einwilligung, Schriften vom eigenen Server, PDF und schnelle Wege durchs Backend.', 'size' => 'm', 'items' => [['icon' => 'magnifying-glass', 'title' => 'search', 'text' => 'Website-Suche mit Tippfehler-Toleranz – ohne externen Dienst, Index je Sprache als SQLite-Datei.', 'link_label' => 'Ansehen', 'link' => '/addon-search'], ['icon' => 'signpost', 'title' => 'routes', 'text' => 'Ergänzt yrewrite um GEO, Weiterleitungen, Kurzlinks, 404-Protokoll, IndexNow und eine Anmeldung für alle Domains.', 'link_label' => 'Ansehen', 'link' => '/addon-routes'], ['icon' => 'list-bullets', 'title' => 'nav', 'text' => 'Navigation als Baum typisierter Einträge – mit Werkzeugen zum Auflösen, das Markup bleibt eigener Code.', 'link_label' => 'Ansehen', 'link' => '/addon-nav'], ['icon' => 'map-pin', 'title' => 'maps', 'text' => 'Vektorkarten mit MapLibre GL – ohne API-Key, ohne Cookies, alle Anfragen über den eigenen Server.', 'link_label' => 'Ansehen', 'link' => '/addon-maps'], ['icon' => 'cookie', 'title' => 'consent_kit', 'text' => 'Cookie-Einwilligung mit geprüften Dienstvorlagen, 2-Klick-Platzhaltern und CSP ohne Inline-Code.', 'link_label' => 'Ansehen', 'link' => '/addon-consent-kit'], ['icon' => 'text-aa', 'title' => 'fonts', 'text' => 'Google Fonts und eigene Schriften selbst gehostet – Browser haben nie Kontakt zu Google.', 'link_label' => 'Ansehen', 'link' => '/addon-fonts'], ['icon' => 'shield-check', 'title' => 'proxy', 'text' => 'Zentraler Proxy für externe Inhalte: Der Browser der Besucher spricht nur mit dem eigenen Server.', 'link_label' => 'Ansehen', 'link' => '/addon-proxy'], ['icon' => 'file-pdf', 'title' => 'pdf', 'text' => 'PDF-Dokumente aus HTML mit dompdf – sicher voreingestellt und für SVG gemacht.', 'link_label' => 'Ansehen', 'link' => '/addon-pdf'], ['icon' => 'magnifying-glass', 'title' => 'quickbar', 'text' => 'Befehlspalette für das Backend: mit ⌘K/Strg+K live über Seiten, Struktur, Medien und mehr suchen.', 'link_label' => 'Ansehen', 'link' => '/addon-quickbar']]]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => 'Jedes AddOn ist ein eigenes Composer-Paket.', 'note' => 'Neue AddOns erscheinen nach „php bin/console cache:clear“ im Backend.', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/search klxm/routes klxm/maps
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-fluid', 'title' => 'fluid (Kern)', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/fluid', 'title' => 'fluid', 'text' => 'Bearbeiten direkt auf der Website: Texte, Elemente, Layout und Design dort, wo Besucher die Seite sehen.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was fluid kann', 'text' => '<p>fluid ist der Kern: Texte, Elemente und Layout werden direkt auf der Website bearbeitet, über eine Leiste oben auf der Seite. Unter der Haube bleibt alles REDAXO – jedes Element ist ein Slice mit Arbeitsversion, Rechten und Historie des Cores. Eigene Module und Templates bleiben erhalten; eigene Elemente sind Module mit Feld-Attributen.</p>', 'list' => 'Texte direkt auf der Seite ändern, mit schwebender Leiste (TipTap)
+Elemente einfügen, verschieben, verdoppeln, online/offline schalten
+Entwurf und Veröffentlichen, Versionen mit Vorschau, Vergleich und Wiederherstellen
+Seitenbaum, neue Seiten aus Vorlagen, Adressen und SEO über yrewrite
+Design-Editor für Farben, Schriften und Formen mit Kontrastprüfung
+Mehrsprachigkeit und Rollen über die Modulrechte von REDAXO', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/fluid', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/fluid', 'image' => 'addon-fluid-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-fluid-1.jpg', 'caption' => 'Design-Leiste: Vorlagen direkt auf der Seite wechseln'], ['image' => 'addon-fluid-2.jpg', 'caption' => 'Element gewählt, rechts die Seitenleiste mit seinen Feldern'], ['image' => 'addon-fluid-3.jpg', 'caption' => 'Im Backend: Layout mit Spalten – echte Slices']], 'columns' => '3', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5, tiptap; optional yrewrite, YForm', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/fluid
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-fluid-plus', 'title' => 'fluid_plus', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/fluid_plus', 'title' => 'fluid_plus', 'text' => 'Das vollständige fluid: komplette Websites aus fertigen Elementen, ohne eigene Module.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was fluid_plus kann', 'text' => '<p>fluid plus setzt auf fluid auf und bringt alles für vollständige Websites mit. Herzstück ist das Kit „NativeCSS“ mit rund 30 Elementen und Design-Vorlagen. Dazu kommen Formulare und Datenlisten mit YForm, News, Suche, Glossar und Diagramme – so wie auf fluid.klxm.de.</p>', 'list' => 'Kit „NativeCSS“ mit rund 30 Elementen, von Text + Bild bis Video & Audio
+Formulare zum Zusammenklicken, auch in Schritten, mit Postfach für Anfragen
+Datenlisten als Karten, Liste oder Tabelle mit eigener Adresse je Eintrag
+News als Seiten oder Datensätze, mit Schlagworten und RSS
+Suche mit Tippfehler-Toleranz, Glossar und Diagramme (ECharts)
+Knopf „Darstellung“ für Besucher: Farbschema, Kontrast, Schriftgröße', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/fluid_plus', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/fluid_plus', 'image' => 'addon-fluid-plus-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-fluid-plus-1.jpg', 'caption' => 'Elemente aus dem Kit NativeCSS'], ['image' => 'addon-fluid-plus-2.jpg', 'caption' => 'Formular in Schritten mit YForm'], ['image' => 'addon-fluid-plus-3.jpg', 'caption' => 'News: Übersicht mit Aufmacher und Schlagworten']], 'columns' => '3', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5, fluid, yrewrite, YForm 6 (weitere KLXM-AddOns kommen mit)', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/fluid_plus
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-fluid-demo', 'title' => 'fluid_demo', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/fluid_demo', 'title' => 'fluid_demo', 'text' => 'Demo-Modus für fluid: Besucher probieren das Bearbeiten aus – gespeichert wird nichts.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was fluid_demo kann', 'text' => '<p>fluid_demo macht aus einer fluid-Website eine Demo zum Ausprobieren. Besucher starten per Knopf „Demo starten“ und bearbeiten die Seiten ohne Anmeldung. Die Änderungen bleiben nur im eigenen Browser, gedacht für Vorführungen, Schulungen und öffentliche Demo-Websites.</p>', 'list' => 'Start per Knopf mit Bot-Prüfung, ohne Dienste und Cookies Dritter
+Bearbeiten wie echt: Texte, Elemente einfügen, verschieben, löschen
+Jede Gast-Anfrage läuft in einer Transaktion, die zurückgerollt wird
+Gäste sehen nur die veröffentlichte Fassung, nie Entwürfe
+Rechte wie ein gewählter Benutzer ohne Admin-Rechte
+Begrenzung je IP, „Zurücksetzen“ und „Demo beenden“ jederzeit', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/fluid_demo', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/fluid_demo', 'image' => 'addon-fluid-demo-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5, fluid und fluid plus', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/fluid_demo
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-fluid-kit-bulma', 'title' => 'fluid_kit_bulma', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/fluid_kit_bulma', 'title' => 'fluid_kit_bulma', 'text' => 'Beispiel-Kit für Einsteiger: ein komplettes eigenes Kit mit dem CSS-Framework Bulma.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was fluid_kit_bulma kann', 'text' => '<p>Ein komplettes eigenes Kit für fluid mit Bulma – klein, kommentiert, zum Nachbauen. Es zeigt: Ein Element ist ein Modul, Felder und output() in einer Klasse. Das Kit braucht nur fluid, nicht fluid plus.</p>', 'list' => 'Template, zwölf Elemente und Design-Werte
+Elemente in Lese-Reihenfolge, vom kleinsten Hinweis bis zum Formular
+Galerie, Karten, Fragen & Antworten, Spalten und mehr
+Anleitung in acht Schritten auf bulma.fluid.klxm.de
+Als eigene Website mit Beispielinhalten per Konsolenbefehl', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/fluid_kit_bulma', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/fluid_kit_bulma', 'image' => 'addon-fluid-kit-bulma-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5, fluid; optional yrewrite, YForm, image_editor', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/fluid_kit_bulma
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-tiptap', 'title' => 'tiptap', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/tiptap', 'title' => 'tiptap', 'text' => 'WYSIWYG- und Markdown-Editor auf Basis von TipTap – im Backend, in Collections und auf der Website.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was tiptap kann', 'text' => '<p>Ein Text-Editor für REDAXO 6 auf Basis von TipTap (ProseMirror). Profile entstehen per Klick im Builder oder als PHP-Klasse, versioniert mit dem Projekt. Im Inline-Modus wird ein Element der Seite selbst zum Editor – so arbeitet fluid.</p>', 'list' => 'Markdown oder HTML je Profil, Quelltext mit Auszeichnung
+Toolbar-Builder per Drag & Drop, Import und Export als JSON
+Linkmap, Medienpool und Links auf YForm-Datensätze
+Formate als CSS-Klassen, ohne style-Attribute (CSP-tauglich)
+YouTube und Vimeo mit 2-Klick-Platzhalter, lokale Videos
+Erweiterbar: AddOns melden Werkzeuge, Profile und Formate an', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/tiptap', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/tiptap', 'image' => 'addon-tiptap-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-tiptap-1.jpg', 'caption' => 'Der Editor mit Werkzeugleiste'], ['image' => 'addon-tiptap-2.jpg', 'caption' => 'Inline: die Seite selbst wird zum Editor'], ['image' => 'addon-tiptap-3.jpg', 'caption' => 'Toolbar-Builder für Profile']], 'columns' => '3', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5; läuft auch ohne fluid', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/tiptap
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-image-editor', 'title' => 'image_editor', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/image_editor', 'title' => 'image_editor', 'text' => 'Zerstörungsfreie Bildbearbeitung: zuschneiden, drehen, entzerren, Ausschnitt je Bildformat.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was image_editor kann', 'text' => '<p>Bilder werden im Medienpool und mit fluid direkt auf der Website bearbeitet. Das Original bleibt unverändert, gespeichert werden nur die Schritte. Für Formate wie 16:9, 4:3, 1:1 oder 4:5 lässt sich der sichtbare Ausschnitt einzeln festlegen.</p>', 'list' => 'Zuschneiden, Drehen, Spiegeln, Ausrichten und Entzerren
+Anpassen: Effekte, Sättigung, Helligkeit, Kontrast, Schärfe
+Fokuspunkt und Einpassen mit unscharfem Hintergrund oder Farbe
+Eigener Ausschnitt je Bildformat, sonst um den Fokuspunkt
+Ausgabe mit srcset, Alt-Text und AVIF/WebP über den Media Manager', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/image_editor', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/image_editor', 'image' => 'addon-image-editor-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-image-editor-1.jpg', 'caption' => 'Zuschneiden, Drehen und Anpassen – das Original bleibt'], ['image' => 'addon-image-editor-2.jpg', 'caption' => 'Bearbeiten direkt im Medienpool']], 'columns' => '2', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5 mit GD; optional Imagick; läuft auch ohne fluid', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/image_editor
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-video-editor', 'title' => 'video_editor', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/video_editor', 'title' => 'video_editor', 'text' => 'Videos im Medienpool analysieren, für das Web optimieren, schneiden, Poster und Untertitel setzen.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was video_editor kann', 'text' => '<p>Der Video-Editor bearbeitet Videos direkt im Medienpool, mit ffmpeg und als Aufträge im Hintergrund. Eine Analyse bewertet die Web-Tauglichkeit und schlägt passende Vorlagen vor. Mit fluid plus stehen Web-Fassungen, Poster und Untertitel im Element „Video“ bereit.</p>', 'list' => 'Analyse mit Bewertung der Web-Tauglichkeit von 0 bis 100
+Vorlagen: Web 1080p, 720p, 480p, WebM, Archiv, Ton entfernen
+Schneiden auf der Zeitleiste, schnell oder bildgenau
+Poster auf das Bild genau wählen
+Untertitel und Kapitel mit Live-Vorschau, Import von VTT und SRT
+Rechte in drei Stufen: ansehen, bearbeiten, Original ersetzen', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/video_editor', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/video_editor', 'image' => 'addon-video-editor-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-video-editor-1.jpg', 'caption' => 'Panel im Medienpool mit Bewertung der Web-Tauglichkeit'], ['image' => 'addon-video-editor-2.jpg', 'caption' => 'Schneiden auf der Zeitleiste'], ['image' => 'addon-video-editor-3.jpg', 'caption' => 'Untertitel mit Live-Vorschau']], 'columns' => '3', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5, ffmpeg und ffprobe ab 4.4; läuft auch ohne fluid', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/video_editor
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-videojs', 'title' => 'videojs', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/videojs', 'title' => 'videojs', 'text' => 'Video- und Audio-Player mit Video.js 10 – Medienpool, HLS, YouTube und Vimeo mit derselben Bedienung.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was videojs kann', 'text' => '<p>Player für Video und Audio auf dem gemeinsamen Kern klxm/videojs_base. In fluid plus spielt das Element „Video &amp; Audio“ damit, Farben und Ecken kommen aus dem Kit. Ohne fluid gibt es ein Modul und eine PHP-API.</p>', 'list' => 'Video, Audio und HLS aus dem Medienpool, YouTube und Vimeo per Adresse
+YouTube und Vimeo laden nie vor einem Klick, mit consent_kit hinter 2-Klick-Platzhalter
+Mit video_editor: Webfassungen, Standbild, Untertitel und Kapitel automatisch
+Barrierefrei: Titel, Untertitel und Kapitel als <track>, Bedienung per Tastatur
+CSP: kein Inline-Code, Dateien laden nur auf Seiten mit Player
+Gestaltung mit Live-Vorschau: Akzentfarbe, Ecken, Rahmen, Schrift', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/videojs', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/videojs', 'image' => 'addon-videojs-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-videojs-1.jpg', 'caption' => 'Video im Element von fluid plus'], ['image' => 'addon-videojs-2.jpg', 'caption' => 'Gestaltung mit Live-Vorschau'], ['image' => 'addon-videojs-3.jpg', 'caption' => 'YouTube erst nach Einwilligung']], 'columns' => '3', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5; optional video_editor, consent_kit', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/videojs
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-meta-extras', 'title' => 'meta_extras', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/meta_extras', 'title' => 'meta_extras', 'text' => 'Alternativtext je Sprache und „dekorativ“ für Bilder im Medienpool – eine Regel für alle AddOns.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was meta_extras kann', 'text' => '<p>Ein gemeinsamer Ort für Metafelder, die mehrere AddOns nutzen, damit keine Spalte doppelt angelegt wird. Den Anfang macht die Barrierefreiheit von Bildern: Alternativtext je Sprache und der Schalter „dekorativ“. fluid, tiptap und image_editor verwenden dieselbe Regel für das alt-Attribut.</p>', 'list' => 'Alternativtext je Sprache für Bilder im Medienpool
+Schalter „dekorativ“: solche Bilder bekommen alt=""
+Felder nur bei Bildern, nicht bei Videos oder PDFs
+Eine Regel: eigener Text, dann dekorativ, dann Alternativtext, dann Titel
+Genutzt von fluid, tiptap und image_editor
+Nachfolger von klxm/klxm_meta, Spalten und Daten bleiben gleich', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/meta_extras', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/meta_extras', 'image' => 'addon-meta-extras-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/meta_extras
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-glossary', 'title' => 'glossary', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/glossary', 'title' => 'glossary', 'text' => 'Glossar für REDAXO 6: Begriffe werden im Text automatisch markiert und beim Darüberfahren erklärt.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was glossary kann', 'text' => '<p>Begriffe mit Schreibweisen, Kurztext und Erklärung werden als YForm-Tabelle gepflegt, je Sprache oder für alle Sprachen. Beim ersten Vorkommen auf einer Seite oder je Abschnitt markiert das AddOn sie automatisch und zeigt die Erklärung beim Darüberfahren oder Antippen. Das Glossar funktioniert mit und ohne fluid.</p>', 'list' => 'Begriffe mit Schreibweisen, Kurztext und Erklärung als YForm-Tabelle
+Automatisch markieren (abschaltbar), nie in Links, Überschriften, Navigation oder Code
+Bereiche mit data-glossary="off" ausnehmen
+Modul „Glossar“: Übersicht A–Z und eigene Detailseite je Begriff
+Mit tiptap: Text-Editor für die Erklärung
+Mit fluid plus: Schnellglossar im Editor, Element „Glossar“, Begriffe in interaktiven Bildern', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/glossary', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/glossary', 'image' => 'addon-glossary-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-glossary-1.jpg', 'caption' => 'Erklärung beim Darüberfahren'], ['image' => 'addon-glossary-2.jpg', 'caption' => 'Übersicht A–Z'], ['image' => 'addon-glossary-3.jpg', 'caption' => 'Begriffe im Backend']], 'columns' => '3', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5, YForm; optional tiptap', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/glossary
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-search', 'title' => 'search', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/search', 'title' => 'search', 'text' => 'Website-Suche mit Tippfehler-Toleranz – ohne externen Dienst, Index je Sprache als SQLite-Datei.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was search kann', 'text' => '<p>Volltextsuche über die veröffentlichten Seiten und über Datensätze wie News, Termine oder Projekte. Der Index liegt je Sprache als SQLite-Datei (Loupe) und baut sich nach Änderungen selbst neu auf. Mit fluid liest search die Elemente samt Layouts und Spalten, ohne fluid die Felder normaler Module.</p>', 'list' => 'Tippfehler-Toleranz und Wortstämme: „elemnte“ findet „Elemente“
+Eigener Index je Sprache, Texte in der Sprache der Seite
+Nur Öffentliches: jeder Treffer wird vor der Ausgabe erneut geprüft
+Datensätze aus YForm mit Art und Datum, z. B. „Termin · 26. November 2026“
+Fertiges Formular ohne JavaScript und Inline-Styles, CSP-fest – oder eigenes Markup per API
+Keine eigenen Datenbanktabellen, kein externer Dienst', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/search', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/search', 'image' => 'addon-search-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-search-1.jpg', 'caption' => 'Treffer aus Datensätzen mit Art und Datum'], ['image' => 'addon-search-2.jpg', 'caption' => 'Tippfehler: „elemnte“ findet „Elemente“']], 'columns' => '2', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5, pdo_sqlite; optional fluid, yrewrite', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/search
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-routes', 'title' => 'routes', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/routes', 'title' => 'routes', 'text' => 'Ergänzt yrewrite um GEO, Weiterleitungen, Kurzlinks, 404-Protokoll, IndexNow und eine Anmeldung für alle Domains.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was routes kann', 'text' => '<p>Adressen, Domains, SEO-Felder und sitemap.xml bleiben bei yrewrite – routes ergänzt, was dort fehlt. Dazu gehören llms.txt, Markdown-Fassungen jeder Seite und Regeln für KI-Crawler je Domain. Einstellungen sind im Backend oder per Klasse im Code möglich; der Code geht vor.</p>', 'list' => 'llms.txt und Markdown-Fassung jeder Seite für KI-Assistenten
+KI-Crawler je Domain erlauben, nur Training sperren oder alle sperren
+Weiterleitungen mit Platzhalter, 301–308 und 410, Ablaufdatum, CSV-Import
+Kurzlinks mit Klickzähler, 404-Protokoll ohne IP und Referrer
+IndexNow: Änderungen an Suchmaschinen melden
+„SEO & KI“: Hinweise mit Punktzahl für Redakteure, mit fluid plus im Editor', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/routes', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/routes', 'image' => 'addon-routes-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-routes-1.jpg', 'caption' => '„SEO & KI“: Hinweise für die Redaktion'], ['image' => 'addon-routes-2.jpg', 'caption' => 'Weiterleitungen mit Platzhaltern'], ['image' => 'addon-routes-3.jpg', 'caption' => 'Domains und Einstellungen']], 'columns' => '3', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5, yrewrite 3', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/routes
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-nav', 'title' => 'nav', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/nav', 'title' => 'nav', 'text' => 'Navigation als Baum typisierter Einträge – mit Werkzeugen zum Auflösen, das Markup bleibt eigener Code.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was nav kann', 'text' => '<p>nav liest den Seitenbaum und liefert Einträge mit Adresse, Menütitel, Link-Ziel und dem Hinweis, ob ein Eintrag aktuell oder aktiv ist. Daraus entstehen Hauptmenü, Handy-Menü, Seitennavigation, Brotkrumen oder JSON – mit genau dem Markup, das das Template braucht. Nachfolger von navigation_array für REDAXO 6.</p>', 'list' => 'Kategorien, auf Wunsch Artikel und Datensätze mit Detailseite
+Offline-Seiten, Seiten ohne Recht und ausgeblendete Seiten fehlen von selbst
+aria-current an der aktuellen Seite, Klasse „active“ auf dem Weg dorthin
+Optionen für Start, Tiefe, Filter und „nur aktiver Zweig“
+Metafelder für Redakteure: Menütitel, Link-Ziel, ausblenden
+Mehrere Websites mit yrewrite, einfache Ausgaben mit NavMenu und NavBreadcrumb', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/nav', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/nav', 'image' => 'addon-nav-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5; optional yrewrite', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/nav
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-maps', 'title' => 'maps', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/maps', 'title' => 'maps', 'text' => 'Vektorkarten mit MapLibre GL – ohne API-Key, ohne Cookies, alle Anfragen über den eigenen Server.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was maps kann', 'text' => '<p>Interaktive Karten mit kostenlosen Kartenstilen, Themes in den Farben der Website, Markern, Routen und einem Koordinaten-Picker. Alle Anfragen laufen über den eigenen Server (Proxy). Einsetzbar als Element in fluid plus, als Modul, als HTML-Tag, aus PHP oder auf statischen Seiten.</p>', 'list' => 'Kartenstile von OpenFreeMap, VersaTiles, basemap.de und Satellitenbild
+Themes aus zwei, drei Farben der Website, dunkler Modus
+Marker mit eigenen Symbolen, Gruppierung vieler Orte, GeoJSON und Regionen
+Routen für Auto, Rad und zu Fuß mit Abbiegehinweisen
+Karten als SVG vom Server – ohne JavaScript, etwa für PDFs und E-Mails
+Barrierefrei geprüft (WCAG 2.2 AA), CSP-tauglich ohne Inline-Skript', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/maps', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/maps', 'image' => 'addon-maps-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-maps-1.jpg', 'caption' => 'Karte in den Farben der Website'], ['image' => 'addon-maps-2.jpg', 'caption' => 'Eigene Symbole und Legende'], ['image' => 'addon-maps-3.jpg', 'caption' => 'Theme-Editor im Backend']], 'columns' => '3', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5, klxm/proxy; optional YForm 6', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/maps
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-consent-kit', 'title' => 'consent_kit', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/consent_kit', 'title' => 'consent_kit', 'text' => 'Cookie-Einwilligung mit geprüften Dienstvorlagen, 2-Klick-Platzhaltern und CSP ohne Inline-Code.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was consent_kit kann', 'text' => '<p>Cookie-Einwilligung auf dem gemeinsamen Kern klxm/consent_kit_base. Vor der Entscheidung laden keine Cookies, kein Speicher und kein Code der Dienste. Mit fluid kommen die Farben aus dem Design des Kits, Videos und Text-Editor fragen die Einwilligung ab.</p>', 'list' => 'Vorlagen für über 40 Dienste mit Cookies, Laufzeiten und Drittländern
+Barrierefreie Web Component, „Alle ablehnen“ gleichwertig
+2-Klick-Platzhalter für Karten, Beiträge und Videos
+Google Consent Mode v2 und Global Privacy Control
+Nachweis-Protokoll ohne IP-Adresse, Export als CSV
+Modul „Dienste und Cookies“ für die Datenschutzerklärung, immer aktuell', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/consent_kit', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/consent_kit', 'image' => 'addon-consent-kit-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-consent-kit-1.jpg', 'caption' => 'Der Hinweis – „Alle ablehnen“ gleichwertig'], ['image' => 'addon-consent-kit-2.jpg', 'caption' => 'Einstellungen je Dienst']], 'columns' => '2', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5, klxm/consent_kit_base, klxm/proxy', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/consent_kit
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-fonts', 'title' => 'fonts', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/fonts', 'title' => 'fonts', 'text' => 'Google Fonts und eigene Schriften selbst gehostet – Browser haben nie Kontakt zu Google.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was fonts kann', 'text' => '<p>Schriften aus der Google-Fonts-Sammlung und eigene Schriften werden auf dem eigenen Server abgelegt und erst bei Bedarf installiert. Katalog und Dateien holt der Server einmal über klxm/proxy; Browser von Redaktion und Besuchern sprechen nie mit Google, Fontsource oder jsDelivr. AddOns und fluid-Kits melden ihre Schriften selbst.</p>', 'list' => 'Katalog durchsuchen mit Filtern und Live-Vorschau mit eigenem Probetext
+Installation mit font.css und LICENSE.txt, nur freie Lizenzen
+AddOns und Kits melden benötigte Schriften mit #[AsFontUsage]
+Eigene Schriften hochladen (woff2, woff, ttf, otf oder ZIP) mit Web-Prüfung
+Nicht verwendete Schriften mit einem Klick entfernen
+In fluid: Schriftsuche direkt im Style-Editor', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/fonts', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/fonts', 'image' => 'addon-fonts-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-fonts-1.jpg', 'caption' => 'Schriften unter System'], ['image' => 'addon-fonts-2.jpg', 'caption' => 'Schriftsuche im Style-Editor von fluid']], 'columns' => '2', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5, klxm/proxy', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/fonts
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-proxy', 'title' => 'proxy', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/proxy', 'title' => 'proxy', 'text' => 'Zentraler Proxy für externe Inhalte: Der Browser der Besucher spricht nur mit dem eigenen Server.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was proxy kann', 'text' => '<p>Kartenkacheln, Schriften, Vorschaubilder oder APIs laufen über einen gemeinsamen Proxy. AddOns melden ihre Quellen an, der Server holt beim Anbieter, prüft und speichert die Antwort. Der Anbieter sieht weder IP-Adresse noch Cookies oder Referer der Besucher.</p>', 'list' => 'Positivliste je Quelle, Weiterleitungen nur auf erlaubte Adressen
+HTML, SVG, XML und Skripte werden nie ausgeliefert
+Größengrenzen, kurze Zeitlimits, Begrenzung je Besucher
+Cache mit ETag/304, Cache-Control und Bereichsanfragen
+Quellen per #[AsProxySource] anmelden, Übersicht unter System › Proxy
+Mitgelieferte Quelle für Vorschaubilder von YouTube und Vimeo', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/proxy', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/proxy', 'image' => 'addon-proxy-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/proxy
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-pdf', 'title' => 'pdf', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/pdf', 'title' => 'pdf', 'text' => 'PDF-Dokumente aus HTML mit dompdf – sicher voreingestellt und für SVG gemacht.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was pdf kann', 'text' => '<p>Rechnungen, Exposés oder Anfahrtsbeschreibungen entstehen aus HTML oder einer View-Datei. Eine dünne Schicht über dompdf, geschrieben wie ein Teil des Cores: alles im Code, keine Backend-Seiten. Sicher voreingestellt: nichts aus dem Netz, kein PHP und kein JavaScript im HTML.</p>', 'list' => 'PDF aus HTML oder View-Datei: anzeigen, herunterladen, speichern
+Papierformat, Metadaten und Seitenzahlen („Seite 1 von 3“)
+Bilder nur von der Festplatte, auch Media-Manager-Typen
+SVG wird als Vektorgrafik eingebettet, z. B. Karten aus klxm/maps
+Eigene Schriften aus TrueType-Dateien anmelden', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/pdf', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/pdf', 'image' => 'addon-pdf-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5 mit dom und mbstring (gd für Rasterbilder)', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/pdf
+php bin/console migrate']]]],
+            ],
+        ],
+
+        [
+            'slug' => 'addon-quickbar', 'title' => 'quickbar', 'menu' => true, 'parent' => 'klxm-addons',
+            'blocks' => [
+                ['type' => 'hero', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'compact', 'eyebrow' => 'REDAXO 6 AddOn · klxm/quickbar', 'title' => 'quickbar', 'text' => 'Befehlspalette für das Backend: mit ⌘K/Strg+K live über Seiten, Struktur, Medien und mehr suchen.']],
+                ['type' => 'media_text', 'data' => ['variant' => 'right', 'eyebrow' => 'Überblick', 'title' => 'Was quickbar kann', 'text' => '<p>Der Nachfolger von quick_navigation für REDAXO 6. Eine Befehlspalette mit Live-Suche über Backend-Seiten, Struktur, Medien, YForm-Datensätze und Benutzer, dazu Befehle, Favoriten und ein Strukturbaum in der Kopfleiste. Gezeigt wird immer nur, was der angemeldete Benutzer öffnen darf.</p>', 'list' => 'Palette mit ⌘K/Strg+K: Treffer nach Quelle gruppiert, Kürzel wie m: oder a:
+Befehle mit „>“: neuer Artikel, Medium hochladen, neuer YForm-Datensatz
+Favoriten je Benutzer, auf dem Server gespeichert
+Unveröffentlichte Arbeitsversionen auf einen Blick (auch für fluid)
+Strukturbaum mit Suche, YForm-Tabellen und Live-Suche im Medienpool
+Erweiterbar: AddOns tragen eigene Quellen und Befehle ein', 'button_label' => 'GitHub', 'button_link' => 'https://github.com/KLXM/quickbar', 'button2_label' => 'Packagist', 'button2_link' => 'https://packagist.org/packages/klxm/quickbar', 'image' => 'addon-quickbar-1.jpg', 'ratio' => '4:3', 'split' => 'even', 'valign' => 'center']],
+                ['type' => 'gallery', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'grid', 'eyebrow' => 'Screenshots', 'title' => 'So sieht es aus', 'intro' => '', 'images' => [['image' => 'addon-quickbar-1.jpg', 'caption' => 'Befehlspalette mit ⌘K'], ['image' => 'addon-quickbar-2.jpg', 'caption' => 'Strukturbaum in der Kopfleiste'], ['image' => 'addon-quickbar-3.jpg', 'caption' => 'Live-Suche im Medienpool']], 'columns' => '3', 'ratio' => '4:3', 'captions' => true, 'lightbox' => true]],
+                ['type' => 'code', 'data' => ['eyebrow' => '', 'title' => 'Installation', 'intro' => '', 'note' => 'Voraussetzungen: REDAXO 6, PHP 8.5, optional YForm', 'items' => [['file' => 'Terminal', 'lang' => 'bash', 'code' => 'composer require klxm/quickbar
+php bin/console migrate']]]],
+            ],
+        ],
+
         // ------------------------------------------------------------------ Blog: menu page with „Blog / News“, posts = pages inside it
         [
             'slug' => 'neuigkeiten', 'title' => 'News', 'renamed_from' => ['Neuigkeiten'], 'menu' => true, 'blog' => true,

@@ -1616,4 +1616,341 @@ Also for projects without fluid',
     'Das AddOn fonts kennt fluid nicht und läuft in jedem REDAXO-6-Projekt.' => 'The fonts add-on does not know fluid and runs in every REDAXO 6 project.',
     'Mehr im README von fonts.' => 'More in the README of fonts.',
     'Fast 2.000 freie Schriften oder die eigene Hausschrift – vom eigenen Server, mit Live-Vorschau im Style-Editor.' => 'Almost 2,000 free fonts or your own corporate typeface – from your own server, with a live preview in the style editor.',
+    // KLXM AddOns (December 2026)
+    'KLXM AddOns' => 'KLXM addons',
+    'Open Source · MIT' => 'Open source · MIT',
+    'KLXM AddOns für REDAXO 6' => 'KLXM addons for REDAXO 6',
+    'Neunzehn AddOns aus einer Hand: fluid und alles, was eine Website braucht. Die meisten laufen in jedem REDAXO-6-Projekt – auch ohne fluid.' => 'Nineteen addons from one source: fluid and everything a website needs. Most of them run in any REDAXO 6 project – without fluid, too.',
+    '<p class="t-warn"><strong>In Entwicklung:</strong> REDAXO 6 entsteht noch, die AddOns sind Betas. Installation mit Composer, Quellcode und Doku auf GitHub, alles unter MIT-Lizenz.</p><p>Diese Website läuft selbst mit ihnen – vieles, was hier zu sehen ist, lässt sich nach „Demo starten“ gleich ausprobieren.</p>' => '<p class="t-warn"><strong>In development:</strong> REDAXO 6 is still being built, the addons are betas. Installation with Composer, source code and docs on GitHub, everything under the MIT license.</p><p>This website runs on them itself – much of what you see here can be tried right away after “Start demo”.</p>',
+    'Bearbeiten direkt auf der Website: Texte, Elemente, Layout und Design dort, wo Besucher die Seite sehen.' => 'Editing right on the website: text, elements, layout and design where visitors see the page.',
+    'Das vollständige fluid: komplette Websites aus fertigen Elementen, ohne eigene Module.' => 'The complete fluid: entire websites built from ready-made elements, without custom modules.',
+    'Demo-Modus für fluid: Besucher probieren das Bearbeiten aus – gespeichert wird nichts.' => 'Demo mode for fluid: visitors try out editing – nothing is saved.',
+    'Beispiel-Kit für Einsteiger: ein komplettes eigenes Kit mit dem CSS-Framework Bulma.' => 'Beginner example: a complete kit of your own with the CSS framework Bulma.',
+    'fluid und seine Familie' => 'fluid and its family',
+    'Der Kern, das volle Paket, ein Demo-Modus und ein Beispiel-Kit zum Nachbauen.' => 'The core, the full package, a demo mode and an example kit to rebuild.',
+    'WYSIWYG- und Markdown-Editor auf Basis von TipTap – im Backend, in Collections und auf der Website.' => 'WYSIWYG and Markdown editor based on TipTap – in the backend, in collections and on the website.',
+    'Zerstörungsfreie Bildbearbeitung: zuschneiden, drehen, entzerren, Ausschnitt je Bildformat.' => 'Non-destructive image editing: crop, rotate, correct perspective, a crop per image format.',
+    'Videos im Medienpool analysieren, für das Web optimieren, schneiden, Poster und Untertitel setzen.' => 'Analyse videos in the media pool, optimise for the web, trim, set posters and subtitles.',
+    'Video- und Audio-Player mit Video.js 10 – Medienpool, HLS, YouTube und Vimeo mit derselben Bedienung.' => 'Video and audio player with Video.js 10 – media pool, HLS, YouTube and Vimeo with the same controls.',
+    'Alternativtext je Sprache und „dekorativ“ für Bilder im Medienpool – eine Regel für alle AddOns.' => 'Alternative text per language and “decorative” for media pool images – one rule for all addons.',
+    'Glossar für REDAXO 6: Begriffe werden im Text automatisch markiert und beim Darüberfahren erklärt.' => 'Glossary for REDAXO 6: terms are marked in the text automatically and explained on hover.',
+    'Inhalte und Medien' => 'Content and media',
+    'Texte, Bilder, Videos' => 'Text, images, videos',
+    'Für die Redaktion: Editor, Bild- und Video-Bearbeitung, Player, Alternativtexte und Glossar – im Backend und mit fluid auf der Website.' => 'For editors: text editor, image and video editing, player, alternative texts and glossary – in the backend and, with fluid, on the website.',
+    'Website-Suche mit Tippfehler-Toleranz – ohne externen Dienst, Index je Sprache als SQLite-Datei.' => 'Site search with typo tolerance – no external service, one SQLite index per language.',
+    'Ergänzt yrewrite um GEO, Weiterleitungen, Kurzlinks, 404-Protokoll, IndexNow und eine Anmeldung für alle Domains.' => 'Extends yrewrite with GEO, redirects, short links, a 404 log, IndexNow and one login for all domains.',
+    'Navigation als Baum typisierter Einträge – mit Werkzeugen zum Auflösen, das Markup bleibt eigener Code.' => 'Navigation as a tree of typed items – with tools to resolve it; the markup stays your own code.',
+    'Vektorkarten mit MapLibre GL – ohne API-Key, ohne Cookies, alle Anfragen über den eigenen Server.' => 'Vector maps with MapLibre GL – no API key, no cookies, every request through your own server.',
+    'Cookie-Einwilligung mit geprüften Dienstvorlagen, 2-Klick-Platzhaltern und CSP ohne Inline-Code.' => 'Cookie consent with checked service presets, 2-click placeholders and CSP without inline code.',
+    'Google Fonts und eigene Schriften selbst gehostet – Browser haben nie Kontakt zu Google.' => 'Self-hosted Google Fonts and custom fonts – browsers never contact Google.',
+    'Zentraler Proxy für externe Inhalte: Der Browser der Besucher spricht nur mit dem eigenen Server.' => 'Central proxy for external resources: visitors’ browsers only talk to the own server.',
+    'PDF-Dokumente aus HTML mit dompdf – sicher voreingestellt und für SVG gemacht.' => 'PDF documents from HTML with dompdf – secure by default and made for SVG.',
+    'Befehlspalette für das Backend: mit ⌘K/Strg+K live über Seiten, Struktur, Medien und mehr suchen.' => 'Command palette for the backend: press ⌘K/Ctrl+K to search pages, structure, media and more.',
+    'Website und Technik' => 'Website and technology',
+    'Suche, Adressen, Datenschutz' => 'Search, addresses, privacy',
+    'Was jede Website braucht: Suche, Adressen und SEO, Navigation, Karten, Einwilligung, Schriften vom eigenen Server, PDF und schnelle Wege durchs Backend.' => 'What every website needs: search, addresses and SEO, navigation, maps, consent, self-hosted fonts, PDF and quick ways through the backend.',
+    'Jedes AddOn ist ein eigenes Composer-Paket.' => 'Every addon is a Composer package of its own.',
+    'Neue AddOns erscheinen nach „php bin/console cache:clear“ im Backend.' => 'New addons appear in the backend after “php bin/console cache:clear”.',
+    'fluid (Kern)' => 'fluid (core)',
+    'Was fluid kann' => 'What fluid does',
+    '<p>fluid ist der Kern: Texte, Elemente und Layout werden direkt auf der Website bearbeitet, über eine Leiste oben auf der Seite. Unter der Haube bleibt alles REDAXO – jedes Element ist ein Slice mit Arbeitsversion, Rechten und Historie des Cores. Eigene Module und Templates bleiben erhalten; eigene Elemente sind Module mit Feld-Attributen.</p>' => '<p>fluid is the core: text, elements and layout are edited right on the website, from a bar at the top of the page. Under the hood it is all REDAXO – every element is a slice with the core\'s work version, permissions and history. Your own modules and templates stay; custom elements are modules with field attributes.</p>',
+    'Texte direkt auf der Seite ändern, mit schwebender Leiste (TipTap)
+Elemente einfügen, verschieben, verdoppeln, online/offline schalten
+Entwurf und Veröffentlichen, Versionen mit Vorschau, Vergleich und Wiederherstellen
+Seitenbaum, neue Seiten aus Vorlagen, Adressen und SEO über yrewrite
+Design-Editor für Farben, Schriften und Formen mit Kontrastprüfung
+Mehrsprachigkeit und Rollen über die Modulrechte von REDAXO' => 'Edit text right on the page with a floating toolbar (TipTap)
+Insert, move, duplicate elements and switch them online/offline
+Draft and publish, versions with preview, comparison and restore
+Page tree, new pages from templates, addresses and SEO via yrewrite
+Design editor for colours, fonts and shapes with contrast check
+Multiple languages and roles via REDAXO\'s module permissions',
+    'So sieht es aus' => 'What it looks like',
+    'Design-Leiste: Vorlagen direkt auf der Seite wechseln' => 'Design bar: switch templates right on the page',
+    'Element gewählt, rechts die Seitenleiste mit seinen Feldern' => 'Element selected, its fields in the sidebar on the right',
+    'Im Backend: Layout mit Spalten – echte Slices' => 'In the backend: layout with columns – real slices',
+    'Voraussetzungen: REDAXO 6, PHP 8.5, tiptap; optional yrewrite, YForm' => 'Requirements: REDAXO 6, PHP 8.5, tiptap; optional yrewrite, YForm',
+    'Was fluid_plus kann' => 'What fluid_plus does',
+    '<p>fluid plus setzt auf fluid auf und bringt alles für vollständige Websites mit. Herzstück ist das Kit „NativeCSS“ mit rund 30 Elementen und Design-Vorlagen. Dazu kommen Formulare und Datenlisten mit YForm, News, Suche, Glossar und Diagramme – so wie auf fluid.klxm.de.</p>' => '<p>fluid plus builds on fluid and adds everything needed for complete websites. At its heart is the “NativeCSS” kit with around 30 elements and design presets. On top come forms and data lists with YForm, news, search, glossary and charts – just like on fluid.klxm.de.</p>',
+    'Kit „NativeCSS“ mit rund 30 Elementen, von Text + Bild bis Video & Audio
+Formulare zum Zusammenklicken, auch in Schritten, mit Postfach für Anfragen
+Datenlisten als Karten, Liste oder Tabelle mit eigener Adresse je Eintrag
+News als Seiten oder Datensätze, mit Schlagworten und RSS
+Suche mit Tippfehler-Toleranz, Glossar und Diagramme (ECharts)
+Knopf „Darstellung“ für Besucher: Farbschema, Kontrast, Schriftgröße' => '“NativeCSS” kit with around 30 elements, from text + image to video & audio
+Click-together forms, also in steps, with an inbox for requests
+Data lists as cards, list or table with an address per entry
+News as pages or records, with tags and RSS
+Typo-tolerant search, glossary and charts (ECharts)
+“Display” button for visitors: colour scheme, contrast, font size',
+    'Elemente aus dem Kit NativeCSS' => 'Elements of the NativeCSS kit',
+    'Formular in Schritten mit YForm' => 'Form in steps with YForm',
+    'News: Übersicht mit Aufmacher und Schlagworten' => 'News: overview with lead story and tags',
+    'Voraussetzungen: REDAXO 6, PHP 8.5, fluid, yrewrite, YForm 6 (weitere KLXM-AddOns kommen mit)' => 'Requirements: REDAXO 6, PHP 8.5, fluid, yrewrite, YForm 6 (further KLXM addons included)',
+    'Was fluid_demo kann' => 'What fluid_demo does',
+    '<p>fluid_demo macht aus einer fluid-Website eine Demo zum Ausprobieren. Besucher starten per Knopf „Demo starten“ und bearbeiten die Seiten ohne Anmeldung. Die Änderungen bleiben nur im eigenen Browser, gedacht für Vorführungen, Schulungen und öffentliche Demo-Websites.</p>' => '<p>fluid_demo turns a fluid website into a demo to try out. Visitors click “Start demo” and edit the pages without logging in. Changes stay in their own browser only – made for presentations, training and public demo websites.</p>',
+    'Start per Knopf mit Bot-Prüfung, ohne Dienste und Cookies Dritter
+Bearbeiten wie echt: Texte, Elemente einfügen, verschieben, löschen
+Jede Gast-Anfrage läuft in einer Transaktion, die zurückgerollt wird
+Gäste sehen nur die veröffentlichte Fassung, nie Entwürfe
+Rechte wie ein gewählter Benutzer ohne Admin-Rechte
+Begrenzung je IP, „Zurücksetzen“ und „Demo beenden“ jederzeit' => 'Start by button with a bot check, no third-party services or cookies
+Editing as for real: change text, insert, move and delete elements
+Every guest request runs in a transaction that is rolled back
+Guests only see the published version, never drafts
+Permissions of a chosen user without admin rights
+Rate limits per IP, “Reset” and “End demo” at any time',
+    'Voraussetzungen: REDAXO 6, PHP 8.5, fluid und fluid plus' => 'Requirements: REDAXO 6, PHP 8.5, fluid and fluid plus',
+    '„Demo starten“: Besucher bearbeiten, gespeichert wird nichts' => '“Start demo”: visitors edit, nothing is saved',
+    'Was fluid_kit_bulma kann' => 'What fluid_kit_bulma does',
+    '<p>Ein komplettes eigenes Kit für fluid mit Bulma – klein, kommentiert, zum Nachbauen. Es zeigt: Ein Element ist ein Modul, Felder und output() in einer Klasse. Das Kit braucht nur fluid, nicht fluid plus.</p>' => '<p>A complete kit of your own for fluid with Bulma – small, commented, ready to rebuild. It shows that an element is a module: fields and output() in one class. The kit needs only fluid, not fluid plus.</p>',
+    'Template, zwölf Elemente und Design-Werte
+Elemente in Lese-Reihenfolge, vom kleinsten Hinweis bis zum Formular
+Galerie, Karten, Fragen & Antworten, Spalten und mehr
+Anleitung in acht Schritten auf bulma.fluid.klxm.de
+Als eigene Website mit Beispielinhalten per Konsolenbefehl' => 'Template, twelve elements and design values
+Elements in reading order, from the smallest notice to the form
+Gallery, cards, FAQ, columns and more
+Eight-step guide on bulma.fluid.klxm.de
+Set up as a website with sample content by console command',
+    'Voraussetzungen: REDAXO 6, PHP 8.5, fluid; optional yrewrite, YForm, image_editor' => 'Requirements: REDAXO 6, PHP 8.5, fluid; optional yrewrite, YForm, image_editor',
+    'Startseite des Bulma-Kits' => 'Start page of the Bulma kit',
+    'Was tiptap kann' => 'What tiptap does',
+    '<p>Ein Text-Editor für REDAXO 6 auf Basis von TipTap (ProseMirror). Profile entstehen per Klick im Builder oder als PHP-Klasse, versioniert mit dem Projekt. Im Inline-Modus wird ein Element der Seite selbst zum Editor – so arbeitet fluid.</p>' => '<p>A text editor for REDAXO 6 based on TipTap (ProseMirror). Profiles are built by clicking in the builder or as PHP classes, versioned with the project. In inline mode an element of the page itself becomes the editor – this is how fluid works.</p>',
+    'Markdown oder HTML je Profil, Quelltext mit Auszeichnung
+Toolbar-Builder per Drag & Drop, Import und Export als JSON
+Linkmap, Medienpool und Links auf YForm-Datensätze
+Formate als CSS-Klassen, ohne style-Attribute (CSP-tauglich)
+YouTube und Vimeo mit 2-Klick-Platzhalter, lokale Videos
+Erweiterbar: AddOns melden Werkzeuge, Profile und Formate an' => 'Markdown or HTML per profile, highlighted source code
+Drag-and-drop toolbar builder, import and export as JSON
+Linkmap, media pool and links to YForm records
+Formats as CSS classes, no style attributes (CSP-friendly)
+YouTube and Vimeo with two-click placeholder, local videos
+Extensible: addons register tools, profiles and formats',
+    'Der Editor mit Werkzeugleiste' => 'The editor with its toolbar',
+    'Inline: die Seite selbst wird zum Editor' => 'Inline: the page itself becomes the editor',
+    'Toolbar-Builder für Profile' => 'Toolbar builder for profiles',
+    'Voraussetzungen: REDAXO 6, PHP 8.5; läuft auch ohne fluid' => 'Requirements: REDAXO 6, PHP 8.5; works without fluid too',
+    'Was image_editor kann' => 'What image_editor does',
+    '<p>Bilder werden im Medienpool und mit fluid direkt auf der Website bearbeitet. Das Original bleibt unverändert, gespeichert werden nur die Schritte. Für Formate wie 16:9, 4:3, 1:1 oder 4:5 lässt sich der sichtbare Ausschnitt einzeln festlegen.</p>' => '<p>Images are edited in the media pool and, with fluid, right on the website. The original stays untouched; only the steps are stored. For formats such as 16:9, 4:3, 1:1 or 4:5 the visible crop can be set individually.</p>',
+    'Zuschneiden, Drehen, Spiegeln, Ausrichten und Entzerren
+Anpassen: Effekte, Sättigung, Helligkeit, Kontrast, Schärfe
+Fokuspunkt und Einpassen mit unscharfem Hintergrund oder Farbe
+Eigener Ausschnitt je Bildformat, sonst um den Fokuspunkt
+Ausgabe mit srcset, Alt-Text und AVIF/WebP über den Media Manager' => 'Crop, rotate, flip, straighten and correct perspective
+Adjust: effects, saturation, brightness, contrast, sharpness
+Focus point and fit with blurred background or colour
+Own crop per image format, otherwise around the focus point
+Output with srcset, alt text and AVIF/WebP via the media manager',
+    'Zuschneiden, Drehen und Anpassen – das Original bleibt' => 'Crop, rotate and adjust – the original stays',
+    'Bearbeiten direkt im Medienpool' => 'Editing right in the media pool',
+    'Voraussetzungen: REDAXO 6, PHP 8.5 mit GD; optional Imagick; läuft auch ohne fluid' => 'Requirements: REDAXO 6, PHP 8.5 with GD; optional Imagick; works without fluid too',
+    'Was video_editor kann' => 'What video_editor does',
+    '<p>Der Video-Editor bearbeitet Videos direkt im Medienpool, mit ffmpeg und als Aufträge im Hintergrund. Eine Analyse bewertet die Web-Tauglichkeit und schlägt passende Vorlagen vor. Mit fluid plus stehen Web-Fassungen, Poster und Untertitel im Element „Video“ bereit.</p>' => '<p>The video editor works on videos right in the media pool, with ffmpeg and as background jobs. An analysis rates web suitability and suggests matching presets. With fluid plus, web versions, posters and subtitles are available in the “Video” element.</p>',
+    'Analyse mit Bewertung der Web-Tauglichkeit von 0 bis 100
+Vorlagen: Web 1080p, 720p, 480p, WebM, Archiv, Ton entfernen
+Schneiden auf der Zeitleiste, schnell oder bildgenau
+Poster auf das Bild genau wählen
+Untertitel und Kapitel mit Live-Vorschau, Import von VTT und SRT
+Rechte in drei Stufen: ansehen, bearbeiten, Original ersetzen' => 'Analysis with a web suitability score from 0 to 100
+Presets: web 1080p, 720p, 480p, WebM, archive, remove audio
+Trim on a timeline, fast or frame-accurate
+Pick the poster frame precisely
+Subtitles and chapters with live preview, VTT and SRT import
+Permissions in three levels: view, edit, replace original',
+    'Panel im Medienpool mit Bewertung der Web-Tauglichkeit' => 'Panel in the media pool with web suitability score',
+    'Schneiden auf der Zeitleiste' => 'Trimming on the timeline',
+    'Untertitel mit Live-Vorschau' => 'Subtitles with live preview',
+    'Voraussetzungen: REDAXO 6, PHP 8.5, ffmpeg und ffprobe ab 4.4; läuft auch ohne fluid' => 'Requirements: REDAXO 6, PHP 8.5, ffmpeg and ffprobe 4.4+; works without fluid too',
+    'Was videojs kann' => 'What videojs does',
+    '<p>Player für Video und Audio auf dem gemeinsamen Kern klxm/videojs_base. In fluid plus spielt das Element „Video &amp; Audio“ damit, Farben und Ecken kommen aus dem Kit. Ohne fluid gibt es ein Modul und eine PHP-API.</p>' => '<p>Player for video and audio on the shared core klxm/videojs_base. In fluid plus, the “Video &amp; Audio” element uses it, with colours and corners from the kit. Without fluid there is a module and a PHP API.</p>',
+    'Video, Audio und HLS aus dem Medienpool, YouTube und Vimeo per Adresse
+YouTube und Vimeo laden nie vor einem Klick, mit consent_kit hinter 2-Klick-Platzhalter
+Mit video_editor: Webfassungen, Standbild, Untertitel und Kapitel automatisch
+Barrierefrei: Titel, Untertitel und Kapitel als <track>, Bedienung per Tastatur
+CSP: kein Inline-Code, Dateien laden nur auf Seiten mit Player
+Gestaltung mit Live-Vorschau: Akzentfarbe, Ecken, Rahmen, Schrift' => 'Video, audio and HLS from the media pool, YouTube and Vimeo by URL
+YouTube and Vimeo never load before a click, behind a 2-click placeholder with consent_kit
+With video_editor: web versions, still, subtitles and chapters added automatically
+Accessible: titles, subtitles and chapters as <track>, keyboard controls
+CSP: no inline code, files load only on pages with a player
+Design page with live preview: accent colour, corners, border, font',
+    'Video im Element von fluid plus' => 'Video in the fluid plus element',
+    'Gestaltung mit Live-Vorschau' => 'Design with live preview',
+    'YouTube erst nach Einwilligung' => 'YouTube only after consent',
+    'Voraussetzungen: REDAXO 6, PHP 8.5; optional video_editor, consent_kit' => 'Requirements: REDAXO 6, PHP 8.5; optional video_editor, consent_kit',
+    'Was meta_extras kann' => 'What meta_extras does',
+    '<p>Ein gemeinsamer Ort für Metafelder, die mehrere AddOns nutzen, damit keine Spalte doppelt angelegt wird. Den Anfang macht die Barrierefreiheit von Bildern: Alternativtext je Sprache und der Schalter „dekorativ“. fluid, tiptap und image_editor verwenden dieselbe Regel für das alt-Attribut.</p>' => '<p>One place for meta fields that several addons share, so that no column is defined twice. It starts with accessibility of images: alternative text per language and the “decorative” checkbox. fluid, tiptap and image_editor use the same rule for the alt attribute.</p>',
+    'Alternativtext je Sprache für Bilder im Medienpool
+Schalter „dekorativ“: solche Bilder bekommen alt=""
+Felder nur bei Bildern, nicht bei Videos oder PDFs
+Eine Regel: eigener Text, dann dekorativ, dann Alternativtext, dann Titel
+Genutzt von fluid, tiptap und image_editor
+Nachfolger von klxm/klxm_meta, Spalten und Daten bleiben gleich' => 'Alternative text per language for images in the media pool
+“Decorative” checkbox: such images get alt=""
+Fields for images only, not for videos or PDFs
+One rule: explicit text, then decorative, then alternative text, then title
+Used by fluid, tiptap and image_editor
+Successor of klxm/klxm_meta, columns and data stay the same',
+    'Voraussetzungen: REDAXO 6, PHP 8.5' => 'Requirements: REDAXO 6, PHP 8.5',
+    'Alternativtext je Sprache und „dekorativ“ im Medienpool' => 'Alternative text per language and “decorative” in the media pool',
+    'Was glossary kann' => 'What glossary does',
+    '<p>Begriffe mit Schreibweisen, Kurztext und Erklärung werden als YForm-Tabelle gepflegt, je Sprache oder für alle Sprachen. Beim ersten Vorkommen auf einer Seite oder je Abschnitt markiert das AddOn sie automatisch und zeigt die Erklärung beim Darüberfahren oder Antippen. Das Glossar funktioniert mit und ohne fluid.</p>' => '<p>Terms with spellings, short text and explanation are kept in a YForm table, per language or for all languages. The addon marks them automatically on their first occurrence on a page or per section and shows the explanation on hover or tap. The glossary works with and without fluid.</p>',
+    'Begriffe mit Schreibweisen, Kurztext und Erklärung als YForm-Tabelle
+Automatisch markieren (abschaltbar), nie in Links, Überschriften, Navigation oder Code
+Bereiche mit data-glossary="off" ausnehmen
+Modul „Glossar“: Übersicht A–Z und eigene Detailseite je Begriff
+Mit tiptap: Text-Editor für die Erklärung
+Mit fluid plus: Schnellglossar im Editor, Element „Glossar“, Begriffe in interaktiven Bildern' => 'Terms with spellings, short text and explanation in a YForm table
+Automatic marking (optional), never in links, headings, navigation or code
+Exclude areas with data-glossary="off"
+Module “Glossary”: A–Z overview and a detail page per term
+With tiptap: text editor for the explanation
+With fluid plus: quick glossary in the editor, element “Glossary”, terms in interactive images',
+    'Erklärung beim Darüberfahren' => 'Explanation on hover',
+    'Übersicht A–Z' => 'A–Z overview',
+    'Begriffe im Backend' => 'Terms in the backend',
+    'Voraussetzungen: REDAXO 6, PHP 8.5, YForm; optional tiptap' => 'Requirements: REDAXO 6, PHP 8.5, YForm; optional tiptap',
+    'Was search kann' => 'What search does',
+    '<p>Volltextsuche über die veröffentlichten Seiten und über Datensätze wie News, Termine oder Projekte. Der Index liegt je Sprache als SQLite-Datei (Loupe) und baut sich nach Änderungen selbst neu auf. Mit fluid liest search die Elemente samt Layouts und Spalten, ohne fluid die Felder normaler Module.</p>' => '<p>Full-text search across published pages and records such as news, events or projects. The index is stored per language as an SQLite file (Loupe) and rebuilds itself after changes. With fluid, search reads the elements including layouts and columns; without fluid, it reads the fields of ordinary modules.</p>',
+    'Tippfehler-Toleranz und Wortstämme: „elemnte“ findet „Elemente“
+Eigener Index je Sprache, Texte in der Sprache der Seite
+Nur Öffentliches: jeder Treffer wird vor der Ausgabe erneut geprüft
+Datensätze aus YForm mit Art und Datum, z. B. „Termin · 26. November 2026“
+Fertiges Formular ohne JavaScript und Inline-Styles, CSP-fest – oder eigenes Markup per API
+Keine eigenen Datenbanktabellen, kein externer Dienst' => 'Typo tolerance and stemming: “elemnte” finds “Elemente”
+Separate index per language, texts in the page’s language
+Public content only: every hit is checked again before output
+YForm records with type and date, e.g. “Event · 26 November 2026”
+Ready-made form without JavaScript or inline styles, CSP-safe – or your own markup via API
+No database tables of its own, no external service',
+    'Treffer aus Datensätzen mit Art und Datum' => 'Hits from records with type and date',
+    'Tippfehler: „elemnte“ findet „Elemente“' => 'Typo: “elemnte” finds “Elemente”',
+    'Voraussetzungen: REDAXO 6, PHP 8.5, pdo_sqlite; optional fluid, yrewrite' => 'Requirements: REDAXO 6, PHP 8.5, pdo_sqlite; optional fluid, yrewrite',
+    'Was routes kann' => 'What routes does',
+    '<p>Adressen, Domains, SEO-Felder und sitemap.xml bleiben bei yrewrite – routes ergänzt, was dort fehlt. Dazu gehören llms.txt, Markdown-Fassungen jeder Seite und Regeln für KI-Crawler je Domain. Einstellungen sind im Backend oder per Klasse im Code möglich; der Code geht vor.</p>' => '<p>URLs, domains, SEO fields and sitemap.xml stay with yrewrite – routes adds what is missing there. This includes llms.txt, a Markdown version of every page and rules for AI crawlers per domain. Settings can be made in the backend or as a class in code; code takes precedence.</p>',
+    'llms.txt und Markdown-Fassung jeder Seite für KI-Assistenten
+KI-Crawler je Domain erlauben, nur Training sperren oder alle sperren
+Weiterleitungen mit Platzhalter, 301–308 und 410, Ablaufdatum, CSV-Import
+Kurzlinks mit Klickzähler, 404-Protokoll ohne IP und Referrer
+IndexNow: Änderungen an Suchmaschinen melden
+„SEO & KI“: Hinweise mit Punktzahl für Redakteure, mit fluid plus im Editor' => 'llms.txt and a Markdown version of every page for AI assistants
+AI crawlers per domain: allow all, block training only, or block all
+Redirects with wildcards, 301–308 and 410, expiry date, CSV import
+Short links with click counts, 404 log without IP or referrer
+IndexNow: report changes to search engines
+“SEO & AI”: scored advice for editors, in the editor with fluid plus',
+    '„SEO & KI“: Hinweise für die Redaktion' => '“SEO & AI”: advice for editors',
+    'Weiterleitungen mit Platzhaltern' => 'Redirects with wildcards',
+    'Domains und Einstellungen' => 'Domains and settings',
+    'Voraussetzungen: REDAXO 6, PHP 8.5, yrewrite 3' => 'Requirements: REDAXO 6, PHP 8.5, yrewrite 3',
+    'Was nav kann' => 'What nav does',
+    '<p>nav liest den Seitenbaum und liefert Einträge mit Adresse, Menütitel, Link-Ziel und dem Hinweis, ob ein Eintrag aktuell oder aktiv ist. Daraus entstehen Hauptmenü, Handy-Menü, Seitennavigation, Brotkrumen oder JSON – mit genau dem Markup, das das Template braucht. Nachfolger von navigation_array für REDAXO 6.</p>' => '<p>nav reads the page tree and returns items with URL, menu title, link target and whether an item is current or active. From these, templates build main menus, mobile menus, side navigation, breadcrumbs or JSON – with exactly the markup they need. Successor of navigation_array for REDAXO 6.</p>',
+    'Kategorien, auf Wunsch Artikel und Datensätze mit Detailseite
+Offline-Seiten, Seiten ohne Recht und ausgeblendete Seiten fehlen von selbst
+aria-current an der aktuellen Seite, Klasse „active“ auf dem Weg dorthin
+Optionen für Start, Tiefe, Filter und „nur aktiver Zweig“
+Metafelder für Redakteure: Menütitel, Link-Ziel, ausblenden
+Mehrere Websites mit yrewrite, einfache Ausgaben mit NavMenu und NavBreadcrumb' => 'Categories, optionally articles and records with a detail page
+Offline pages, pages without permission and hidden pages are left out automatically
+aria-current on the current page, class “active” along the path
+Options for start, depth, filters and “active branch only”
+Meta fields for editors: menu title, link target, hide
+Multiple websites with yrewrite, simple output with NavMenu and NavBreadcrumb',
+    'Voraussetzungen: REDAXO 6, PHP 8.5; optional yrewrite' => 'Requirements: REDAXO 6, PHP 8.5; optional yrewrite',
+    'Menü aus nav – das Markup bleibt im Template' => 'Menu from nav – the markup stays in the template',
+    'Was maps kann' => 'What maps does',
+    '<p>Interaktive Karten mit kostenlosen Kartenstilen, Themes in den Farben der Website, Markern, Routen und einem Koordinaten-Picker. Alle Anfragen laufen über den eigenen Server (Proxy). Einsetzbar als Element in fluid plus, als Modul, als HTML-Tag, aus PHP oder auf statischen Seiten.</p>' => '<p>Interactive maps with free map styles, themes in the website’s colours, markers, routes and a coordinate picker. All requests go through your own server (proxy). Usable as an element in fluid plus, as a module, as an HTML tag, from PHP or on static pages.</p>',
+    'Kartenstile von OpenFreeMap, VersaTiles, basemap.de und Satellitenbild
+Themes aus zwei, drei Farben der Website, dunkler Modus
+Marker mit eigenen Symbolen, Gruppierung vieler Orte, GeoJSON und Regionen
+Routen für Auto, Rad und zu Fuß mit Abbiegehinweisen
+Karten als SVG vom Server – ohne JavaScript, etwa für PDFs und E-Mails
+Barrierefrei geprüft (WCAG 2.2 AA), CSP-tauglich ohne Inline-Skript' => 'Map styles from OpenFreeMap, VersaTiles, basemap.de and satellite imagery
+Themes from two or three website colours, dark mode
+Markers with custom icons, clustering of many places, GeoJSON and regions
+Routes by car, bike and on foot with turn-by-turn directions
+Maps as SVG from the server – no JavaScript, e.g. for PDFs and emails
+Accessibility checked (WCAG 2.2 AA), CSP-ready without inline scripts',
+    'Karte in den Farben der Website' => 'Map in the colours of the website',
+    'Eigene Symbole und Legende' => 'Custom icons and legend',
+    'Theme-Editor im Backend' => 'Theme editor in the backend',
+    'Voraussetzungen: REDAXO 6, PHP 8.5, klxm/proxy; optional YForm 6' => 'Requirements: REDAXO 6, PHP 8.5, klxm/proxy; optional YForm 6',
+    'Was consent_kit kann' => 'What consent_kit does',
+    '<p>Cookie-Einwilligung auf dem gemeinsamen Kern klxm/consent_kit_base. Vor der Entscheidung laden keine Cookies, kein Speicher und kein Code der Dienste. Mit fluid kommen die Farben aus dem Design des Kits, Videos und Text-Editor fragen die Einwilligung ab.</p>' => '<p>Cookie consent on the shared core klxm/consent_kit_base. Before a decision, no cookies, no storage and no service code are loaded. With fluid, colours come from the kit’s design, and videos and the text editor ask for consent.</p>',
+    'Vorlagen für über 40 Dienste mit Cookies, Laufzeiten und Drittländern
+Barrierefreie Web Component, „Alle ablehnen“ gleichwertig
+2-Klick-Platzhalter für Karten, Beiträge und Videos
+Google Consent Mode v2 und Global Privacy Control
+Nachweis-Protokoll ohne IP-Adresse, Export als CSV
+Modul „Dienste und Cookies“ für die Datenschutzerklärung, immer aktuell' => 'Presets for more than 40 services with cookies, lifetimes and third countries
+Accessible web component, “Reject all” on equal footing
+2-click placeholders for maps, posts and videos
+Google Consent Mode v2 and Global Privacy Control
+Proof log without IP address, CSV export
+“Services and cookies” module for the privacy policy, always up to date',
+    'Der Hinweis – „Alle ablehnen“ gleichwertig' => 'The notice – “Reject all” on equal footing',
+    'Einstellungen je Dienst' => 'Settings per service',
+    'Voraussetzungen: REDAXO 6, PHP 8.5, klxm/consent_kit_base, klxm/proxy' => 'Requirements: REDAXO 6, PHP 8.5, klxm/consent_kit_base, klxm/proxy',
+    'Was fonts kann' => 'What fonts does',
+    '<p>Schriften aus der Google-Fonts-Sammlung und eigene Schriften werden auf dem eigenen Server abgelegt und erst bei Bedarf installiert. Katalog und Dateien holt der Server einmal über klxm/proxy; Browser von Redaktion und Besuchern sprechen nie mit Google, Fontsource oder jsDelivr. AddOns und fluid-Kits melden ihre Schriften selbst.</p>' => '<p>Fonts from the Google Fonts collection and custom fonts are stored on the own server and installed only when needed. The server fetches catalog and files once through klxm/proxy; browsers of editors and visitors never talk to Google, Fontsource or jsDelivr. Addons and fluid kits report the fonts they need.</p>',
+    'Katalog durchsuchen mit Filtern und Live-Vorschau mit eigenem Probetext
+Installation mit font.css und LICENSE.txt, nur freie Lizenzen
+AddOns und Kits melden benötigte Schriften mit #[AsFontUsage]
+Eigene Schriften hochladen (woff2, woff, ttf, otf oder ZIP) mit Web-Prüfung
+Nicht verwendete Schriften mit einem Klick entfernen
+In fluid: Schriftsuche direkt im Style-Editor' => 'Browse the catalog with filters and a live preview with custom sample text
+Installation with font.css and LICENSE.txt, free licenses only
+Addons and kits report required fonts with #[AsFontUsage]
+Upload custom fonts (woff2, woff, ttf, otf or ZIP) with web checks
+Remove unused fonts with one click
+In fluid: font search right in the style editor',
+    'Schriften unter System' => 'Fonts under System',
+    'Schriftsuche im Style-Editor von fluid' => 'Font search in fluid’s style editor',
+    'Voraussetzungen: REDAXO 6, PHP 8.5, klxm/proxy' => 'Requirements: REDAXO 6, PHP 8.5, klxm/proxy',
+    'Was proxy kann' => 'What proxy does',
+    '<p>Kartenkacheln, Schriften, Vorschaubilder oder APIs laufen über einen gemeinsamen Proxy. AddOns melden ihre Quellen an, der Server holt beim Anbieter, prüft und speichert die Antwort. Der Anbieter sieht weder IP-Adresse noch Cookies oder Referer der Besucher.</p>' => '<p>Map tiles, fonts, thumbnails or APIs go through one shared proxy. Addons register their sources; the server fetches from the provider, checks and stores the response. The provider sees neither the visitors’ IP address nor their cookies or referer.</p>',
+    'Positivliste je Quelle, Weiterleitungen nur auf erlaubte Adressen
+HTML, SVG, XML und Skripte werden nie ausgeliefert
+Größengrenzen, kurze Zeitlimits, Begrenzung je Besucher
+Cache mit ETag/304, Cache-Control und Bereichsanfragen
+Quellen per #[AsProxySource] anmelden, Übersicht unter System › Proxy
+Mitgelieferte Quelle für Vorschaubilder von YouTube und Vimeo' => 'Allow list per source, redirects only to allowed addresses
+HTML, SVG, XML and scripts are never delivered
+Size limits, short timeouts, rate limit per visitor
+Cache with ETag/304, Cache-Control and range requests
+Register sources with #[AsProxySource], overview under System › Proxy
+Built-in source for YouTube and Vimeo thumbnails',
+    'Quellen unter System › Proxy' => 'Sources under System › Proxy',
+    'Was pdf kann' => 'What pdf does',
+    '<p>Rechnungen, Exposés oder Anfahrtsbeschreibungen entstehen aus HTML oder einer View-Datei. Eine dünne Schicht über dompdf, geschrieben wie ein Teil des Cores: alles im Code, keine Backend-Seiten. Sicher voreingestellt: nichts aus dem Netz, kein PHP und kein JavaScript im HTML.</p>' => '<p>Invoices, exposés or directions are created from HTML or a view file. A thin layer over dompdf, written like a part of the core: everything in code, no backend pages. Secure by default: nothing from the network, no PHP and no JavaScript in the HTML.</p>',
+    'PDF aus HTML oder View-Datei: anzeigen, herunterladen, speichern
+Papierformat, Metadaten und Seitenzahlen („Seite 1 von 3“)
+Bilder nur von der Festplatte, auch Media-Manager-Typen
+SVG wird als Vektorgrafik eingebettet, z. B. Karten aus klxm/maps
+Eigene Schriften aus TrueType-Dateien anmelden' => 'PDF from HTML or a view file: display, download, save
+Paper size, metadata and page numbers (“Page 1 of 3”)
+Images only from disk, Media Manager types included
+SVG embedded as vector graphics, e.g. maps from klxm/maps
+Register custom fonts from TrueType files',
+    'Voraussetzungen: REDAXO 6, PHP 8.5 mit dom und mbstring (gd für Rasterbilder)' => 'Requirements: REDAXO 6, PHP 8.5 with dom and mbstring (gd for raster images)',
+    'Beispiel-PDF mit SVG-Karten: Anfahrt zum Dom' => 'Sample PDF with SVG maps: directions to the cathedral',
+    'Was quickbar kann' => 'What quickbar does',
+    '<p>Der Nachfolger von quick_navigation für REDAXO 6. Eine Befehlspalette mit Live-Suche über Backend-Seiten, Struktur, Medien, YForm-Datensätze und Benutzer, dazu Befehle, Favoriten und ein Strukturbaum in der Kopfleiste. Gezeigt wird immer nur, was der angemeldete Benutzer öffnen darf.</p>' => '<p>The successor of quick_navigation for REDAXO 6. A command palette with live search across backend pages, structure, media, YForm records and users, plus commands, favorites and a structure tree in the top bar. It only ever shows what the logged-in user may open.</p>',
+    'Palette mit ⌘K/Strg+K: Treffer nach Quelle gruppiert, Kürzel wie m: oder a:
+Befehle mit „>“: neuer Artikel, Medium hochladen, neuer YForm-Datensatz
+Favoriten je Benutzer, auf dem Server gespeichert
+Unveröffentlichte Arbeitsversionen auf einen Blick (auch für fluid)
+Strukturbaum mit Suche, YForm-Tabellen und Live-Suche im Medienpool
+Erweiterbar: AddOns tragen eigene Quellen und Befehle ein' => 'Palette with ⌘K/Ctrl+K: results grouped by source, prefixes like m: or a:
+Commands with “>”: new article, upload media, new YForm record
+Favorites per user, stored on the server
+Unpublished work versions at a glance (also for fluid)
+Structure tree with search, YForm tables and live search in the media pool
+Extensible: addons add their own sources and commands',
+    'Befehlspalette mit ⌘K' => 'Command palette with ⌘K',
+    'Strukturbaum in der Kopfleiste' => 'Structure tree in the top bar',
+    'Live-Suche im Medienpool' => 'Live search in the media pool',
+    'Voraussetzungen: REDAXO 6, PHP 8.5, optional YForm' => 'Requirements: REDAXO 6, PHP 8.5, optional YForm',
 ];
