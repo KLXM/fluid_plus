@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.55 – unveröffentlicht
+
+- Kit „NativeCSS“ barrierefrei von selbst: Links auf eigene Domains (auch andere yrewrite-Domains der Installation) öffnen nicht mehr in neuem Tab; Links, die das tun (Navigation, Buttons, Social Media), haben einen versteckten Hinweis „(öffnet in neuem Tab)“.
+- Seiten ohne Überschrift erster Ordnung bekommen eine versteckte `h1` mit dem Seitennamen.
+- Logos: verlinkte Logos haben immer einen Alternativtext (Name, sonst Titel), nicht verlinkte dekorative Kopien des Laufbands `alt=""`. `img()` kennt die Optionen `link` (`text` oder `only`) und `label`; ein Dateiname wird nie Alternativtext.
+- `kit.php`: `sr_only` nennt die Klasse für versteckten Text (`sr-only`). **Verlangt** fluid ≥ 1.0.0-beta.70.
+
 ## 1.0.0-beta.54 – 2027-01-01
 
 - Element „Scrollytelling“: Die Bilder der Schritte haben ihren Alternativtext aus dem Medienpool; bisher war die ganze Bildspalte für Screenreader ausgeblendet und jedes Bild hatte `alt=""`. Nur ein Schritt ohne eigenes Bild, der das vorige wiederholt, bleibt ausgeblendet.
