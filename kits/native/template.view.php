@@ -30,6 +30,11 @@ return static function (ArticleContent $content): void {
     $kit = Kit::active();
     // Content first: this tells which blocks (and thus which CSS) the page needs
     $main = $content->renderContent();
+    // every page has one h1 (WCAG 1.3.1, 2.4.6): without an intro element the page name, visually hidden
+    // (post pages get theirs from fluid_post_header())
+    if (null === News::areaOf($content->article) && !preg_match('~<h1[\s>]~i', $main) && !is_editing()) {
+        $main = '<h1 class="sr-only">' . e($content->article->name) . '</h1>' . $main;
+    }
     $article = $content->article;
     $name = Settings::name();
     $homeId = YRewrite::getCurrentDomain()?->getStartId() ?: Article::getSiteStartArticleId();
@@ -87,17 +92,17 @@ return static function (ArticleContent $content): void {
     $navItem = static function (array $m): string {
         $cur = $m['current'] ? ' aria-current="page"' : '';
         if (!$m['children']) {
-            return '<li class="ncss-nav-item"><a href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur . ($m['active'] ? ' data-active' : '') . '>' . e($m['label']) . '</a></li>';
+            return '<li class="ncss-nav-item"><a href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur . ($m['active'] ? ' data-active' : '') . '>' . e($m['label']) . fluid_nav_note($m) . '</a></li>';
         }
         $h = '<li class="ncss-nav-item"><details class="ncss-nav-dropdown" name="ncss-nav"' . ($m['active'] ? ' data-active' : '') . '><summary>' . e($m['label']) . '</summary><ul class="ncss-nav-submenu">'
-            . '<li><a href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . '</a></li>';
+            . '<li><a href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . fluid_nav_note($m) . '</a></li>';
         foreach ($m['children'] as $c) {
-            $h .= '<li><a href="' . e($c['href']) . '"' . fluid_nav_target($c) . ($c['current'] ? ' aria-current="page"' : '') . '>' . e($c['label']) . '</a>';
+            $h .= '<li><a href="' . e($c['href']) . '"' . fluid_nav_target($c) . ($c['current'] ? ' aria-current="page"' : '') . '>' . e($c['label']) . fluid_nav_note($c) . '</a>';
             // third level: indented below its page
             if ($c['children']) {
                 $h .= '<ul class="nv-nav__sub" role="list">';
                 foreach ($c['children'] as $g) {
-                    $h .= '<li><a href="' . e($g['href']) . '"' . fluid_nav_target($g) . ($g['current'] ? ' aria-current="page"' : '') . '>' . e($g['label']) . '</a></li>';
+                    $h .= '<li><a href="' . e($g['href']) . '"' . fluid_nav_target($g) . ($g['current'] ? ' aria-current="page"' : '') . '>' . e($g['label']) . fluid_nav_note($g) . '</a></li>';
                 }
                 $h .= '</ul>';
             }
@@ -147,7 +152,7 @@ return static function (ArticleContent $content): void {
     $metaBar = (string) $kit->design()->get('topbar');
     $statement = trim((string) setting('footer_statement', '')) ?: fluid_name(true);
     $ftrCta = fluid_footer_cta();
-    $ftrBtn = static fn (array $c, string $class): string => '<a class="btn btn--primary ' . $class . '" ' . fluid_link_attrs($c['link']) . '>' . e($c['label']) . icon('arrow-right') . '</a>';
+    $ftrBtn = static fn (array $c, string $class): string => '<a class="btn btn--primary ' . $class . '" ' . fluid_link_attrs($c['link']) . '>' . e($c['label']) . fluid_ext_note(fluid_link($c['link'])) . icon('arrow-right') . '</a>';
 ?><!doctype html>
 <html lang="<?= e(Language::getCurrent()->code) ?>" <?= KitHead::htmlAttributes() ?>>
 <head>
@@ -189,7 +194,7 @@ $mTel = fluid_phone_href() ?>
         <button type="button" class="ncss-dialog-close" command="close" commandfor="nv-menu" aria-label="<?= e(lt('Menü schließen')) ?>"><span class="ncss-icon ncss-icon-close" aria-hidden="true"></span></button>
         <ul class="ncss-nav-list" data-fluid-nav="main"><?= implode('', array_map($navItem, $menu)) ?></ul>
         <?= $langList('nv-nav__langs') ?>
-        <?php if ($cta): // Call to action: in the bar while the menu fits in the row, otherwise here in the menu (like fluid: mnav__cta)?><a class="ncss-btn ncss-btn--primary nv-nav__cta" <?= fluid_link_attrs($cta['link']) ?>><?= e($cta['label']) ?></a><?php endif ?>
+        <?php if ($cta): // Call to action: in the bar while the menu fits in the row, otherwise here in the menu (like fluid: mnav__cta)?><a class="ncss-btn ncss-btn--primary nv-nav__cta" <?= fluid_link_attrs($cta['link']) ?>><?= e($cta['label']) ?><?= fluid_ext_note(fluid_link($cta['link'])) ?></a><?php endif ?>
         <?= $prefs ? $prefsEl('nv-nav__prefs') : '' ?>
       </dialog>
     </nav>
@@ -198,7 +203,7 @@ $mTel = fluid_phone_href() ?>
       <?= $prefs ? $prefsEl($menu ? 'nv-prefs' : 'nv-prefs nv-prefs--always') : '' ?>
       <?= $langList('nv-langs', true) ?>
       <?php if ('' !== $searchPage): ?><a class="nv-icon-link" href="<?= e(link_href($searchPage)) ?>" title="<?= e(lt('Suche')) ?>"><?= icon('magnifying-glass') ?><span class="sr-only"><?= e(lt('Suche')) ?></span></a><?php endif ?>
-      <?php if ($cta): ?><a class="ncss-btn ncss-btn--ghost nv-head-cta" <?= fluid_link_attrs($cta['link']) ?>><?= e($cta['label']) ?></a><?php endif ?>
+      <?php if ($cta): ?><a class="ncss-btn ncss-btn--ghost nv-head-cta" <?= fluid_link_attrs($cta['link']) ?>><?= e($cta['label']) ?><?= fluid_ext_note(fluid_link($cta['link'])) ?></a><?php endif ?>
     </div>
   </div>
 </header>
@@ -213,7 +218,7 @@ $mTel = fluid_phone_href() ?>
   <div class="nv-footer__statement">
     <p class="nv-footer__big"><?= fluid_title($statement) ?></p>
     <?php if ($ftrCta): ?><?= $ftrBtn($ftrCta, 'nv-footer__cta') ?>
-    <?php elseif ($cta): ?><a class="btn btn--primary nv-footer__cta" <?= fluid_link_attrs($cta['link']) ?>><?= e($cta['label']) ?><?= icon('arrow-right') ?></a><?php endif ?>
+    <?php elseif ($cta): ?><a class="btn btn--primary nv-footer__cta" <?= fluid_link_attrs($cta['link']) ?>><?= e($cta['label']) ?><?= fluid_ext_note(fluid_link($cta['link'])) ?><?= icon('arrow-right') ?></a><?php endif ?>
   </div>
   <?php endif ?>
   <?php if ('simple' === $footer || 'centered' === $footer): ?>
@@ -257,7 +262,7 @@ $mTel = fluid_phone_href() ?>
   <div class="ncss-footer-bottom nv-footer__bottom">
     <p>© <?= e(date('Y')) ?> <?= e($name) ?></p>
     <?php if ($legal): ?><nav aria-label="<?= e(lt('Rechtliches')) ?>"><ul class="ncss-cluster nv-footer__legal" role="list"><?php foreach ($legal as $l): ?><li><a href="<?= e($l['href']) ?>"><?= e($l['label']) ?></a></li><?php endforeach ?></ul></nav><?php endif ?>
-    <?php if (('simple' === $footer || 'centered' === $footer) && $social): ?><ul class="ncss-cluster nv-footer__legal" role="list" aria-label="<?= e(lt('Social Media')) ?>"><?php foreach ($social as $so): ?><li><a href="<?= e($so['url']) ?>" target="_blank" rel="noopener me"><?= e($so['label']) ?></a></li><?php endforeach ?></ul><?php endif ?>
+    <?php if (('simple' === $footer || 'centered' === $footer) && $social): ?><ul class="ncss-cluster nv-footer__legal" role="list" aria-label="<?= e(lt('Social Media')) ?>"><?php foreach ($social as $so): ?><li><a href="<?= e($so['url']) ?>" target="_blank" rel="noopener me"><?= e($so['label']) ?><span class="sr-only"> <?= e(lt('(öffnet in neuem Tab)')) ?></span></a></li><?php endforeach ?></ul><?php endif ?>
   </div>
 </footer>
 </div>
