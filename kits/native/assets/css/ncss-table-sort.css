@@ -1,2 +1,2 @@
 /* NativeCSS components/table-sort.css – only on pages that need it (kit.php → assets). Layer as in NativeCSS's ncss.css. */
-@import url("../ncss/components/table-sort.css") layer(components);
+@import url("../ncss/components/table-sort.css?v=d8f518d4") layer(components);

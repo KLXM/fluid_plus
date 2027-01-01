@@ -1,2 +1,2 @@
 /* NativeCSS components/preferences-fonts.css – only with Website → „Darstellungs-Knopf für Besucher anzeigen“. Layer as in NativeCSS's ncss.css. */
-@import url("../ncss/components/preferences-fonts.css") layer(components);
+@import url("../ncss/components/preferences-fonts.css?v=8f1c4da8") layer(components);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.58 – 2027-01-01
+
+- Kit „NativeCSS“: Die per `@import` geladenen NativeCSS-Dateien tragen jetzt eine Version (`?v=…`). Nach einem Update bekommen Besucher so sofort die neuen Dateien statt alter aus dem Browser-Cache – mit beta.57 konnte das neue Menü bei wiederkehrenden Besuchern kaputt aussehen.
+
 ## 1.0.0-beta.57 – 2027-01-01
 
 - Kit „NativeCSS“: Menüs mit vielen Seiten sind bedienbar. **Untermenüs** (Design → Navigation): „Automatisch“ (Standard) öffnet bei einem Menüpunkt mit dritter Ebene oder mehr als 8 Unterseiten ein **Mega-Menü** mit Spalten über die ganze Kopfleiste – je Unterseite mit eigenen Seiten eine Spalte, lange Spalten zeigen 8 Einträge und „Alle {n} anzeigen →“; sonst eine Liste. Dazu „Liste“ und „Mega-Menü“ fest.

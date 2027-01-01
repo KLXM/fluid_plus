@@ -1,2 +1,2 @@
 /* NativeCSS components/lightbox.css – only on pages that need it (kit.php → assets). Layers as in ncss.css of NativeCSS. */
-@import url("../ncss/components/lightbox.css") layer(components);
+@import url("../ncss/components/lightbox.css?v=80f29129") layer(components);

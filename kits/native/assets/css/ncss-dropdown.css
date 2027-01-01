@@ -1,2 +1,2 @@
 /* NativeCSS components/dropdown.css – only on pages that need it (kit.php → assets). Layer as in NativeCSS's ncss.css. */
-@import url("../ncss/components/dropdown.css") layer(components);
+@import url("../ncss/components/dropdown.css?v=8f5365de") layer(components);

@@ -9,6 +9,11 @@ use RuntimeException;
 use ZipArchive;
 
 use function array_diff;
+use function substr;
+use function preg_replace_callback;
+use function md5_file;
+use function glob;
+use function basename;
 use function array_keys;
 use function count;
 use function dirname;
@@ -241,6 +246,27 @@ final class NcssUpdate
             . ' (' . $i['date'] . ')' . ($i['dirty'] ? ' + nicht committete Änderungen' : '') . " – https://github.com/skerbis/nativecss\n"
             . 'Übernommen mit fluid:kit:ncss-update am ' . date('Y-m-d') . ' aus ' . $i['source'] . "\n");
         file_put_contents($this->assets . '/css/ncss-base.css', $this->manifest());
+        // wrappers css/ncss-*.css (components loaded on demand): version their @import as well
+        foreach (glob($this->assets . '/css/ncss-*.css') ?: [] as $wrapper) {
+            if ('ncss-base.css' !== basename($wrapper)) {
+                $css = (string) file_get_contents($wrapper);
+                $new = (string) preg_replace_callback('~url\("\.\./ncss/([^"?]+)(?:\?v=[^"]*)?"\)~', fn (array $m): string => 'url("../ncss/' . $m[1] . $this->busting($m[1]) . '")', $css);
+                if ($new !== $css) {
+                    file_put_contents($wrapper, $new);
+                }
+            }
+        }
+    }
+
+    /**
+     * Cache busting for @import: the kit versions its own <link>s (?v=…), but imported files keep their URL across
+     * NativeCSS updates – without a version browsers keep an old component (e.g. nav.css) from their cache.
+     */
+    private function busting(string $rel): string
+    {
+        $src = $this->files[$rel] ?? '';
+
+        return '' !== $src && is_file($src) ? '?v=' . substr((string) md5_file($src), 0, 8) : '';
     }
 
     /**
@@ -255,7 +281,7 @@ final class NcssUpdate
         foreach ($m as $match) {
             [$file, $layer] = [$match[1], $match[2] ?? ''];
             if (!in_array($file, $skip, true)) {
-                $out[] = '@import url("../ncss/' . $file . '")' . ('' !== $layer ? ' layer(' . $layer . ')' : '') . ';';
+                $out[] = '@import url("../ncss/' . $file . $this->busting($file) . '")' . ('' !== $layer ? ' layer(' . $layer . ')' : '') . ';';
             }
         }
 

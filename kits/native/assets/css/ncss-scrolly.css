@@ -1,2 +1,2 @@
 /* NativeCSS components/scrolly.css – only on pages that need it (kit.php → assets). Layers as in ncss.css of NativeCSS. */
-@import url("../ncss/components/scrolly.css") layer(components);
+@import url("../ncss/components/scrolly.css?v=53f7f1f2") layer(components);

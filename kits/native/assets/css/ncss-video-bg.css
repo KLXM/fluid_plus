@@ -1,2 +1,2 @@
 /* NativeCSS components/video-bg.css – only on pages that need it (kit.php → assets). Layer as in ncss.css of NativeCSS. */
-@import url("../ncss/components/video-bg.css") layer(components);
+@import url("../ncss/components/video-bg.css?v=d5995da8") layer(components);

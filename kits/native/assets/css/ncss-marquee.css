@@ -1,2 +1,2 @@
 /* NativeCSS components/marquee.css – only on pages that need it (kit.php → assets). Layers as in NativeCSS's ncss.css. */
-@import url("../ncss/components/marquee.css") layer(components);
+@import url("../ncss/components/marquee.css?v=d9c913b8") layer(components);
