@@ -55,7 +55,7 @@ fluid_plus_map_display_interactive = Interactive
 fluid_plus_map_display_image = Image (SVG, no JavaScript)
 fluid_plus_map_display_note = As an image the server draws the map: fast, without script, good for printing – light and dark following the colour scheme. Profile, full screen and route are interactive only.
 
-# App & icon (klxm/routes)
+# App & icon (klxm/webapp)
 fluid_plus_app_tab = App & icon
 fluid_plus_app_active = Output favicon and app icon
 fluid_plus_app_active_help = Applies to {0}. The values live in the webapp addon – more settings (dark mode, shortcuts, names per language) in the backend under Web app & icons.

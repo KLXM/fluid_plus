@@ -1,5 +1,5 @@
 /**
- * Glossary (Klxm\Fluid\Glossary, from KLXM Studio, MIT) on the website – only on pages with marked terms or the block „Glossar“.
+ * Glossary (klxm/glossary, from KLXM Studio, MIT) on the website – only on pages with marked terms or the block „Glossar“.
  *  - Popup: <button class="gl-term" popovertarget> opens <span class="gl-pop" popover> (Popover API: the browser handles Esc,
  *    click outside, returning focus). Here: aria-expanded, position at the term (narrow screens: bottom sheet, CSS only),
  *    fallback without Popover API (class is-open, Esc, click outside, return focus).
