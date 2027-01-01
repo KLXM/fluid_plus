@@ -15,8 +15,8 @@ $cta = [
     'type' => 'cta', 'tunes' => ['background' => 'accent'],
     'data' => [
         'variant' => 'band', 'eyebrow' => '',
-        'title' => 'Lassen Sie uns über Ihr Vorhaben sprechen.',
-        'text' => 'Ein kurzes Gespräch genügt, um herauszufinden, ob und wie wir Sie unterstützen können – unverbindlich.',
+        'title' => 'Lass uns über dein Vorhaben sprechen.',
+        'text' => 'Ein kurzes Gespräch genügt, um herauszufinden, ob und wie wir dich unterstützen können – unverbindlich.',
         'button_label' => 'Kontakt aufnehmen', 'button_link' => '/kontakt',
         'button2_label' => 'E-Mail schreiben', 'button2_link' => 'email',
     ],
@@ -26,7 +26,7 @@ return [
     'settings' => [
         'org_name' => 'Studio Beispiel (Demo)',
         'short_name' => 'Studio Beispiel',
-        'tagline' => 'Gestaltung und Umsetzung, die mit Ihnen mitwächst.',
+        'tagline' => 'Gestaltung und Umsetzung, die mit dir mitwächst.',
         'street' => '',
         'zip' => '',
         'city' => '',
@@ -39,7 +39,7 @@ return [
         'geo' => '',
         'header_cta_label' => 'Projekt besprechen',
         'header_cta_link' => '/kontakt',
-        'footer_statement' => 'Lassen Sie uns etwas Gutes bauen.',
+        'footer_statement' => 'Lass uns etwas Gutes bauen.',
         'footer_text' => 'Demo-Inhalte des Kits „Fluid“: Namen, Zahlen und Zitate sind frei erfunden und dienen nur als Beispiel.',
         'notice_active' => false,
         'notice_text' => '',
@@ -75,12 +75,12 @@ return [
                     ['name' => 'Café Morgenrot', 'link' => '', 'image' => null], ['name' => 'Museum Muster', 'link' => '', 'image' => null],
                 ]]],
                 ['type' => 'features', 'data' => [
-                    'variant' => 'cards', 'eyebrow' => 'Leistungen', 'title' => 'Was wir für Sie tun',
+                    'variant' => 'cards', 'eyebrow' => 'Leistungen', 'title' => 'Was wir für dich tun',
                     'intro' => 'Drei Bereiche, ein Ansprechpartner – von der ersten Idee bis zur laufenden Pflege.', 'size' => 'm',
                     'items' => [
                         ['icon' => 'compass', 'title' => 'Konzept', 'text' => 'Ziele, Zielgruppen und Inhalte ordnen – bevor gestaltet wird.', 'link_label' => 'Mehr erfahren', 'link' => '/leistungen'],
                         ['icon' => 'palette', 'title' => 'Gestaltung', 'text' => 'Ein Erscheinungsbild, das auf jedem Gerät funktioniert – ohne Sonderlösungen.', 'link_label' => 'Mehr erfahren', 'link' => '/leistungen'],
-                        ['icon' => 'rocket', 'title' => 'Umsetzung', 'text' => 'Schnell, barrierearm und datensparsam – mit Schulung für Ihr Team.', 'link_label' => 'Mehr erfahren', 'link' => '/leistungen'],
+                        ['icon' => 'rocket', 'title' => 'Umsetzung', 'text' => 'Schnell, barrierearm und datensparsam – mit Schulung für dein Team.', 'link_label' => 'Mehr erfahren', 'link' => '/leistungen'],
                     ],
                 ]],
                 ['type' => 'bento', 'tunes' => ['background' => 'muted'], 'data' => [
@@ -105,7 +105,7 @@ return [
                     ['meta' => 'Woche 1', 'title' => 'Kennenlernen', 'text' => 'Ziele, Rahmen und Ansprechpersonen klären.', 'icon' => ''],
                     ['meta' => 'Woche 2–3', 'title' => 'Konzept', 'text' => 'Vorschlag mit Aufwand und Terminen.', 'icon' => ''],
                     ['meta' => 'Woche 4–8', 'title' => 'Umsetzung', 'text' => 'Kurze, regelmäßige Abstimmungen.', 'icon' => ''],
-                    ['meta' => 'Danach', 'title' => 'Pflege', 'text' => 'Sie pflegen selbst – wir helfen bei Bedarf.', 'icon' => ''],
+                    ['meta' => 'Danach', 'title' => 'Pflege', 'text' => 'Du pflegst selbst – wir helfen bei Bedarf.', 'icon' => ''],
                 ]]],
                 ['type' => 'quote', 'data' => ['variant' => 'reel', 'eyebrow' => 'Stimmen', 'title' => 'Was Auftraggeber sagen', 'items' => [
                     ['text' => 'Beispielzitat: Endlich eine Website, die wir selbst pflegen können – und die auf dem Handy genauso gut aussieht.', 'name' => 'Kim Muster', 'role' => 'Verein Beispielstadt (fiktiv)', 'image' => null],
@@ -132,7 +132,7 @@ return [
                     ['icon' => 'compass', 'title' => 'Konzept & Inhalte', 'text' => 'Wir ordnen Inhalte, schreiben verständliche Texte und planen die Seitenstruktur.', 'link_label' => '', 'link' => ''],
                     ['icon' => 'palette', 'title' => 'Gestaltung', 'text' => 'Farben, Schriften und Formen als Design-Tokens – einmal festgelegt, überall stimmig.', 'link_label' => '', 'link' => ''],
                     ['icon' => 'code', 'title' => 'Umsetzung', 'text' => 'Schnell, barrierearm und ohne externe Dienste.', 'link_label' => '', 'link' => ''],
-                    ['icon' => 'hand-heart', 'title' => 'Pflege & Schulung', 'text' => 'Ihr Team pflegt selbst – wir stehen bei Fragen bereit.', 'link_label' => '', 'link' => ''],
+                    ['icon' => 'hand-heart', 'title' => 'Pflege & Schulung', 'text' => 'Dein Team pflegt selbst – wir stehen bei Fragen bereit.', 'link_label' => '', 'link' => ''],
                 ]]],
                 ['type' => 'pricing', 'tunes' => ['background' => 'muted'], 'data' => ['variant' => 'cards', 'eyebrow' => 'Pakete', 'title' => 'Beispielpakete', 'intro' => 'Preise frei erfunden – nur zur Ansicht.', 'note' => 'Alle Preise sind Beispielwerte (Demo).', 'rows' => [], 'items' => [
                     ['name' => 'Start', 'badge' => '', 'price' => '1.900 €', 'period' => 'einmalig', 'text' => 'Für den ersten Auftritt.', 'features' => "Bis 5 Seiten\nVorlage nach Wahl\nEinweisung (1 Stunde)", 'highlight' => false, 'button_label' => 'Anfragen', 'button_link' => '/kontakt'],
@@ -162,13 +162,13 @@ return [
         // ------------------------------------------------------------------ Kontakt
         [
             'slug' => 'kontakt', 'title' => 'Kontakt', 'menu' => true,
-            'meta_description' => 'So erreichen Sie das fiktive Studio Beispiel (Demo-Inhalt).',
+            'meta_description' => 'So erreichst du das fiktive Studio Beispiel (Demo-Inhalt).',
             'blocks' => [
-                $hero('Sprechen Sie uns an.', 'Wir melden uns an Werktagen innerhalb von 48 Stunden.', 'Kontakt'),
+                $hero('Sprich uns an.', 'Wir melden uns an Werktagen innerhalb von 48 Stunden.', 'Kontakt'),
                 ['type' => 'contact', 'tunes' => ['anchor' => 'kontakt'], 'data' => [
-                    'eyebrow' => '', 'title' => 'So erreichen Sie uns', 'intro' => '', 'show_hours' => true, 'show_map' => true,
+                    'eyebrow' => '', 'title' => 'So erreichst du uns', 'intro' => '', 'show_hours' => true, 'show_map' => true,
                     'form_table' => '', 'form_title' => '', 'submit_label' => '',
-                    'note' => 'Bitte senden Sie uns keine vertraulichen Unterlagen per unverschlüsselter E-Mail.',
+                    'note' => 'Bitte sende uns keine vertraulichen Unterlagen per unverschlüsselter E-Mail.',
                 ]],
             ],
         ],
@@ -178,7 +178,7 @@ return [
             'slug' => 'impressum', 'title' => 'Impressum', 'menu' => false,
             'blocks' => [
                 $hero('Impressum', ''),
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'title' => '', 'text' => '<p><strong>Hinweis für die Betreiber dieser Website:</strong> Bitte ersetzen Sie diesen Platzhalter durch Ihr vollständiges Impressum (Anbieterkennzeichnung, z. B. nach § 5 DDG) und lassen Sie es im Zweifel rechtlich prüfen.</p>'
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'title' => '', 'text' => '<p><strong>Hinweis für die Betreiber dieser Website:</strong> Bitte ersetze diesen Platzhalter durch dein vollständiges Impressum (Anbieterkennzeichnung, z. B. nach § 5 DDG) und lass es im Zweifel rechtlich prüfen.</p>'
                     . '<h3>Angaben zum Anbieter</h3><p>[Name bzw. Firma]<br>[Straße und Hausnummer]<br>[PLZ Ort]</p>'
                     . '<h3>Vertreten durch</h3><p>[Vertretungsberechtigte Person]</p>'
                     . '<h3>Kontakt</h3><p>[Telefon]<br>[E-Mail-Adresse]</p>'
@@ -190,10 +190,10 @@ return [
             'slug' => 'datenschutz', 'title' => 'Datenschutz', 'menu' => false,
             'blocks' => [
                 $hero('Datenschutzerklärung', ''),
-                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'title' => '', 'text' => '<p><strong>Hinweis für die Betreiber dieser Website:</strong> Bitte fügen Sie hier Ihre vollständige Datenschutzerklärung ein. Sie muss zu Ihrer tatsächlichen Nutzung passen (z. B. Hosting, E-Mail, eingebundene Dienste) und sollte rechtlich geprüft werden.</p>'
+                ['type' => 'richtext', 'data' => ['variant' => 'standard', 'title' => '', 'text' => '<p><strong>Hinweis für die Betreiber dieser Website:</strong> Bitte füge hier deine vollständige Datenschutzerklärung ein. Sie muss zu deiner tatsächlichen Nutzung passen (z. B. Hosting, E-Mail, eingebundene Dienste) und sollte rechtlich geprüft werden.</p>'
                     . '<h3>Verantwortliche Stelle</h3><p>[Name bzw. Firma, Anschrift, E-Mail-Adresse]</p>'
-                    . '<h3>Technische Hinweise zu dieser Website</h3><p>Die Website setzt für Besucher keine Cookies, lädt Schriften vom eigenen Server und bindet keine Analyse- oder Tracking-Dienste ein. Karten werden über den eigenen Server geladen; Videos von YouTube oder Vimeo erst nach einem Klick. Die Einstellung „Videos künftig direkt laden“ wird nur im eigenen Browser gespeichert (lokaler Speicher, kein Cookie). [Bitte prüfen und an Ihre Nutzung anpassen.]</p>'
-                    . '<h3>Ihre Rechte</h3><p>[Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch, Beschwerde bei einer Aufsichtsbehörde]</p>']],
+                    . '<h3>Technische Hinweise zu dieser Website</h3><p>Die Website setzt für Besucher keine Cookies, lädt Schriften vom eigenen Server und bindet keine Analyse- oder Tracking-Dienste ein. Karten werden über den eigenen Server geladen; Videos von YouTube oder Vimeo erst nach einem Klick. Die Einstellung „Videos künftig direkt laden“ wird nur im eigenen Browser gespeichert (lokaler Speicher, kein Cookie). [Bitte prüfen und an deine Nutzung anpassen.]</p>'
+                    . '<h3>Deine Rechte</h3><p>[Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch, Beschwerde bei einer Aufsichtsbehörde]</p>']],
             ],
         ],
     ],
