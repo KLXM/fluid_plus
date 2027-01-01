@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.54 – 2027-01-01
+
+- Element „Scrollytelling“: Die Bilder der Schritte haben ihren Alternativtext aus dem Medienpool; bisher war die ganze Bildspalte für Screenreader ausgeblendet und jedes Bild hatte `alt=""`. Nur ein Schritt ohne eigenes Bild, der das vorige wiederholt, bleibt ausgeblendet.
+
 ## 1.0.0-beta.53 – 2027-01-01
 
 - Kit „NativeCSS“: Definitionslisten im Fließtext (`<dl>`) sind gestaltet – Begriff fett, Erklärung eingerückt mit feiner Linie; gilt auf der Website und beim Bearbeiten. Das Werkzeug „Definitionsliste“ bringt fluid ≥ 1.0.0-beta.69 mit tiptap ≥ 1.0.0-beta.24.

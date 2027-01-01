@@ -38,10 +38,12 @@ $fmt = 'auto' === $ratio ? [] : ['ratio' => $ratio];
       </div></li>
       <?php endforeach ?>
     </ol>
-    <div class="ncss-scrolly-media" aria-hidden="true">
+    <div class="ncss-scrolly-media">
       <?php foreach ($items as $i => $it):
-          $img = !empty($it['image']) ? (string) $it['image'] : $img ?>
-      <figure class="ncss-scrolly-figure"><?= '' !== $img ? img($img, '(min-width: 1080px) 560px, 90vw', $fmt + ['alt' => '']) : '' ?></figure>
+          // own image: alt text from the media pool; a step without image repeats the previous one – hidden for screen readers
+          $own = !empty($it['image']);
+          $img = $own ? (string) $it['image'] : $img ?>
+      <figure class="ncss-scrolly-figure"<?= $own ? '' : ' aria-hidden="true"' ?>><?= '' !== $img ? img($img, '(min-width: 1080px) 560px, 90vw', $fmt + ($own ? [] : ['alt' => ''])) : '' ?></figure>
       <?php endforeach ?>
     </div>
   </ncss-scrolly>
