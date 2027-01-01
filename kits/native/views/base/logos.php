@@ -13,9 +13,12 @@ $items = array_values((array) ($d['items'] ?? []));
 $render = static function (bool $dup) use ($items, $b): string {
     $h = '';
     foreach ($items as $i => $it) {
-        $pic = !empty($it['image']) ? img((string) $it['image'], '200px', ['alt' => $dup ? '' : (string) $it['name']]) : '';
-        $inner = '' !== $pic ? $pic : '<span class="logos__name"' . ($dup ? '' : $b->edit("items.$i.name")) . '>' . e($it['name']) . '</span>';
         $link = trim((string) ($it['link'] ?? ''));
+        $name = trim((string) ($it['name'] ?? ''));
+        // the logo names the company (name, otherwise its alt text); as the only content of a link never empty (F89)
+        $linked = '' !== $link && !is_editing() && !$dup;
+        $pic = !empty($it['image']) ? img((string) $it['image'], '200px', $dup ? ['alt' => ''] : ['alt' => '' !== $name ? $name : null, 'link' => $linked ? 'only' : '', 'label' => $name]) : '';
+        $inner = '' !== $pic ? $pic : '<span class="logos__name"' . ($dup ? '' : $b->edit("items.$i.name")) . '>' . e($it['name']) . '</span>';
         $h .= '<li class="logos__item' . ('' !== $pic ? ' logos__item--img' : '') . '">'
             . ('' !== $link && !is_editing() && !$dup ? '<a class="logos__link" ' . fluid_link_attrs($link) . '>' . $inner . '</a>' : $inner) . '</li>';
     }

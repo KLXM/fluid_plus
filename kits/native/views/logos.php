@@ -21,9 +21,11 @@ $id = $b->domId() . '-marquee';
 $render = static function () use ($items): string {
     $h = '';
     foreach ($items as $it) {
-        $pic = !empty($it['image']) ? img((string) $it['image'], '200px', ['alt' => (string) $it['name']]) : '';
-        $inner = '' !== $pic ? $pic : '<span class="logos__name">' . e($it['name']) . '</span>';
         $link = trim((string) ($it['link'] ?? ''));
+        $name = trim((string) ($it['name'] ?? ''));
+        // the logo names the company (name, otherwise its alt text); as the only content of a link never empty (F89)
+        $pic = !empty($it['image']) ? img((string) $it['image'], '200px', ['alt' => '' !== $name ? $name : null, 'link' => '' !== $link ? 'only' : '', 'label' => $name]) : '';
+        $inner = '' !== $pic ? $pic : '<span class="logos__name">' . e($it['name']) . '</span>';
         $h .= '<li class="logos__item' . ('' !== $pic ? ' logos__item--img' : '') . '">' . ('' !== $link ? '<a class="logos__link" ' . fluid_link_attrs($link) . '>' . $inner . '</a>' : $inner) . '</li>';
     }
 
