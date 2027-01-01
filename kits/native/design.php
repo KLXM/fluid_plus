@@ -399,7 +399,7 @@ $design = [
     // 'attr': the visitor's choice (<ncss-preferences>, data-theme on <html>) beats the device setting
     'dark' => ['media' => '(prefers-color-scheme: dark)', 'scope' => 'html.has-dark', 'force' => 'is-dark', 'attr' => 'data-theme'],
 
-    // Sample page for the preview in the editor (showcase, see tools/demo.php)
+    // Sample page for the preview in the editor (showcase)
     'sample' => 'showcase',
 ];
 

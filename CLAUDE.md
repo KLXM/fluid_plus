@@ -9,8 +9,8 @@
   gehört in fluid.
 - **Doku zuerst lesen:** `docs/entwickler.md` von fluid (Abschnitte „Ein eigener Block“, „NativeCSS im Kit NativeCSS“,
   „News (fluid_plus)“, „MCP-Server“), hier `docs/nativecss-elemente.md` (Stand der Elemente) und `CHANGELOG.md`.
-- **Demo:** `bin/console fluid:demo --set=redaxo6` (einzelne Seiten mit `--page=slug`, Beispielzeilen der YForm-Tabellen mit `--yform`, Übersetzung mit `--lang=en`);
-  Inhalte in `kits/native/demo-redaxo6.php` und `.en.php` – beide gleich halten.
+- **Inhalte:** fluid plus bringt keine Seiten mit. Die Start-Website liegt in klxm/fluid_starter, die Inhalte von
+  fluid.klxm.de in klxm/fluid_website (beide über `#[AsFluidDemo]` und `bin/console fluid:demo --set=…`).
 - **Lokale Testinstallation:** eine REDAXO-6-Installation, in die fluid und fluid plus als Composer-Pfad-Repositories
   eingebunden sind (als Kopie, nicht als Symlink). Nach Änderungen dort `composer reinstall klxm/fluid_plus` und
   `bin/console migrate`, danach `bin/console fluid:selftest` und die Tests mit `REDAXO_BOOTSTRAP=…/.tools/bootstrap.php`.

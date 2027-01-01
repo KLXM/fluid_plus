@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Keine Seiten mehr im AddOn: Die Demo-Inhalte samt Bildern (16 MB) sind ausgezogen. Eine kleine übliche Website zum Loslegen liefert [klxm/fluid_starter](https://github.com/KLXM/fluid_starter) (`fluid:demo --set=starter`), die Inhalte von fluid.klxm.de liegen in [klxm/fluid_website](https://github.com/KLXM/fluid_website).
+
 ## 1.0.0-beta.51 – 2027-01-01
 
 - Reiter „App & Icon“ nutzt das neue AddOn [klxm/webapp](https://github.com/KLXM/webapp) (Favicon, App-Icons, Web-App) statt routes; fluid plus verlangt es. Die Migration, die das Favicon der Website-Einstellungen nach routes übernahm, entfällt – Icons jetzt unter Web-App & Icons oder im Reiter einstellen. Klasse `Klxm\FluidPlus\Routes\AppTab` heißt jetzt `Klxm\FluidPlus\WebApp\AppTab`. **Verlangt** routes ≥ 1.0.0-beta.18 und webapp ≥ 1.0.0-beta.1.

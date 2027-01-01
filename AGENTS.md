@@ -18,7 +18,6 @@ Erweiterungs-API an fluid an – fluid kennt fluid plus nicht. Doku: `README.md`
 | `kits/native/views/` | Ausgabe je Elementtyp (`views/{typ}.php`, `$b` Block, `$d` Werte); frühere Varianten des Kits fluid in `views/base/` |
 | `kits/native/kit.php`, `base.php`, `design.php` | Kit-Definition: Textformate, Design, Vorlagen, Darstellungen, **CSS/JS je Element** (`assets`) |
 | `kits/native/assets/` | `css/`, `js/`, `icons/`, `ncss/` (NativeCSS, Stand in `ncss/VERSION.txt`, Update mit `tools/ncss-update.php`) |
-| `kits/native/demo-redaxo6.php`, `.en.php` | Demo-Inhalte (`fluid:demo --set=redaxo6`), deutsch und englisch |
 | `src/News/` | News als Seiten (`News`, Meta-Felder `NewsArea`, `NewsPost`); `Records/` News als Datensätze (`NewsTable`, `rex_fluid_news`, `RecordNews`) |
 | `src/Chart/`, `src/Glossary/`, `src/Dialog/`, `src/Field/News.php` | Diagramme (`#[AsFluidChartEngine]`, `#[AsFluidChartSource]`), Glossar, Dialoge der Editoren, Feld News-Quelle |
 | `src/Mcp/` | MCP-Server `/fluid-mcp` (`Server`, `Tools`, `Content`, `Access`, `Tokens`); Backend-Seite `src/Backend/McpPage.php` |
