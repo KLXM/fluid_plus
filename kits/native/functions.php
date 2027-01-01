@@ -33,6 +33,7 @@ use Redaxo\Core\Language\Language;
 use Redaxo\Core\MediaManager\MediaManager;
 use Redaxo\Core\MediaPool\Media;
 use Redaxo\Core\Translation\I18n;
+use Yakamara\YRewrite\YRewrite;
 
 use function Redaxo\Core\View\escape;
 
@@ -304,6 +305,18 @@ function img(?string $name, string $sizes = '100vw', array $opt = []): string
         return '';
     }
     $alt = Alt::attribute($m, $opt['alt'] ?? null);
+    // never a file name as alt text (the title of a medium is often just that)
+    if (!isset($opt['alt']) && fluid_is_file_name($alt, $m)) {
+        $alt = '';
+    }
+    // context of the image (WCAG H2/F89): in a link with text it is part of the link (alt=""); as the only content of a
+    // link it names the target – alt text, otherwise $opt['label'] (e.g. name of the logo or target), never empty
+    if ('text' === ($opt['link'] ?? '')) {
+        $alt = '';
+    } elseif ('only' === ($opt['link'] ?? '') && '' === trim($alt)) {
+        $title = trim((string) $m->title);
+        $alt = trim((string) ($opt['label'] ?? '')) ?: (fluid_is_file_name($title, $m) ? '' : $title) ?: lt('Link');
+    }
     // not specified: first image in the first block of the page loads immediately with priority (hero), otherwise lazy
     $eager = array_key_exists('eager', $opt) ? !empty($opt['eager']) : Block::firstImage();
     $editor = class_exists(ImageEditor::class) ? ImageEditor::class : null;
@@ -351,6 +364,22 @@ function img(?string $name, string $sizes = '100vw', array $opt = []): string
         . InlineStyle::attr($style, (string) ($opt['class'] ?? '')) . $ie . '>';   // focal point as class (CSP: no style attributes)
 }
 
+/** Does the text look like a file name („IMG_1234“, „team-foto.jpg“, the medium's own file name)? */
+function fluid_is_file_name(string $text, ?Media $m = null): bool
+{
+    $t = trim($text);
+    if ('' === $t) {
+        return false;
+    }
+    if (null !== $m && in_array(mb_strtolower($t), array_map('mb_strtolower', [$m->fileName, $m->originalFileName, pathinfo($m->fileName, PATHINFO_FILENAME), pathinfo($m->originalFileName, PATHINFO_FILENAME)]), true)) {
+        return true;
+    }
+
+    return 1 === preg_match('~\.(?:jpe?g|png|gif|webp|avif|svg|tiff?|heic|bmp)$~i', $t)
+        || 1 === preg_match('~^(?:img|dsc|dscn|dcim|pxl|photo|bild|image|screenshot|scan)[_ -]?\d{2,}~i', $t)
+        || (!str_contains($t, ' ') && 1 === preg_match('~^[\w-]+$~', $t) && 1 === preg_match('~[_\d]~', $t) && 1 === preg_match('~\d{3,}|_~', $t));
+}
+
 /**
  * Output rich text safely (class contract of the formatting toolbar, RichText).
  */
@@ -385,9 +414,28 @@ function link_href(?string $link): string
     return \Klxm\Fluid\Address::localize($l);
 }
 
+/**
+ * Address on another website? Links to the own domains (request host and all yrewrite domains, with and without www)
+ * stay in the same window.
+ */
 function is_external(string $href): bool
 {
-    return (bool) preg_match('~^https?://~i', $href) && !str_contains($href, (string) ($_SERVER['HTTP_HOST'] ?? '#'));
+    if (!preg_match('~^https?://~i', $href)) {
+        return false;
+    }
+    static $own = null;
+    if (null === $own) {
+        $own = [strtolower((string) preg_replace('~:\d+$~', '', (string) ($_SERVER['HTTP_HOST'] ?? '')))];
+        if (class_exists(YRewrite::class)) {
+            foreach (YRewrite::getDomains() as $domain) {
+                $own[] = strtolower((string) (parse_url('//' . ltrim((string) $domain->getName(), '/'), PHP_URL_HOST) ?: $domain->getName()));
+            }
+        }
+        $own = array_values(array_filter(array_unique(array_map(static fn (string $h): string => (string) preg_replace('~^www\.~', '', $h), $own))));
+    }
+    $host = (string) preg_replace('~^www\.~', '', strtolower((string) parse_url($href, PHP_URL_HOST)));
+
+    return '' !== $host && !in_array($host, $own, true);
 }
 
 function ext_attrs(string $href): string
@@ -980,12 +1028,12 @@ function fluid_nav_sheet(array $menu): string
         $h = '<ul class="mnav__list mnav__list--' . $depth . '" role="list">';
         foreach ($items as $m) {
             if (empty($m['children'])) {
-                $h .= '<li><a class="mnav__link" href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur($m) . '>' . e($m['label']) . '</a></li>';
+                $h .= '<li><a class="mnav__link" href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur($m) . '>' . e($m['label']) . fluid_nav_note($m) . '</a></li>';
                 continue;
             }
             $h .= '<li><details class="mnav__acc" name="mnav-' . $depth . '"' . (!empty($m['active']) ? ' open' : '') . '>'
                 . '<summary class="mnav__link"><span>' . e($m['label']) . '</span>' . $chev . '</summary>'
-                . '<div class="mnav__sub"><a class="mnav__link mnav__link--parent" href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur($m) . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . '</a>'
+                . '<div class="mnav__sub"><a class="mnav__link mnav__link--parent" href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur($m) . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . fluid_nav_note($m) . '</a>'
                 . $level($m['children'], $depth + 1) . '</div></details></li>';
         }
 
@@ -1026,4 +1074,10 @@ function fluid_aspect_class(string $file): string
 function fluid_nav_target(array $m): string
 {
     return '_blank' === ($m['target'] ?? '') ? ' target="_blank" rel="noopener"' : '';
+}
+
+/** Visually hidden notice for a menu link that opens in a new window (WCAG G201), otherwise '' */
+function fluid_nav_note(array $m): string
+{
+    return '_blank' === ($m['target'] ?? '') ? '<span class="sr-only"> ' . e(lt('(öffnet in neuem Tab)')) . '</span>' : '';
 }

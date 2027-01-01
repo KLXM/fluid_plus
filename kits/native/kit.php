@@ -113,6 +113,8 @@ $t = static fn (string $key): string => I18n::rawMsg('fluid_rich_' . $key);
 
 return Kit::merge($parent, [
     'label' => 'NativeCSS',
+    // class for visually hidden text (notices fluid adds for accessibility, Klxm\Fluid\Accessibility)
+    'sr_only' => 'sr-only',
     // „Fließend“: soft drifting color fields behind the section (aurora of NativeCSS, see native.css) – light background
     'backgrounds' => ['fluid' => $n('bg_fluid')],
     // Text formats: those of fluid plus the lists and buttons of NativeCSS (components/lists.css, helpers/forms.css)
