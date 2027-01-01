@@ -40,7 +40,9 @@ return static function (ArticleContent $content): void {
     $homeId = YRewrite::getCurrentDomain()?->getStartId() ?: Article::getSiteStartArticleId();
     $home = Article::get($homeId)?->getUrl() ?? '/';
     $isHome = $article->id === $homeId;
-    $menu = FluidTemplate::menu(3);   // three levels: dropdown with indented third level, mobile menu as accordion
+    // Design → Navigation → „Menütiefe“: levels of the main menu (all: as deep as the structure goes; klxm/nav stops at 10)
+    $navDepth = (string) $kit->design()->get('nav_depth');
+    $menu = FluidTemplate::menu(ctype_digit($navDepth) ? max(1, (int) $navDepth) : 10);
     if ('' !== ($searchHref = trim((string) setting('search_page', '')))) {
         $searchHref = rtrim((string) parse_url(link_href($searchHref), PHP_URL_PATH), '/');
         $menu = array_values(array_filter($menu, static fn (array $m) => rtrim((string) parse_url((string) $m['href'], PHP_URL_PATH), '/') !== $searchHref || !empty($m['children'])));
@@ -88,25 +90,64 @@ return static function (ArticleContent $content): void {
 
         return $h . '<span class="sr-only"> – ' . e(lt('Startseite')) . '</span></a>';
     };
-    // Menu item: link or submenu (details) with „Übersicht“ as the first entry – NativeCSS pattern
-    $navItem = static function (array $m): string {
-        $cur = $m['current'] ? ' aria-current="page"' : '';
-        if (!$m['children']) {
-            return '<li class="ncss-nav-item"><a href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur . ($m['active'] ? ' data-active' : '') . '>' . e($m['label']) . fluid_nav_note($m) . '</a></li>';
-        }
-        $h = '<li class="ncss-nav-item"><details class="ncss-nav-dropdown" name="ncss-nav"' . ($m['active'] ? ' data-active' : '') . '><summary>' . e($m['label']) . '</summary><ul class="ncss-nav-submenu">'
-            . '<li><a href="' . e($m['href']) . '"' . fluid_nav_target($m) . $cur . '>' . e(lt('Übersicht: {name}', ['name' => $m['label']])) . fluid_nav_note($m) . '</a></li>';
-        foreach ($m['children'] as $c) {
-            $h .= '<li><a href="' . e($c['href']) . '"' . fluid_nav_target($c) . ($c['current'] ? ' aria-current="page"' : '') . '>' . e($c['label']) . fluid_nav_note($c) . '</a>';
-            // third level: indented below its page
+    // Menu (NativeCSS nav, components/nav.css): a top-level item with subpages opens a dropdown (details) with
+    // „Übersicht“ as the first entry. Subpages with subpages of their own are branches (.ncss-nav-branch): the link stays a
+    // link, a separate summary folds the level – on any depth, without JavaScript; the branch of the current page is open.
+    // Design → Navigation → „Untermenüs“: list (one column, scrolls within the window), mega (columns across the header bar,
+    // long columns end in „Alle {n} anzeigen“) or auto (mega from level three or more than MEGA_MAX entries).
+    // Header „Seitenleiste“ and „Nur Menü-Knopf“: the whole menu as accordion tree, top level as branches too.
+    $navMode = (string) ($kit->design()->get('nav_dropdown') ?: 'auto');
+    $navHdr = (string) $kit->design()->get('header');
+    $navTree = in_array($navHdr, ['sidebar', 'minimal'], true);
+    $megaMax = 8;
+    $navLink = static fn (array $m, string $class = '', string $label = ''): string => '<a' . ('' !== $class ? ' class="' . $class . '"' : '') . ' href="' . e($m['href']) . '"'
+        . fluid_nav_target($m) . ($m['current'] ? ' aria-current="page"' : '') . ($m['active'] && !$m['current'] ? ' data-active' : '') . '>' . e('' !== $label ? $label : $m['label']) . fluid_nav_note($m) . '</a>';
+    $navToggle = static fn (array $m, bool $open): string => '<details' . ($open ? ' open' : '') . '><summary><span class="ncss-visually-hidden">'
+        . e(lt('Unterseiten: {name}', ['name' => $m['label']])) . '</span></summary>';
+    // entries of a level; $limit > 0 (mega column): entries after the limit only in the menu sheet, in the row „Alle {n} anzeigen“
+    $navBranches = static function (array $items, int $limit = 0, ?array $parent = null) use (&$navBranches, $navLink, $navToggle): string {
+        $cut = $limit > 0 && count($items) > $limit && !array_filter(array_slice($items, $limit), static fn ($c) => $c['active']);
+        $h = '';
+        foreach (array_values($items) as $i => $c) {
+            $over = $cut && $i >= $limit ? ' class="ncss-nav-mega-overflow' . ($c['children'] ? ' ncss-nav-branch' : '') . '"' : ($c['children'] ? ' class="ncss-nav-branch"' : '');
+            $h .= '<li' . $over . '>' . $navLink($c);
             if ($c['children']) {
-                $h .= '<ul class="nv-nav__sub" role="list">';
-                foreach ($c['children'] as $g) {
-                    $h .= '<li><a href="' . e($g['href']) . '"' . fluid_nav_target($g) . ($g['current'] ? ' aria-current="page"' : '') . '>' . e($g['label']) . fluid_nav_note($g) . '</a></li>';
-                }
-                $h .= '</ul>';
+                $h .= $navToggle($c, $c['active']) . '<ul class="ncss-nav-branch-list" role="list">' . $navBranches($c['children']) . '</ul></details>';
             }
             $h .= '</li>';
+        }
+        if ($cut && null !== $parent) {
+            $h .= '<li class="ncss-nav-mega-more"><a href="' . e($parent['href']) . '"' . fluid_nav_target($parent) . '>'
+                . e(lt('Alle {n} anzeigen', ['n' => count($items)])) . ' <span aria-hidden="true">→</span>' . fluid_nav_note($parent) . '</a></li>';
+        }
+
+        return $h;
+    };
+    $navItem = static function (array $m) use ($navLink, $navToggle, $navBranches, $navMode, $navTree, $megaMax): string {
+        if (!$m['children']) {
+            return '<li class="ncss-nav-item">' . $navLink($m) . '</li>';
+        }
+        if ($navTree) {
+            return '<li class="ncss-nav-item ncss-nav-branch">' . $navLink($m) . $navToggle($m, $m['active'])
+                . '<ul class="ncss-nav-branch-list" role="list">' . $navBranches($m['children']) . '</ul></details></li>';
+        }
+        $deep = (bool) array_filter($m['children'], static fn ($c) => (bool) $c['children']);
+        $mega = 'mega' === $navMode || ('auto' === $navMode && ($deep || count($m['children']) > $megaMax));
+        $h = '<li class="ncss-nav-item"><details class="ncss-nav-dropdown' . ($mega ? ' ncss-nav-dropdown--mega' : '') . '" name="ncss-nav"' . ($m['active'] ? ' data-active' : '') . '><summary>' . e($m['label']) . '</summary>';
+        $overview = lt('Übersicht: {name}', ['name' => $m['label']]);
+        if (!$mega) {
+            return $h . '<ul class="ncss-nav-submenu" role="list"><li>' . $navLink($m, '', $overview) . '</li>' . $navBranches($m['children']) . '</ul></details></li>';
+        }
+        // mega: first column overview + pages without subpages (only pages with subpages: overview across the full width),
+        // then one column per page with subpages (always open in the row)
+        $leaves = array_filter($m['children'], static fn ($c) => !$c['children']);
+        $h .= '<ul class="ncss-nav-submenu ncss-nav-submenu--mega" role="list"><li class="ncss-nav-mega-col' . ($leaves ? '' : ' ncss-nav-mega-intro') . '">' . $navLink($m, 'ncss-nav-mega-heading', $overview)
+            . ($leaves ? '<ul class="ncss-nav-branch-list" role="list">' . $navBranches($leaves) . '</ul>' : '') . '</li>';
+        foreach ($m['children'] as $c) {
+            if ($c['children']) {
+                $h .= '<li class="ncss-nav-mega-col ncss-nav-branch">' . $navLink($c, 'ncss-nav-mega-heading') . $navToggle($c, true)
+                    . '<ul class="ncss-nav-branch-list" role="list">' . $navBranches($c['children'], $megaMax, $c) . '</ul></details></li>';
+            }
         }
 
         return $h . '</ul></details></li>';

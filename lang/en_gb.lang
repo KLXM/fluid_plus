@@ -27,6 +27,17 @@ fluid_plus_design_header_scroll = When scrolling
 fluid_plus_design_header_scroll_stay = Stay visible
 fluid_plus_design_header_scroll_hide = Hide when scrolling down, show when scrolling up
 fluid_plus_design_header_scroll_help = Applies when the header stays visible while scrolling. Not with the sidebar.
+fluid_plus_design_nav_dropdown = Submenus
+fluid_plus_design_nav_dropdown_auto = Automatic (mega menu for large menus)
+fluid_plus_design_nav_dropdown_list = List
+fluid_plus_design_nav_dropdown_mega = Mega menu (columns across the full width)
+fluid_plus_design_nav_dropdown_help = Automatic: a menu item with a third level or more than 8 subpages opens columns across the whole header bar, otherwise a list. Long columns end with “Show all”. In the menu sheet, the sidebar and on phones every level can be expanded and collapsed.
+fluid_plus_design_nav_depth = Menu depth
+fluid_plus_design_nav_depth_2 = 2 levels
+fluid_plus_design_nav_depth_3 = 3 levels
+fluid_plus_design_nav_depth_4 = 4 levels
+fluid_plus_design_nav_depth_all = All levels
+fluid_plus_design_nav_depth_help = How many levels the main menu shows. Deeper levels are collapsed, the branch of the current page is open.
 
 # News as records (News\Records: tables of the kind „News“, source of the element „Posts“)
 fluid_plus_news_rec_table = News

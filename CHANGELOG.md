@@ -1,5 +1,13 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Kit „NativeCSS“: Menüs mit vielen Seiten sind bedienbar. **Untermenüs** (Design → Navigation): „Automatisch“ (Standard) öffnet bei einem Menüpunkt mit dritter Ebene oder mehr als 8 Unterseiten ein **Mega-Menü** mit Spalten über die ganze Kopfleiste – je Unterseite mit eigenen Seiten eine Spalte, lange Spalten zeigen 8 Einträge und „Alle {n} anzeigen →“; sonst eine Liste. Dazu „Liste“ und „Mega-Menü“ fest.
+- Die Liste ist so breit wie ihr Inhalt (ohne Trennung mitten im Wort), nie höher als das Fenster und scrollt in sich – auch bei fixierter Kopfleiste ist das Ende erreichbar.
+- Jede Ebene lässt sich auf- und zuklappen (Link bleibt Link, daneben ein eigener Schalter): im Menü-Blatt auf dem Handy, in Listen-Untermenüs und im Kopfbereich „Seitenleiste“ und „Nur Menü-Knopf“ (dort als Baum ab der ersten Ebene). Der Zweig der aktuellen Seite ist offen.
+- **Menütiefe** (Design → Navigation): 2, 3, 4 oder alle Ebenen (Standard: alle, bisher fest 3).
+- NativeCSS mit Zweigen (`.ncss-nav-branch`), Mega-Menü über die ganze Breite (`.ncss-nav-dropdown--mega`) und scrollbaren Untermenüs (noch unveröffentlichter Stand 08f809e7 nach 1.8.2).
+
 ## 1.0.0-beta.56 – 2027-01-01
 
 - Kit NativeCSS: Der versteckte Hinweis „(öffnet in neuem Tab)“ in Navigation, Social-Links, Downloads und Videos passt jetzt auch auf Seiten in Sprachen, für die das Kit keine Übersetzung hat (vorher blieb er dort deutsch). **Verlangt** fluid ≥ 1.0.0-beta.71.

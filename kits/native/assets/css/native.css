@@ -83,7 +83,7 @@
     order: var(--_o, 0); flex: var(--_f, 1 1 auto); margin-inline-start: var(--_m, auto); min-inline-size: 0;
     display: flex; justify-content: flex-end; }
   .nv-nav .ncss-nav-list { --_j: var(--ncss-nav-compact) flex-start; justify-content: var(--_j, flex-end); column-gap: 0; }
-  .nv-nav .ncss-nav-item > a, .nv-nav .ncss-nav-item summary { --_p: var(--ncss-nav-compact) revert-layer; padding-inline: var(--_p, .5rem); }
+  .nv-nav .ncss-nav-item:not(.ncss-nav-branch) > a, .nv-nav .ncss-nav-item > .ncss-nav-dropdown > summary { --_p: var(--ncss-nav-compact) revert-layer; padding-inline: var(--_p, .5rem); }
   /* compact: one row even at 360 px – the brand may shrink (logo fitted, name shortened), tools and menu stay */
   .nv-brand { --_f: var(--ncss-nav-compact) 0 1 auto; flex: var(--_f, 0 0 auto); min-inline-size: 0; }
   .nv-brand__logo { min-inline-size: 0; }
@@ -107,8 +107,10 @@
   /* the row menu sits in the same <dialog> as the menu sheet: normal colours only when compact; dropdown panels always */
   .nv-topbar dialog { --_dc: var(--ncss-nav-compact) var(--f-text); color: var(--_dc, currentColor); }
   .nv-topbar .ncss-nav-submenu { --nv-h-ink: var(--f-ink); color: var(--f-text); }
-  /* third menu level (template.view.php): indented below its page, with a thin guide line */
-  .ncss-nav-submenu .nv-nav__sub { margin: 0 0 .25rem .9rem; padding: 0 0 0 .35rem; list-style: none; border-inline-start: 1px solid var(--f-line); font-size: .94em; }
+  /* Submenus (template.view.php → $navItem): branches (.ncss-nav-branch) fold every level, mega panels span the header bar.
+     Guide line of the branch lists in the line colour of the design; in the floating pill the mega panel keeps some distance. */
+  .nv-nav .ncss-nav-branch-list { border-inline-start-color: var(--f-line); }
+  .hdr-floating .nv-nav .ncss-nav-dropdown--mega > .ncss-nav-submenu--mega { --ncss-nav-mega-offset: .5rem; border-radius: var(--f-r-l, 1rem); }
   .nv-topbar .nv-nav :is(.ncss-nav-list > .ncss-nav-item > a, .ncss-nav-list > .ncss-nav-item > details > summary) { --_hc: var(--ncss-nav-compact) var(--f-text); color: var(--_hc, var(--nv-h-ink)); }
 
   /* Zentriert: logo in the middle of the first row, menu centred in the second, tools at the top right */
@@ -143,12 +145,16 @@
     .hdr-sidebar .nv-brand .nv-brand__img { max-inline-size: 100%; }
     .hdr-sidebar .nv-nav { order: 0; flex: 1 0 auto; margin: 0; display: block; }
     .hdr-sidebar .nv-nav .ncss-nav-list { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: .125rem; }
-    .hdr-sidebar .nv-nav .ncss-nav-item > a, .hdr-sidebar .nv-nav .ncss-nav-item summary { display: flex; padding: .5rem .75rem; border-radius: var(--ncss-radius-md); }
+    .hdr-sidebar .nv-nav .ncss-nav-item > a, .hdr-sidebar .nv-nav .ncss-nav-item > .ncss-nav-dropdown > summary { display: flex; padding: .5rem .75rem; border-radius: var(--ncss-radius-md); }
+    /* accordion tree (template: top level as branches): the toggle as high as a top-level row */
+    .hdr-sidebar .nv-nav .ncss-nav-item.ncss-nav-branch { --ncss-nav-branch-h: calc(1lh + 1rem); }
+    .hdr-sidebar .nv-nav .ncss-nav-item.ncss-nav-branch > a { padding-inline-end: 2.75rem; }
+    .hdr-sidebar .nv-nav .ncss-nav-branch-list { --ncss-nav-branch-h: calc(1lh + 2 * var(--ncss-space-2xs)); }
     .hdr-sidebar .nv-nav .ncss-nav-dropdown > .ncss-nav-submenu { position: static; min-inline-size: 0; padding-inline-start: .75rem; border: 0; box-shadow: none; background: none; }
     .hdr-sidebar .nv-topbar .ncss-topbar-actions { flex-wrap: wrap; justify-content: flex-start; margin: 0; }
     /* the whole page moves right (also bars of other addons directly in <body>), the fixed column sits in the space */
     html.hdr-sidebar body { padding-inline-start: var(--nv-side-w); }
-    .hdr-sidebar .nv-nav .ncss-nav-item summary { align-items: center; justify-content: space-between; }
+    .hdr-sidebar .nv-nav .ncss-nav-item > .ncss-nav-dropdown > summary { align-items: center; justify-content: space-between; }
   }
 
   /* Hintergrund des Kopfbereichs */

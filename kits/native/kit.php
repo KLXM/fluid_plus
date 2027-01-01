@@ -53,6 +53,13 @@ foreach ($design['groups'] as &$g) {
             $tok['thumbs'] = ['inline' => 'left', 'centered' => 'center', 'split' => 'split', 'floating' => 'floating', 'minimal' => 'left', 'sidebar' => 'sidebar'];
         }
         $tokens[] = $tok;
+        if ('nav_style' === $name) {
+            // submenus: list, mega menu or automatic (template.view.php → $navItem), depth of the main menu
+            $tokens[] = ['name' => 'nav_dropdown', 'label' => $p('nav_dropdown'), 'type' => 'choice', 'default' => 'auto',
+                'options' => ['auto' => $p('nav_dropdown_auto'), 'list' => $p('nav_dropdown_list'), 'mega' => $p('nav_dropdown_mega')], 'help' => $p('nav_dropdown_help')];
+            $tokens[] = ['name' => 'nav_depth', 'label' => $p('nav_depth'), 'type' => 'choice', 'default' => 'all',
+                'options' => ['2' => $p('nav_depth_2'), '3' => $p('nav_depth_3'), '4' => $p('nav_depth_4'), 'all' => $p('nav_depth_all')], 'help' => $p('nav_depth_help')];
+        }
         if ('header_sticky' === $name) {
             $tokens[] = ['name' => 'header_scroll', 'label' => $p('header_scroll'), 'type' => 'choice', 'class' => 'hsc-{value}', 'default' => 'stay',
                 'options' => ['stay' => $p('header_scroll_stay'), 'hide' => $p('header_scroll_hide')], 'help' => $p('header_scroll_help')];
