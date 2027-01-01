@@ -2,7 +2,7 @@
 
 ## Unveröffentlicht
 
-- Keine Seiten mehr im AddOn: Die Demo-Inhalte samt Bildern (16 MB) sind ausgezogen. Eine kleine übliche Website zum Loslegen liefert [klxm/fluid_starter](https://github.com/KLXM/fluid_starter) (`fluid:demo --set=starter`), die Inhalte von fluid.klxm.de liegen in [klxm/fluid_website](https://github.com/KLXM/fluid_website).
+- Keine Seiten mehr im AddOn: Die Demo-Inhalte samt Bildern (16 MB) sind ausgezogen. Eine kleine übliche Website zum Loslegen liefert **fluid starter** ([klxm/fluid_starter](https://github.com/KLXM/fluid_starter) (`fluid:demo --set=starter`)), die Inhalte von fluid.klxm.de liegen in [klxm/fluid_website](https://github.com/KLXM/fluid_website).
 
 ## 1.0.0-beta.51 – 2027-01-01
 
