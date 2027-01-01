@@ -46,19 +46,18 @@ if (!function_exists('e')) {
 /**
  * Fixed website texts in the language of the requested page (source German, like lt() in KLXM Studio):
  * lang/site/{code}.php of the kit; projects add/change them via extension point FLUID_SITE_TRANSLATIONS (subject: array, param code).
+ * The extension point also runs for German, so a project can reword the German source texts (e.g. „du“ instead of „Sie“).
  */
 function lt(string $text, array $vars = []): string
 {
     static $tables = [];
     $code = Language::getCurrent()->code;
-    if ('de' !== $code) {
-        if (!isset($tables[$code])) {
-            $file = __DIR__ . '/lang/site/' . basename($code) . '.php';
-            $tables[$code] = (array) Extension::dispatch(new ExtensionPoint(
-                'FLUID_SITE_TRANSLATIONS', is_file($file) ? (array) require $file : [], ['code' => $code]));
-        }
-        $text = $tables[$code][$text] ?? $text;
+    if (!isset($tables[$code])) {
+        $file = 'de' === $code ? '' : __DIR__ . '/lang/site/' . basename($code) . '.php';
+        $tables[$code] = (array) Extension::dispatch(new ExtensionPoint(
+            'FLUID_SITE_TRANSLATIONS', '' !== $file && is_file($file) ? (array) require $file : [], ['code' => $code]));
     }
+    $text = $tables[$code][$text] ?? $text;
     foreach ($vars as $k => $v) {
         $text = str_replace('{' . $k . '}', (string) $v, $text);
     }
