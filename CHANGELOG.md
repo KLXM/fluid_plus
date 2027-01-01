@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.53 – 2027-01-01
+
+- Kit „NativeCSS“: Definitionslisten im Fließtext (`<dl>`) sind gestaltet – Begriff fett, Erklärung eingerückt mit feiner Linie; gilt auf der Website und beim Bearbeiten. Das Werkzeug „Definitionsliste“ bringt fluid ≥ 1.0.0-beta.69 mit tiptap ≥ 1.0.0-beta.24.
+
 ## 1.0.0-beta.52 – 2027-01-01
 
 - Menü auf dem Handy: Beim Öffnen ist das Untermenü mit der aktuellen Seite aufgeklappt und die Seite im Bild; bisher war nach jedem Seitenaufruf alles zugeklappt. Der Menüpunkt über der aktuellen Seite ist auch zugeklappt hervorgehoben. NativeCSS 1.8.2.
