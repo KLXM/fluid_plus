@@ -1,5 +1,9 @@
 # Changelog
 
+## Unveröffentlicht
+
+- Reiter „App & Icon“: Der Hinweis nennt den neuen Ort im Backend (YRewrite → Extras → App und Icon).
+
 ## 1.0.0-beta.50 – 2027-01-01
 
 - **Reiter „App & Icon“** in den Website-Einstellungen (mit klxm/routes): Favicon und App-Icon der aktuellen Domain aus Buchstaben oder einem Bild, Form, Farben, Name der App, installierbar als Web-App, Offline-Modus. Die Werte stehen in routes (Backend „App und Icon“ mit weiteren Einstellungen); fluid gibt sein Favicon dann ab (`FLUID_FAVICON`), der Name der Website wird Name der App. Die Markierung im Kopf des Kits „NativeCSS“ (ohne Logo) zeigt das App-Icon.

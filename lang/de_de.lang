@@ -58,7 +58,7 @@ fluid_plus_map_display_note = Als Bild zeichnet der Server die Karte: schnell, o
 # App & Icon (klxm/routes)
 fluid_plus_app_tab = App & Icon
 fluid_plus_app_active = Favicon und App-Icon ausgeben
-fluid_plus_app_active_help = Gilt für {0}. Die Werte stehen in routes – weitere Einstellungen (Dunkelmodus, Kurzbefehle, Namen je Sprache) gibt es im Backend unter yrewrite extras → App und Icon.
+fluid_plus_app_active_help = Gilt für {0}. Die Werte stehen in routes – weitere Einstellungen (Dunkelmodus, Kurzbefehle, Namen je Sprache) gibt es im Backend unter YRewrite → Extras → App und Icon.
 fluid_plus_app_mode = Quelle
 fluid_plus_app_mode_letters = Buchstaben
 fluid_plus_app_mode_image = Bild aus dem Medienpool
