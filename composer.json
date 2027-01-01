@@ -31,8 +31,8 @@
         "yakamara/yform": "^6.0@dev"
     },
     "conflict": {
-        "klxm/fluid": "<1.0.0-beta.63",
-        "klxm/routes": "<1.0.0-beta.13"
+        "klxm/fluid": "<1.0.0-beta.67",
+        "klxm/routes": "<1.0.0-beta.17"
     },
     "require-dev": {
         "phpunit/phpunit": "^12.5 || ^13.1"

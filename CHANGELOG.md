@@ -1,10 +1,9 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.50 – 2027-01-01
 
 - **Reiter „App & Icon“** in den Website-Einstellungen (mit klxm/routes): Favicon und App-Icon der aktuellen Domain aus Buchstaben oder einem Bild, Form, Farben, Name der App, installierbar als Web-App, Offline-Modus. Die Werte stehen in routes (Backend „App und Icon“ mit weiteren Einstellungen); fluid gibt sein Favicon dann ab (`FLUID_FAVICON`), der Name der Website wird Name der App. Die Markierung im Kopf des Kits „NativeCSS“ (ohne Logo) zeigt das App-Icon.
-- Migration: Ein Favicon (SVG oder PNG) aus den Website-Einstellungen wird für alle Domains ohne eigene Einstellungen das App-Icon in routes. Das Feld „Favicon“ entfällt in den Website-Einstellungen, solange routes installiert ist. **Verlangt** fluid mit `FLUID_FAVICON` und `FLUID_SETTINGS_SAVED` und routes mit „App und Icon“.
-
+- Migration: Ein Favicon (SVG oder PNG) aus den Website-Einstellungen wird für alle Domains ohne eigene Einstellungen das App-Icon in routes. Das Feld „Favicon“ entfällt in den Website-Einstellungen, solange routes installiert ist. **Verlangt** fluid ≥ 1.0.0-beta.67 und routes ≥ 1.0.0-beta.17.
 - **Suche als eigenes AddOn** [klxm/search](https://github.com/KLXM/search): Index, Konsole und API liegen jetzt dort, fluid plus verlangt es. Das Element „Suche“ und das MCP-Werkzeug `search` nutzen `Klxm\Search\Search` (das MCP-Werkzeug fand die Klasse nach dem Umzug in fluid plus nicht mehr). Der Befehl heißt `search:index` (vorher `fluid:search-index`), der Extension Point `Klxm\Search\ExtensionPoint\SearchDocument` (vorher `FLUID_SEARCH_DOCUMENT`); `Klxm\FluidPlus\Search\Search` entfällt. Der alte Index unter `data/addons/fluid_plus/search` wird nicht mehr gebraucht und kann gelöscht werden.
 - Demo „REDAXO 6“: Bereich „REDAXO 6“ auf den Stand des Cores vom Dezember 2026 gebracht (deutsch und englisch) – View-Komponenten statt Fragmente, Extension Points als Klassen mit `#[AsExtension]` (mit Beispiel), der neu gebaute Medienpool und die Arbeitsversion, die einen Artikel als Ganzes veröffentlicht; Gegenüberstellung REDAXO 5/6 um diese Punkte ergänzt, Labels im Markup-Beispiel stehen über den Feldern. Neue Backend-Screenshots (`redaxo6-backend-*.jpg`).
 - Hero mit Hintergrund „fluid“: Die Lavalampe bleibt ohne das CSS des Kits verborgen – in der Vorschau eines Blocks im Backend erschien sie bisher als großer schwarzer Fleck.
