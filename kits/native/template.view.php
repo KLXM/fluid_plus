@@ -100,11 +100,13 @@ return static function (ArticleContent $content): void {
     $navHdr = (string) $kit->design()->get('header');
     $navTree = in_array($navHdr, ['sidebar', 'minimal'], true);
     $megaMax = 8;
+    // mega column: long lists flow into sub-columns (NativeCSS), only very long ones end in a link to the overview page
+    $megaCut = 24;
     $navLink = static fn (array $m, string $class = '', string $label = ''): string => '<a' . ('' !== $class ? ' class="' . $class . '"' : '') . ' href="' . e($m['href']) . '"'
         . fluid_nav_target($m) . ($m['current'] ? ' aria-current="page"' : '') . ($m['active'] && !$m['current'] ? ' data-active' : '') . '>' . e('' !== $label ? $label : $m['label']) . fluid_nav_note($m) . '</a>';
     $navToggle = static fn (array $m, bool $open): string => '<details' . ($open ? ' open' : '') . '><summary><span class="ncss-visually-hidden">'
         . e(lt('Unterseiten: {name}', ['name' => $m['label']])) . '</span></summary>';
-    // entries of a level; $limit > 0 (mega column): entries after the limit only in the menu sheet, in the row „Alle {n} anzeigen“
+    // entries of a level; $limit > 0 (mega column): entries after the limit only in the menu sheet, in the row a link to the overview page
     $navBranches = static function (array $items, int $limit = 0, ?array $parent = null) use (&$navBranches, $navLink, $navToggle): string {
         $cut = $limit > 0 && count($items) > $limit && !array_filter(array_slice($items, $limit), static fn ($c) => $c['active']);
         $h = '';
@@ -118,12 +120,12 @@ return static function (ArticleContent $content): void {
         }
         if ($cut && null !== $parent) {
             $h .= '<li class="ncss-nav-mega-more"><a href="' . e($parent['href']) . '"' . fluid_nav_target($parent) . '>'
-                . e(lt('Alle {n} anzeigen', ['n' => count($items)])) . ' <span aria-hidden="true">→</span>' . fluid_nav_note($parent) . '</a></li>';
+                . e(lt('Alle {n} Seiten von „{name}“', ['n' => count($items), 'name' => $parent['label']])) . ' <span aria-hidden="true">→</span>' . fluid_nav_note($parent) . '</a></li>';
         }
 
         return $h;
     };
-    $navItem = static function (array $m) use ($navLink, $navToggle, $navBranches, $navMode, $navTree, $megaMax): string {
+    $navItem = static function (array $m) use ($navLink, $navToggle, $navBranches, $navMode, $navTree, $megaMax, $megaCut): string {
         if (!$m['children']) {
             return '<li class="ncss-nav-item">' . $navLink($m) . '</li>';
         }
@@ -146,7 +148,7 @@ return static function (ArticleContent $content): void {
         foreach ($m['children'] as $c) {
             if ($c['children']) {
                 $h .= '<li class="ncss-nav-mega-col ncss-nav-branch">' . $navLink($c, 'ncss-nav-mega-heading') . $navToggle($c, true)
-                    . '<ul class="ncss-nav-branch-list" role="list">' . $navBranches($c['children'], $megaMax, $c) . '</ul></details></li>';
+                    . '<ul class="ncss-nav-branch-list" role="list">' . $navBranches($c['children'], $megaCut, $c) . '</ul></details></li>';
             }
         }
 

@@ -17,7 +17,7 @@ return [
     'Adresse' => 'Address',
     'Aktueller Hinweis' => 'Current notice',
     'Alle' => 'All',
-    'Alle {n} anzeigen' => 'Show all {n}',
+    'Alle {n} Seiten von „{name}“' => 'All {n} pages of “{name}”',
     'Alle Begriffe im Glossar' => 'All terms in the glossary',
     'Alle Ergebnisse für' => 'All results for',
     'Alle abbestellen' => 'Unsubscribe from all',

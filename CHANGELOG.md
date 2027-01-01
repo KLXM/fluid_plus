@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.59 – 2027-01-02
+
+- Kit „NativeCSS“, Mega-Menü: Lange Spalten verteilen sich auf Unterspalten statt gekürzt zu werden – bis 24 Einträge steht alles im Menü. Erst darüber endet die Spalte in einem Link, der sagt, wohin er führt („Alle 30 Seiten von ‚KLXM AddOns‘ →“ statt „Alle 30 anzeigen“). NativeCSS 1.9.1.
+
 ## 1.0.0-beta.58 – 2027-01-01
 
 - Kit „NativeCSS“: Die per `@import` geladenen NativeCSS-Dateien tragen jetzt eine Version (`?v=…`). Nach einem Update bekommen Besucher so sofort die neuen Dateien statt alter aus dem Browser-Cache – mit beta.57 konnte das neue Menü bei wiederkehrenden Besuchern kaputt aussehen.
