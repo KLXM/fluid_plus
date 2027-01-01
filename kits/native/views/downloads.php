@@ -46,7 +46,7 @@ if (($d['source'] ?? 'manual') === 'collection' && '' !== (string) ($d['collecti
         </div>
         <?php if ($m): ?>
         <span class="nv-downloads-actions">
-          <?php if ($pdf && !empty($d['show_viewer'])): ?><a class="ncss-btn ncss-btn--ghost ncss-downloads-action" href="<?= e($m->getUrl()) ?>" target="_blank" rel="noopener" aria-label="<?= e(lt('Ansehen') . ': ' . $name . ' ' . lt('(öffnet in neuem Tab)')) ?>"><?= e(lt('Ansehen')) ?></a><?php endif ?>
+          <?php if ($pdf && !empty($d['show_viewer'])): ?><a class="ncss-btn ncss-btn--ghost ncss-downloads-action" href="<?= e($m->getUrl()) ?>" target="_blank" rel="noopener" aria-label="<?= e(lt('Ansehen') . ': ' . $name . ' ' . \Klxm\Fluid\Accessibility::newWindow()) ?>"><?= e(lt('Ansehen')) ?></a><?php endif ?>
           <a class="ncss-btn ncss-btn--secondary ncss-downloads-action" href="<?= e($m->getUrl()) ?>" download aria-label="<?= e(lt('Herunterladen') . ': ' . $name . ', ' . $type . ', ' . $size) ?>"><?= e(lt('Herunterladen')) ?></a>
         </span>
         <?php endif ?>

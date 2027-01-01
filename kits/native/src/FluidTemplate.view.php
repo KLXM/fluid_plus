@@ -101,7 +101,7 @@ return static function (ArticleContent $content): void {
     $socialList = static function () use ($social): string {
         $h = '';
         foreach ($social as $so) {
-            $h .= '<li><a href="' . e($so['url']) . '" target="_blank" rel="noopener me">' . e($so['label']) . '<span class="sr-only"> ' . e(lt('(öffnet in neuem Tab)')) . '</span></a></li>';
+            $h .= '<li><a href="' . e($so['url']) . '" target="_blank" rel="noopener me">' . e($so['label']) . '<span class="sr-only"> ' . e(\Klxm\Fluid\Accessibility::newWindow()) . '</span></a></li>';
         }
 
         return $h;
@@ -133,7 +133,7 @@ return static function (ArticleContent $content): void {
     <ul class="hdr__meta-list" role="list">
       <?php if ($mTel && '' !== fluid_phone()): ?><li><a href="<?= e($mTel) ?>"><?= icon('phone') ?><span><?= e(fluid_phone()) ?></span></a></li><?php endif ?>
       <?php if ('' !== fluid_email()): ?><li class="hdr__meta-mail"><a href="mailto:<?= e(fluid_email()) ?>"><?= icon('envelope-simple') ?><span><?= e(fluid_email()) ?></span></a></li><?php endif ?>
-      <?php foreach ($social as $so): ?><li class="hdr__meta-social"><a href="<?= e($so['url']) ?>" target="_blank" rel="noopener me"><?= e($so['label']) ?><span class="sr-only"> <?= e(lt('(öffnet in neuem Tab)')) ?></span></a></li><?php endforeach ?>
+      <?php foreach ($social as $so): ?><li class="hdr__meta-social"><a href="<?= e($so['url']) ?>" target="_blank" rel="noopener me"><?= e($so['label']) ?><span class="sr-only"> <?= e(\Klxm\Fluid\Accessibility::newWindow()) ?></span></a></li><?php endforeach ?>
     </ul>
   </div></div>
   <?php endif ?>

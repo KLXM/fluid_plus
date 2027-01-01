@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.56 – 2027-01-01
+
+- Kit NativeCSS: Der versteckte Hinweis „(öffnet in neuem Tab)“ in Navigation, Social-Links, Downloads und Videos passt jetzt auch auf Seiten in Sprachen, für die das Kit keine Übersetzung hat (vorher blieb er dort deutsch). **Verlangt** fluid ≥ 1.0.0-beta.71.
+
 ## 1.0.0-beta.55 – 2027-01-01
 
 - Kit „NativeCSS“ barrierefrei von selbst: Links auf eigene Domains (auch andere yrewrite-Domains der Installation) öffnen nicht mehr in neuem Tab; Links, die das tun (Navigation, Buttons, Social Media), haben einen versteckten Hinweis „(öffnet in neuem Tab)“.

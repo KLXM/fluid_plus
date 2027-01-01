@@ -459,7 +459,7 @@ function fluid_link_attrs(?string $link): string
 
 function fluid_ext_note(string $href): string
 {
-    return is_external($href) ? '<span class="sr-only"> ' . e(lt('(öffnet in neuem Tab)')) . '</span>' : '';
+    return is_external($href) ? '<span class="sr-only"> ' . e(\Klxm\Fluid\Accessibility::newWindow()) . '</span>' : '';
 }
 
 function fluid_buttons(Block $b, string $class = '', array $data = [], string $prefix = ''): string
@@ -813,7 +813,7 @@ function fluid_video_embed(string $url, string $file, string $poster, string $ra
         . $posterImg
         . '<div class="vembed__gate"><div class="vembed__info"><p class="vembed__text">' . $text . '</p>'
         . '<p class="vembed__row"><label class="vembed__remember"><input type="checkbox" data-embed-remember> ' . e(lt('{provider}-Videos künftig direkt laden', ['provider' => $v['label']])) . '</label>'
-        . '<a class="vembed__ext" href="' . e($v['watch']) . '" target="_blank" rel="noopener">' . e(lt('Auf {provider} ansehen', ['provider' => $v['label']])) . '<span class="sr-only"> ' . e(lt('(öffnet in neuem Tab)')) . '</span></a></p></div>'
+        . '<a class="vembed__ext" href="' . e($v['watch']) . '" target="_blank" rel="noopener">' . e(lt('Auf {provider} ansehen', ['provider' => $v['label']])) . '<span class="sr-only"> ' . e(\Klxm\Fluid\Accessibility::newWindow()) . '</span></a></p></div>'
         . '<button type="button" class="vembed__play" data-embed-play><span class="vembed__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>'
         . '<span>' . e(lt('{provider}-Video laden', ['provider' => $v['label']])) . '<span class="sr-only">: ' . e($title) . '</span></span></button></div></div>';
 }
@@ -1079,5 +1079,5 @@ function fluid_nav_target(array $m): string
 /** Visually hidden notice for a menu link that opens in a new window (WCAG G201), otherwise '' */
 function fluid_nav_note(array $m): string
 {
-    return '_blank' === ($m['target'] ?? '') ? '<span class="sr-only"> ' . e(lt('(öffnet in neuem Tab)')) . '</span>' : '';
+    return '_blank' === ($m['target'] ?? '') ? '<span class="sr-only"> ' . e(\Klxm\Fluid\Accessibility::newWindow()) . '</span>' : '';
 }

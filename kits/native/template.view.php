@@ -171,7 +171,7 @@ $mTel = fluid_phone_href() ?>
   <ul class="nv-meta__list" role="list">
     <?php if ($mTel && '' !== fluid_phone()): ?><li><a href="<?= e($mTel) ?>"><?= icon('phone') ?><span><?= e(fluid_phone()) ?></span></a></li><?php endif ?>
     <?php if ('' !== fluid_email()): ?><li class="nv-meta__mail"><a href="mailto:<?= e(fluid_email()) ?>"><?= icon('envelope-simple') ?><span><?= e(fluid_email()) ?></span></a></li><?php endif ?>
-    <?php foreach ($social as $so): ?><li class="nv-meta__social"><a href="<?= e($so['url']) ?>" target="_blank" rel="noopener me"><?= e($so['label']) ?><span class="sr-only"> <?= e(lt('(öffnet in neuem Tab)')) ?></span></a></li><?php endforeach ?>
+    <?php foreach ($social as $so): ?><li class="nv-meta__social"><a href="<?= e($so['url']) ?>" target="_blank" rel="noopener me"><?= e($so['label']) ?><span class="sr-only"> <?= e(\Klxm\Fluid\Accessibility::newWindow()) ?></span></a></li><?php endforeach ?>
   </ul>
 </div></div>
 <?php endif ?>
@@ -254,7 +254,7 @@ $mTel = fluid_phone_href() ?>
     <?php if ($social): ?>
     <div class="ncss-stack">
       <h2 class="nv-footer__h" id="nv-footer-social"><?= e(lt('Folgen Sie uns')) ?></h2>
-      <nav class="ncss-nav ncss-nav--tree" aria-labelledby="nv-footer-social"><ul class="ncss-nav-list"><?php foreach ($social as $so): ?><li class="ncss-nav-item"><a href="<?= e($so['url']) ?>" target="_blank" rel="noopener me"><?= e($so['label']) ?><span class="sr-only"> <?= e(lt('(öffnet in neuem Tab)')) ?></span></a></li><?php endforeach ?></ul></nav>
+      <nav class="ncss-nav ncss-nav--tree" aria-labelledby="nv-footer-social"><ul class="ncss-nav-list"><?php foreach ($social as $so): ?><li class="ncss-nav-item"><a href="<?= e($so['url']) ?>" target="_blank" rel="noopener me"><?= e($so['label']) ?><span class="sr-only"> <?= e(\Klxm\Fluid\Accessibility::newWindow()) ?></span></a></li><?php endforeach ?></ul></nav>
     </div>
     <?php endif ?>
   </div>
@@ -262,7 +262,7 @@ $mTel = fluid_phone_href() ?>
   <div class="ncss-footer-bottom nv-footer__bottom">
     <p>© <?= e(date('Y')) ?> <?= e($name) ?></p>
     <?php if ($legal): ?><nav aria-label="<?= e(lt('Rechtliches')) ?>"><ul class="ncss-cluster nv-footer__legal" role="list"><?php foreach ($legal as $l): ?><li><a href="<?= e($l['href']) ?>"><?= e($l['label']) ?></a></li><?php endforeach ?></ul></nav><?php endif ?>
-    <?php if (('simple' === $footer || 'centered' === $footer) && $social): ?><ul class="ncss-cluster nv-footer__legal" role="list" aria-label="<?= e(lt('Social Media')) ?>"><?php foreach ($social as $so): ?><li><a href="<?= e($so['url']) ?>" target="_blank" rel="noopener me"><?= e($so['label']) ?><span class="sr-only"> <?= e(lt('(öffnet in neuem Tab)')) ?></span></a></li><?php endforeach ?></ul><?php endif ?>
+    <?php if (('simple' === $footer || 'centered' === $footer) && $social): ?><ul class="ncss-cluster nv-footer__legal" role="list" aria-label="<?= e(lt('Social Media')) ?>"><?php foreach ($social as $so): ?><li><a href="<?= e($so['url']) ?>" target="_blank" rel="noopener me"><?= e($so['label']) ?><span class="sr-only"> <?= e(\Klxm\Fluid\Accessibility::newWindow()) ?></span></a></li><?php endforeach ?></ul><?php endif ?>
   </div>
 </footer>
 </div>
