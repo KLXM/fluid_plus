@@ -1,8 +1,8 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.0.0-beta.51 – 2027-01-01
 
-- Reiter „App & Icon“ nutzt das neue AddOn [klxm/webapp](https://github.com/KLXM/webapp) (Favicon, App-Icons, Web-App) statt routes; fluid plus verlangt es. Die Migration, die das Favicon der Website-Einstellungen nach routes übernahm, entfällt – Icons jetzt unter Web-App & Icons oder im Reiter einstellen. Klasse `Klxm\FluidPlus\Routes\AppTab` heißt jetzt `Klxm\FluidPlus\WebApp\AppTab`. **Verlangt** routes ≥ 1.0.0-beta.18.
+- Reiter „App & Icon“ nutzt das neue AddOn [klxm/webapp](https://github.com/KLXM/webapp) (Favicon, App-Icons, Web-App) statt routes; fluid plus verlangt es. Die Migration, die das Favicon der Website-Einstellungen nach routes übernahm, entfällt – Icons jetzt unter Web-App & Icons oder im Reiter einstellen. Klasse `Klxm\FluidPlus\Routes\AppTab` heißt jetzt `Klxm\FluidPlus\WebApp\AppTab`. **Verlangt** routes ≥ 1.0.0-beta.18 und webapp ≥ 1.0.0-beta.1.
 
 ## 1.0.0-beta.50 – 2027-01-01
 
