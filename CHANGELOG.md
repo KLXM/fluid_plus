@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-beta.55 – unveröffentlicht
+## 1.0.0-beta.55 – 2027-01-01
 
 - Kit „NativeCSS“ barrierefrei von selbst: Links auf eigene Domains (auch andere yrewrite-Domains der Installation) öffnen nicht mehr in neuem Tab; Links, die das tun (Navigation, Buttons, Social Media), haben einen versteckten Hinweis „(öffnet in neuem Tab)“.
 - Seiten ohne Überschrift erster Ordnung bekommen eine versteckte `h1` mit dem Seitennamen.
