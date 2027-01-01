@@ -74,7 +74,7 @@ return static function (ArticleContent $content): void {
         } else {
             // without a logo: favicon (website settings) or the first letter as mark, the short name as word mark
             // app icon of klxm/routes, else the favicon of the website settings
-            $icon = \Klxm\FluidPlus\Routes\AppTab::active() ? \Klxm\Routes\Website::base() . '/icon-192.png' : (string) setting('favicon', '');
+            $icon = \Klxm\FluidPlus\WebApp\AppTab::active() ? \Klxm\Routes\Website::base() . '/icon-192.png' : (string) setting('favicon', '');
             $h .= ('' !== $icon
                 ? '<span class="nv-brand__mark nv-brand__mark--icon" aria-hidden="true"><img src="' . e(str_starts_with($icon, '/') ? $icon : \Redaxo\Core\Filesystem\Url::media($icon)) . '" alt="" width="32" height="32"></span>'
                 : '<span class="nv-brand__mark" aria-hidden="true">' . e(mb_strtoupper(mb_substr(fluid_name(true), 0, 1))) . '</span>')

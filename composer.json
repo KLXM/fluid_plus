@@ -24,6 +24,7 @@
         "klxm/glossary": "^1.0@dev",
         "klxm/image_editor": "^1.0@dev",
         "klxm/routes": "^1.0@dev",
+        "klxm/webapp": "^1.0@dev",
         "klxm/video_editor": "^1.0@dev",
         "klxm/videojs": "^1.0@dev",
         "klxm/maps": "^1.0@dev",
@@ -32,7 +33,7 @@
     },
     "conflict": {
         "klxm/fluid": "<1.0.0-beta.67",
-        "klxm/routes": "<1.0.0-beta.17"
+        "klxm/routes": "<1.0.0-beta.18"
     },
     "require-dev": {
         "phpunit/phpunit": "^12.5 || ^13.1"

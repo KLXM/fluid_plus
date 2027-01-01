@@ -1,11 +1,11 @@
 <?php
 
-namespace Klxm\FluidPlus\Routes;
+namespace Klxm\FluidPlus\WebApp;
 
 use Klxm\Fluid\ApiError;
-use Klxm\Routes\ExtensionPoint\AppName;
-use Klxm\Routes\Settings;
 use Klxm\Routes\Website;
+use Klxm\WebApp\ExtensionPoint\AppName;
+use Klxm\WebApp\Settings;
 use Redaxo\Core\ExtensionPoint\AsExtension;
 use Redaxo\Core\ExtensionPoint\ExtensionPoint;
 use Redaxo\Core\MediaPool\Media;
@@ -15,6 +15,7 @@ use function array_filter;
 use function array_keys;
 use function in_array;
 use function array_values;
+use function class_exists;
 use function mb_substr;
 use function preg_match;
 use function strtolower;
@@ -22,13 +23,13 @@ use function trim;
 
 /**
  * Tab „App & Icon“ of the website settings: favicon, app icon and web app of the current domain. The values live in
- * klxm/routes (one source, also shown in its backend page „App und Icon“); fluid only shows them here.
+ * klxm/webapp (one source, also shown in its backend page „Web-App & Icons“); fluid only shows them here.
  *
  * @internal
  */
 final class AppTab
 {
-    /** fluid field => routes property */
+    /** fluid field => webapp property */
     private const array FIELDS = [
         'app_active' => 'active', 'app_mode' => 'mode', 'app_text' => 'text', 'app_image' => 'image', 'app_shape' => 'shape',
         'app_bg' => 'bg', 'app_fg' => 'fg', 'app_dot' => 'dot', 'app_dot_color' => 'dotColor', 'app_theme' => 'theme',
@@ -39,10 +40,10 @@ final class AppTab
     public static function schema(ExtensionPoint $ep): array
     {
         $schema = (array) $ep->subject;
-        if (!RoutesPanels::on()) {
+        if (!self::on()) {
             return $schema;
         }
-        // the favicon of fluid gives way to the icons of routes
+        // the favicon of fluid gives way to the icons of webapp
         foreach ($schema as $key => $tab) {
             $schema[$key]['fields'] = array_values(array_filter((array) ($tab['fields'] ?? []), static fn (array $f): bool => 'favicon' !== ($f['name'] ?? '')));
         }
@@ -74,12 +75,12 @@ final class AppTab
         return $schema;
     }
 
-    /** Saves the tab into klxm/routes and keeps nothing of it in fluid's settings */
+    /** Saves the tab into klxm/webapp and keeps nothing of it in fluid's settings */
     #[AsExtension('FLUID_SETTINGS_SAVED')]
     public static function saved(ExtensionPoint $ep): array
     {
         $all = (array) $ep->subject;
-        if ('app' !== $ep->getParam('tab') || !RoutesPanels::on()) {
+        if ('app' !== $ep->getParam('tab') || !self::on()) {
             return $all;
         }
         $domain = Website::domain();
@@ -110,26 +111,32 @@ final class AppTab
         return $all;
     }
 
-    /** routes serves favicon and app icons of the domain: no favicon of fluid next to them */
+    /** webapp serves favicon and app icons of the domain: no favicon of fluid next to them */
     #[AsExtension('FLUID_FAVICON')]
     public static function favicon(ExtensionPoint $ep): string
     {
         return self::active() ? '' : (string) $ep->subject;
     }
 
-    /** Does routes serve the icons of the current domain? */
+    /** Does webapp serve the icons of the current domain? */
     public static function active(): bool
     {
-        return RoutesPanels::on() && Settings::app(Website::domain()->getName())->active;
+        return self::on() && Settings::app(Website::domain()->getName())->active;
     }
 
-    /** Name of the web app: without a name in routes the name of the website (fluid settings) */
+    /** Name of the web app: without a name in webapp the name of the website (fluid settings) */
     #[AsExtension(AppName::class)]
     public static function name(AppName $ep): string
     {
         $name = (string) $ep->subject;
 
         return $ep->set ? $name : (trim(\Klxm\Fluid\Settings::name()) ?: $name);
+    }
+
+    /** klxm/webapp and klxm/routes (domains) available */
+    private static function on(): bool
+    {
+        return class_exists(Settings::class) && class_exists(Website::class);
     }
 
     private static function color(string $value, string $fallback): string
